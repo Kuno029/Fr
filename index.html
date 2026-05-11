@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vielen Dank | Dr. Frederik Hümmeke</title>
+<meta name="description" content="Ihr Kennenlerngespräch mit Dr. Frederik Hümmeke ist gebucht. So bereiten Sie sich optimal vor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --bg-alt: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #8a8a8a;
+    --accent: #8b1a1a;
+    --accent-soft: #c9a96e;
+    --line: #e6e1d8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Header */
+  header {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  .header-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.1s forwards;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #2d8b3a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(45, 139, 58, 0.15);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(45, 139, 58, 0.15); }
+    50% { box-shadow: 0 0 0 8px rgba(45, 139, 58, 0.05); }
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Divider */
+  .divider {
+    width: 1px;
+    height: 60px;
+    background: var(--line);
+    margin: 0 auto;
+  }
+
+  /* Video Section */
+  .video-section {
+    padding: 60px 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.3s forwards;
+  }
+
+  .section-label {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 48px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.25);
+  }
+
+  .video-wrapper iframe,
+  .video-wrapper video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .video-placeholder {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  }
+
+  .play-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .play-icon::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 12px 0 12px 18px;
+    border-color: transparent transparent transparent #fff;
+    margin-left: 4px;
+  }
+
+  .video-placeholder p {
+    font-size: 14px;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+  }
+
+  /* Vorbereitung Section */
+  .prep-section {
+    padding: 80px 0;
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 80px;
+  }
+
+  .prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 48px;
+  }
+
+  .prep-column h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prep-column h3::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .prep-list {
+    list-style: none;
+  }
+
+  .prep-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .prep-list li:last-child {
+    border-bottom: none;
+  }
+
+  .prep-number {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 24px;
+    line-height: 1.4;
+  }
+
+  /* Quote */
+  .quote-section {
+    padding: 100px 0 80px;
+    text-align: center;
+  }
+
+  blockquote {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 720px;
+    margin: 0 auto;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+
+  blockquote::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    color: var(--accent-soft);
+    line-height: 1;
+    font-weight: 600;
+  }
+
+  .quote-author {
+    margin-top: 32px;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-style: normal;
+  }
+
+  /* Connect Section */
+  .connect-section {
+    padding: 80px 0 60px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  .connect-section p {
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin: 0 auto 32px;
+    font-size: 16px;
+  }
+
+  .social-links {
+    display: inline-flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+  }
+
+  .social-link:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .social-link.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .social-link.primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  footer a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin: 0 12px;
+    transition: color 0.2s;
+  }
+
+  footer a:hover {
+    color: var(--accent);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .container { padding: 0 20px; }
+    .hero { padding: 56px 0 40px; }
+    .video-section { padding: 40px 0; }
+    .prep-section { padding: 56px 0; margin-top: 40px; }
+    .prep-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .quote-section { padding: 60px 0 40px; }
+    .connect-section { padding: 60px 0 40px; }
+    blockquote::before { top: -30px; font-size: 60px; }
+    .header-meta { display: none; }
+    .social-links { flex-direction: column; }
+    .social-link { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="https://huemmeke.com" class="logo">Dr. Frederik <span>Hümmeke</span></a>
+      <div class="header-meta">Kennenlerngespräch · Bestätigung</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>Termin bestätigt</span>
+    </div>
+    <h1>Vielen Dank.<br>Wir <em>sprechen</em> uns bald.</h1>
+    <p class="hero-sub">Ihr Kennenlerngespräch ist verbindlich eingetragen. Die Bestätigung mit Termin und Zugangslink finden Sie soeben in Ihrem Postfach.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="video-section">
+  <div class="container">
+    <span class="section-label">Persönliche Nachricht</span>
+    <h2 class="section-title">Was Sie im Gespräch erwartet</h2>
+    <div class="video-wrapper">
+      <!-- Video hier einbetten. Beispiel Vimeo:
+           <iframe src="https://player.vimeo.com/video/VIDEO_ID" allow="autoplay; fullscreen" allowfullscreen></iframe>
+           Beispiel YouTube:
+           <iframe src="https://www.youtube.com/embed/VIDEO_ID" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      -->
+      <div class="video-placeholder">
+        <div class="play-icon"></div>
+        <p>Video wird hier eingebettet</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prep-section">
+  <div class="container">
+    <span class="section-label">Vorbereitung</span>
+    <h2 class="section-title">So holen Sie das Maximum aus dem Gespräch</h2>
+    <div class="prep-grid">
+      <div class="prep-column">
+        <h3>Vor dem Termin</h3>
+        <ul class="prep-list">
+          <li><span class="prep-number">01</span><span>Notieren Sie die zwei bis drei zentralen Engpässe in Ihrem Unternehmen, die Sie aktuell am stärksten beschäftigen.</span></li>
+          <li><span class="prep-number">02</span><span>Halten Sie die wichtigsten Kennzahlen zu Umsatz, Team und Wachstum griffbereit, damit wir konkret arbeiten können.</span></li>
+          <li><span class="prep-number">03</span><span>Überlegen Sie kurz, wo Ihr Unternehmen in 12 Monaten realistisch stehen sollte.</span></li>
+        </ul>
+      </div>
+      <div class="prep-column">
+        <h3>Während des Termins</h3>
+        <ul class="prep-list">
+          <li><span class="prep-number">01</span><span>Wir analysieren gemeinsam Ihre aktuelle Situation mit wissenschaftlicher Präzision und ohne Umwege.</span></li>
+          <li><span class="prep-number">02</span><span>Sie erhalten eine klare Einschätzung der größten Hebel für Ihr Unternehmen.</span></li>
+          <li><span class="prep-number">03</span><span>Am Ende des Gesprächs haben Sie Klarheit über die nächsten konkreten Schritte.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="container">
+    <blockquote>
+      Es ändert sich nur etwas, wenn jemand etwas tut. Veränderung braucht Verhalten. Also pack es an.
+    </blockquote>
+    <div class="quote-author">Dr. Frederik Hümmeke</div>
+  </div>
+</section>
+
+<section class="connect-section">
+  <div class="container">
+    <span class="section-label">Bis dahin</span>
+    <h2 class="section-title">Bleiben Sie verbunden</h2>
+    <p>Folgen Sie Dr. Frederik Hümmeke für wissenschaftlich fundierte Impulse zu Führung, Strategie und Unternehmenswachstum.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/frederikhuemmeke" target="_blank" rel="noopener" class="social-link primary">Instagram folgen</a>
+      <a href="https://www.linkedin.com/in/frederikhuemmeke" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
+      <a href="https://huemmeke.com/buch/" target="_blank" rel="noopener" class="social-link">Bücher entdecken</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© VANTISGO GmbH ·
+      <a href="https://huemmeke.com">Zur Hauptseite</a> ·
+      <a href="https://huemmeke.com/kontakt">Kontakt</a> ·
+      <a href="https://www.vantisgo.com/impressum-vantisgo">Impressum</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
