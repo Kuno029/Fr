@@ -149,23 +149,29 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .lab-in .chip{border-color:rgba(245,235,208,.5);color:var(--sand)}
 .lab-in .chip[aria-pressed="true"]{background:var(--sand);color:#7F011F;border-color:var(--sand)}
 .lab-in .btn{width:100%;justify-content:center;background:#E8143F;color:#fff}
-.lab-out{display:grid;gap:14px}
-.hk{position:relative;border:2px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,28px);background:var(--card);transition:border-color .2s,transform .25s}
-.hk:hover{border-color:var(--magenta);transform:translateX(6px) rotate(-.4deg)}
-.hk q{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.15rem,2.1vw,1.5rem);line-height:1.18;letter-spacing:-.02em;quotes:none;margin-bottom:16px}
-.hk q mark{background:none;color:var(--magenta);box-shadow:inset 0 -.28em 0 color-mix(in srgb,var(--cyan) 22%,transparent)}
-.hk .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;color:var(--muted)}
-.hk .stagepill{font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg2);color:var(--ink)}
-.hk .why{margin:12px 0 0;color:var(--muted);font-size:.96rem;max-width:58ch}
-.hk .copy{margin-left:auto;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
-.hk .copy.ok{background:var(--magenta);border-color:var(--magenta);color:var(--sand)}
-.hk.pop{animation:hkIn .5s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes hkIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .nda{display:flex;gap:14px;align-items:flex-start;margin-top:26px;padding:18px 20px;border-radius:20px;border:2px dashed var(--magenta);color:var(--ink);max-width:70ch}
 .nda b{font-family:var(--display);color:var(--magenta)}
 .nda i{flex:none;font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--magenta);color:var(--sand)}
-.buddy{margin-top:18px;padding:22px 24px;border-radius:24px;background:var(--bg2);transform:rotate(-.6deg)}
-.buddy p{margin:0 0 16px;font-size:1.1rem;color:var(--ink);max-width:60ch}
+.gen{position:relative;min-height:340px;border-radius:30px;border:2px dashed var(--line);background:var(--card);padding:clamp(22px,3.5vw,36px);display:grid;align-content:center}
+.gen-tag{display:inline-block;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:var(--bg2);color:var(--magenta);margin-bottom:14px}
+.gen-ph{margin:0;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.12;letter-spacing:-.02em;color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.caret{display:inline-block;width:.09em;height:1em;margin-left:.08em;vertical-align:-.12em;background:var(--magenta);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.gen-load p{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);min-height:1.4em}
+.gen-bar{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.gen-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--plum),var(--magenta),#E8143F);transition:width 2.4s cubic-bezier(.3,.1,.2,1)}
+.gen-load small{display:block;margin-top:10px;color:var(--muted);font-family:var(--display);font-weight:700}
+.troll{position:relative;border-radius:26px;background:#7F011F;color:#F5EBD0;padding:clamp(24px,3.5vw,34px);box-shadow:0 30px 70px -30px #7F011F;animation:trollIn .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes trollIn{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+.troll .stk{position:absolute;top:-16px;right:18px;font-family:var(--display);font-stretch:118%;font-weight:900;font-size:.85rem;padding:8px 14px;border-radius:99px;background:#E8143F;color:#fff;transform:rotate(6deg)}
+.troll h3{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:.95;letter-spacing:-.02em;margin:0 0 14px}
+.troll p{margin:0 0 22px;font-size:1.15rem;opacity:.92;max-width:44ch}
+.troll p b{color:#fff;box-shadow:inset 0 -.35em 0 rgba(232,20,63,.6)}
+.troll .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.troll .btn.hot{background:#F5EBD0;color:#7F011F}
+.troll .again{border:none;background:none;color:rgba(245,235,208,.75);font-weight:600;cursor:pointer;text-decoration:underline;padding:8px}
+.gen.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @media (max-width:860px){.lab{grid-template-columns:1fr}.lab-in{position:relative;top:0}}
 
 /* Ad-Check Band */
@@ -222,7 +228,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .rv.in{opacity:1;transform:none}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-@media (prefers-reduced-motion:reduce){.seal{animation:none}.hk.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}.troll,.gen.shake,.caret{animation:none}}
 /* Process */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .step{border-top:4px solid var(--magenta);padding-top:20px;position:relative}
@@ -421,7 +427,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="labor" style="padding-top:0">
   <div class="wrap">
     <h2>Bau dir deinen Hook.</h2>
-    <p class="lead">Die ersten drei Sekunden entscheiden, ob jemand weiterschaut. Gib ein, was du verkaufst, und du bekommst drei Hooks nach drei verschiedenen Prinzipien. Aus derselben Bibliothek, mit der ich selbst schreibe.</p>
+    <p class="lead">Die ersten drei Sekunden entscheiden, ob jemand weiterschaut. Gib ein, was du verkaufst, wähl einen Ton und drück den Knopf. Den Rest mach ich.</p>
     <div class="lab">
       <form class="lab-in" id="labForm" autocomplete="off">
         <label class="fld"><span>Was verkaufst du?</span><input id="inP" maxlength="60" placeholder="z. B. Hautpflege für Männer"></label>
@@ -433,12 +439,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <button type="button" class="chip" aria-pressed="false" data-a="ego">Ego</button>
           <button type="button" class="chip" aria-pressed="false" data-a="szene">Szene</button>
         </div>
-        <button type="submit" class="btn magnetic">Neu würfeln 🎲</button>
+        <button type="submit" class="btn magnetic" id="genBtn">Krassen Hook generieren 🔥</button>
       </form>
       <div>
-        <div class="lab-out" id="labOut" aria-live="polite"></div>
+        <div class="gen" id="gen" aria-live="polite">
+          <div class="gen-idle"><span class="gen-tag">Dein Hook</span><p class="gen-ph">Hier landet gleich ein Hook, der den Daumen stoppt<i class="caret"></i></p></div>
+        </div>
         <p class="nda"><i aria-hidden="true">✦</i><span><b>Warum hier keine Kunden-Hooks stehen:</b> Was ich für Kunden schreibe, gehört meinen Kunden. Das bleibt vertraulich, auch bei dir.</span></p>
-        <div class="buddy"><p>Ich würde dir ja jetzt erklären, wie wir das noch mehr auf dich und dein Angebot zuschneiden und wie es danach weitergeht. Hatte aber kein Bock, das hier zu kompliziert zu machen.</p><a class="btn hot magnetic" href="mailto:kunoh029@gmail.com?subject=Hook-Labor">Meld dich einfach, mein Freund <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </div>
@@ -671,58 +678,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   }
   s.forEach(e => e.addEventListener('input', calc)); calc();
 
-  /* Hook-Labor */
-  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const T = {
-    hart:[
-      {t:'Dein Problem ist nicht {S}. Dein Problem ist, dass du seit Monaten das Falsche dagegen machst.', st:'Problem aware', f:'Harte Wahrheit', w:'Sagt, was sonst keiner sagt. Und lenkt den Blick weg von der Ausrede, hin zur Lösung.'},
-      {t:'Mehr vom Gleichen löst {S} nicht. Etwas anderes schon.', st:'Problem aware', f:'Gegen die Annahme', w:'Widerspricht dem, was jeder glaubt. Genau da bleibt der Daumen stehen.'},
-      {t:'Gegen {S} immer das Gleiche zu probieren ist wie Vollgas mit angezogener Handbremse.', st:'Problem aware', f:'Bild statt Begriff', w:'Ein Bild bleibt im Kopf. Ein Fachbegriff nicht.'},
-      {t:'{P} funktioniert. Dein bisheriger Plan gegen {S} nicht.', st:'Solution aware', f:'Provokation', w:'Zwei kurze Sätze, ein Stich, sofort aufgelöst. Kein Wort zu viel.'}
-    ],
-    sarkasmus:[
-      {t:'{S}? Liegt bestimmt am Wetter. Oder am Mond. Ganz sicher nicht an deinem Plan.', st:'Problem aware', f:'Sarkasmus', w:'Der Witz zielt auf die Ausrede, nicht auf den Menschen. Er fühlt sich ertappt und lacht trotzdem.'},
-      {t:'Alle verkaufen dir Tricks gegen {S}. Und du wunderst dich, warum du das Problem immer noch hast.', st:'Solution aware', f:'Feind benennen', w:'Ein gemeinsamer Gegner. Ab dem zweiten Satz steht ihr auf derselben Seite.'},
-      {t:'Du hältst {S} inzwischen für normal? Glückwunsch. Du hast dich an ein Problem gewöhnt.', st:'Unaware', f:'Weckruf mit Ironie', w:'Holt Leute ab, die ihr Problem schon gar nicht mehr sehen.'},
-      {t:'Du wirst {S} nie wieder los. Entspann dich, stimmt nicht. Aber mit deinem jetzigen Plan fast.', st:'Problem aware', f:'Musterbruch', w:'Erst Schock, dann sofort die Auflösung. Der Kopf will wissen, wie es weitergeht.'}
-    ],
-    ego:[
-      {t:'Du prüfst jede Rechnung zweimal. Aber {S} lässt du einfach laufen?', st:'Problem aware', f:'Ego-Treffer', w:'Er ist sorgfältig. Nur hier nicht. Den Widerspruch will er sofort auflösen.'},
-      {t:'Was hast du eigentlich gegen {S} gemacht? Und warum hast du damit aufgehört?', st:'Problem aware', f:'Unangenehme Frage', w:'Eine Frage, auf die man keine gute Antwort hat. Genau deshalb schaut man weiter.'},
-      {t:'In einem Jahr sagst du: Ich wusste es. Ich hab {S} nur nie richtig angegangen.', st:'Problem aware', f:'Zukunft und Reue', w:'Verlust wirkt stärker als Gewinn. Niemand will sich diesen Satz selbst sagen hören.'},
-      {t:'Du bist gut in dem, was du tust. Warum hast du dann immer noch {S}?', st:'Problem aware', f:'Lob plus Stich', w:'Erst Anerkennung, dann der Widerspruch. Das Ego will die Frage beantworten.'}
-    ],
-    szene:[
-      {t:'Abends, Handy in der Hand, und da ist es wieder: {S}.', st:'Unaware', f:'Szene', w:'Zeigen statt behaupten. Er sieht sich selbst, bevor du überhaupt etwas verkaufst.'},
-      {t:'An alle {Z}: Du kennst {S}? Dann liegt es wahrscheinlich nicht an dem, was du denkst.', st:'Unaware', f:'Symptom-Callout', w:'Nur die richtige Person fühlt sich angesprochen. Der Hook stoppt und filtert zugleich.'},
-      {t:'Du hast schon Geld gegen {S} ausgegeben, und nichts hat sich geändert?', st:'Problem aware', f:'Ja-Frage', w:'Ein ehrliches Ja im Kopf, und er ist drin. Kein Trick, nur seine eigene Lage.'},
-      {t:'{P} gibt es längst. Und du bekämpfst {S} immer noch wie vor zehn Jahren.', st:'Solution aware', f:'Kontrast', w:'Zwei Dinge, die nicht zusammenpassen. Der Kontrast macht die Lücke sichtbar.'}
-    ]
-  };
-  const inP = $('inP'), inZ = $('inZ'), inS = $('inS'), labOut = $('labOut');
-  let angle = 'hart', seed = 0;
-  const val = (el, d) => esc(el.value.trim() || d);
-  function fill(t){
-    const P = val(inP,'Hautpflege für Männer'), Z = val(inZ,'Männer über 30'), S = val(inS,'unreine Haut');
-    let h = t.replace(/\{P\}/g, `<mark>${P}</mark>`).replace(/\{Z\}/g, Z).replace(/\{S\}/g, `<mark>${S}</mark>`);
-    return h.replace(/^<mark>(.)/, (m,c) => '<mark>' + c.toUpperCase());
-  }
-  function renderLab(anim){
-    const list = T[angle];
-    const pick = [0,1,2].map(i => list[(i + seed) % list.length]);
-    labOut.innerHTML = pick.map((x,i) => `<article class="hk${anim?' pop':''}" style="animation-delay:${i*.08}s"><q>${fill(x.t)}</q><div class="meta"><span class="stagepill">${x.st}</span><span>Formel: ${x.f}</span><button type="button" class="copy">Kopieren</button></div><p class="why">${x.w}</p></article>`).join('');
-    labOut.querySelectorAll('.copy').forEach(b => { hot(b); b.addEventListener('click', () => {
-      const txt = b.closest('.hk').querySelector('q').textContent;
-      const done = () => { b.textContent = 'Kopiert ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Kopieren'; b.classList.remove('ok'); }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
-    }); });
-  }
-  let lt; [inP,inZ,inS].forEach(el => el.addEventListener('input', () => { clearTimeout(lt); lt = setTimeout(() => renderLab(false), 120); }));
+  /* Hook-Labor (mit Pointe) */
+  const gen = $('gen'), genBtn = $('genBtn');
+  let angleName = 'Harte Wahrheit', busy = false;
   document.querySelectorAll('#angles .chip').forEach(c => { hot(c); c.addEventListener('click', () => {
-    document.querySelectorAll('#angles .chip').forEach(x => x.setAttribute('aria-pressed', x===c));
-    angle = c.dataset.a; seed = 0; renderLab(true); }); });
-  $('labForm').addEventListener('submit', e => { e.preventDefault(); seed++; renderLab(true); });
-  renderLab(false);
+    document.querySelectorAll('#angles .chip').forEach(x => x.setAttribute('aria-pressed', x===c)); angleName = c.textContent; }); });
+  const genSteps = ['Analysiere deine Zielgruppe …','Suche den Schmerz, der wirklich wehtut …','Werfe 47 langweilige Hooks weg …','Schärfe den Gewinner …'];
+  $('labForm').addEventListener('submit', e => { e.preventDefault(); if (busy) return; busy = true;
+    const P = $('inP').value.trim(), Z = $('inZ').value.trim(), S = $('inS').value.trim();
+    gen.innerHTML = `<div class="gen-load"><span class="gen-tag">Generiere</span><p id="genStep">${genSteps[0]}</p><div class="gen-bar"><i id="genBar"></i></div><small id="genPct">0 %</small></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { $('genBar').style.width = '94%'; }));
+    let i = 0, pct = 0;
+    const st = setInterval(() => { i++; if ($('genStep') && genSteps[i]) $('genStep').textContent = genSteps[i]; }, 700);
+    const pc = setInterval(() => { pct = Math.min(94, pct + 3 + Math.random()*4); if ($('genPct')) $('genPct').textContent = Math.round(pct) + ' %'; }, 90);
+    setTimeout(() => { clearInterval(st); clearInterval(pc);
+      const body = `Hey Kuno,\n\nich war in deinem Hook-Labor und du hattest keinen Bock. Also her mit dem Gratis-Skript.\n\nWas ich verkaufe: ${P || '...'}\nWen ich erreichen will: ${Z || '...'}\nWelches Problem ich löse: ${S || '...'}\nTon: ${angleName}\n`;
+      const mail = `mailto:kunoh029@gmail.com?subject=${encodeURIComponent('Mein Gratis-Skript')}&body=${encodeURIComponent(body)}`;
+      gen.classList.add('shake'); setTimeout(() => gen.classList.remove('shake'), 400);
+      gen.innerHTML = `<div class="troll" role="alert"><span class="stk">94 % 😬</span><h3>Sorry Bro.</h3><p>Hatte keinen Bock, hier weiterzucoden. Meld dich bei mir, <b>ich schenk dir ein Skript gratis.</b></p><div class="row"><a class="btn hot" href="${mail}">Skript abholen <span aria-hidden="true">→</span></a><button type="button" class="again" id="again">Nochmal versuchen</button></div></div>`;
+      hot(gen.querySelector('a'));
+      $('again').addEventListener('click', () => { genBtn.click(); });
+      busy = false;
+    }, 2800);
+  });
 
   /* Ad-Check Frage 1 */
   const q1 = [
