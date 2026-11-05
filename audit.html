@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ad-Check: Warum verkaufen deine Ads nicht? | Kuno Hildebrandt</title>
+<meta name="description" content="14 Fragen, 3 Minuten: Finde heraus, wo deine Ads Geld verlieren. Angebot, Creatives, Werbekonto, Funnel und Organic.">
+<meta property="og:title" content="Ad-Check: Warum verkaufen deine Ads nicht?">
+<meta property="og:description" content="14 Fragen, 3 Minuten. Danach weißt du, wo es hakt.">
+<meta name="theme-color" content="#7F011F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5EBD0; --bg2:#EBDCB8; --card:#FBF5E4; --ink:#381932; --muted:#6B4A5A;
+  --wine:#7F011F; --wine2:#A3052B; --deep:#4A0012; --hot:#E8143F; --line:rgba(56,25,50,.16); --sand:#F5EBD0;
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.9,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+::selection{background:var(--wine);color:var(--sand)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+.disp{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+
+/* header */
+header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(1180px,calc(100% - 32px));margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 0 0}
+.logo{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:1.1rem;color:var(--wine);text-decoration:none}
+.logo span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wine);margin-left:4px}
+.hstat{font-weight:600;font-size:.9rem;color:var(--muted)}
+
+main{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:22px 0 50px}
+.screen{display:none}
+.screen.on{display:block;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.76rem;letter-spacing:.14em;padding:8px 14px;border-radius:99px;background:var(--wine);color:var(--sand);text-transform:uppercase}
+.pill.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine)}
+.pill.sand{background:var(--sand);color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1rem;padding:19px 30px;border-radius:99px;border:none;cursor:pointer;background:var(--wine);color:var(--sand);text-decoration:none;box-shadow:0 14px 40px -14px var(--wine);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 46px -12px var(--wine)}
+.btn:active{transform:scale(.98)}
+.btn .arr{display:inline-block;transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.sand{background:var(--sand);color:var(--wine);box-shadow:0 14px 40px -16px rgba(0,0,0,.55)}
+.btn.line{background:transparent;color:var(--sand);border:2px solid rgba(245,235,208,.55);box-shadow:none}
+.link{background:none;border:none;color:var(--muted);cursor:pointer;text-decoration:underline;padding:8px 0;font-weight:500}
+
+/* ===== START ===== */
+.start{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;min-height:calc(100svh - 150px)}
+.start h1{font-size:clamp(2.7rem,8.4vw,6.4rem);line-height:.86;margin:22px 0 22px}
+.start h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink);display:block}
+.start h1 .s{display:inline-block;background:var(--wine);color:var(--sand);padding:.05em .16em 0;border-radius:.1em;transform:rotate(-2deg);margin-top:.06em;box-shadow:0 20px 50px -22px var(--wine)}
+.start .lead{color:var(--muted);font-size:1.15rem;max-width:46ch;margin:0 0 28px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
+.areas li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:99px;padding:7px 14px 7px 8px;font-weight:600;font-size:.92rem;background:var(--card)}
+.areas li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--wine);color:var(--sand);font-family:var(--display);font-size:.7rem}
+.note{color:var(--muted);font-size:.9rem;margin-top:14px}
+.seal{position:relative;width:min(100%,420px);aspect-ratio:1;margin-left:auto}
+.seal svg.spin{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal .core{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(70% 70% at 30% 25%,var(--wine2),var(--wine) 60%,var(--deep));display:grid;place-items:center;text-align:center;color:var(--sand);box-shadow:0 30px 80px -30px var(--wine);overflow:hidden}
+.seal .core::after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(245,235,208,.22),transparent);animation:scan 2.8s var(--ease) infinite}
+@keyframes scan{from{top:-30%}to{top:100%}}
+.seal .core b{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.9}
+.seal .core small{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:.16em;font-size:.72rem;margin-top:8px;opacity:.85}
+
+/* ===== QUIZ ===== */
+.quiz{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;align-items:start}
+.panel{position:sticky;top:20px;border-radius:32px;background:radial-gradient(120% 80% at 100% 0%,var(--wine2),transparent 60%),var(--wine);color:var(--sand);padding:30px;min-height:min(640px,calc(100svh - 120px));display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.panel>.pill{align-self:flex-start}
+.panel .big{position:absolute;right:-18px;bottom:-60px;z-index:-1;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(245,235,208,.22)}
+.panel .ar{margin-top:auto}
+.panel .ar h2{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:.9;margin:14px 0 12px;word-break:break-word;hyphens:auto}
+.panel .ar p{margin:0;max-width:30ch;color:rgba(245,235,208,.85);font-size:1.05rem}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:28px}
+.seg{display:grid;gap:7px}
+.seg i{display:block;height:6px;border-radius:99px;background:rgba(245,235,208,.22);overflow:hidden;position:relative}
+.seg i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--sand);border-radius:99px;transition:width .5s var(--ease)}
+.seg span{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.cur span{opacity:1}
+.qcard{padding:8px 0 0}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.qnum{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:.82rem;letter-spacing:.14em;color:var(--wine);text-transform:uppercase}
+.qbar{flex:1;max-width:220px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--wine);border-radius:99px;transition:width .5s var(--ease)}
+.qcard h3{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px}
+.qcard .hint{color:var(--muted);margin:0 0 24px;max-width:52ch}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);padding:18px 18px;border-radius:20px;cursor:pointer;font-weight:600;font-size:1.04rem;line-height:1.35;transition:border-color .2s,transform .15s,background .2s,color .2s;opacity:0;animation:optin .45s var(--ease) forwards}
+@keyframes optin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.opt:hover{border-color:var(--wine);transform:translateX(5px)}
+.opt .k{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--bg2);font-family:var(--display);font-weight:800;font-size:.9rem;transition:background .2s}
+.opt.sel{background:var(--wine);border-color:var(--wine);color:var(--sand)}
+.opt.sel .k{background:rgba(245,235,208,.2)}
+.opt.sel::after{content:"✓";position:absolute;right:18px;font-family:var(--display);font-weight:900;font-size:1.2rem;animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:scale(2.2);opacity:0}to{transform:none;opacity:1}}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.kbd{font-size:.82rem;color:var(--muted)}
+
+/* wipe */
+#wipe{visibility:hidden;position:fixed;inset:0;z-index:80;background:radial-gradient(90% 90% at 80% 10%,var(--wine2),transparent 60%),var(--wine);color:var(--sand);display:grid;place-items:center;text-align:center;transform:translateY(105%);pointer-events:none;padding:24px}
+#wipe.go{visibility:visible;animation:wipe 1.15s var(--ease) forwards}
+@keyframes wipe{0%{transform:translateY(105%)}36%{transform:translateY(0)}64%{transform:translateY(0)}100%{transform:translateY(-105%)}}
+#wipe h2{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,13vw,10rem);line-height:.86;margin:18px 0 0;letter-spacing:-.02em}
+#wipe .n{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(5rem,20vw,14rem);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(245,235,208,.35);position:absolute;left:4vw;bottom:4vh}
+
+/* ===== RESULT ===== */
+.rtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:stretch}
+.scorecard{border-radius:32px;background:radial-gradient(120% 90% at 100% 0%,var(--wine2),transparent 60%),var(--wine);color:var(--sand);padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;isolation:isolate}
+.scorecard .bg{position:absolute;right:-20px;top:-40px;z-index:-1;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:260px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(245,235,208,.16)}
+.snum{display:flex;align-items:flex-end;gap:10px;margin:18px 0 8px}
+.snum b{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(5rem,13vw,8.5rem);line-height:.8}
+.snum small{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1rem;opacity:.75;padding-bottom:10px}
+.type{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:.95;letter-spacing:-.02em;margin:14px 0 10px}
+.scorecard p{margin:0;color:rgba(245,235,208,.88);max-width:44ch}
+.verdict{display:inline-block;margin-top:18px}
+.radarbox{border:2px solid var(--line);border-radius:32px;background:var(--card);padding:20px;display:flex;flex-direction:column}
+.radarbox h4{margin:4px 6px 0;font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:.95rem;letter-spacing:.06em;color:var(--wine)}
+.radar{width:100%;height:auto;display:block;margin:auto}
+.radar .shape{transform-origin:260px 186px;transform:scale(0);transition:transform 1.2s var(--ease) .2s}
+.radar.on .shape{transform:scale(1)}
+.radar text{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:15px;fill:var(--ink);text-transform:uppercase}
+.radar text.pct{font-family:var(--body);font-weight:600;font-size:14px;fill:var(--muted);text-transform:none}
+
+.ticket{position:relative;margin-top:28px;background:var(--card);border-radius:28px;padding:clamp(24px,4vw,40px);border:2px solid var(--line)}
+.ticket::before{content:"";position:absolute;left:28px;right:28px;top:-2px;height:2px;background:repeating-linear-gradient(90deg,var(--bg) 0 10px,transparent 10px 20px)}
+.stamp{position:absolute;right:clamp(16px,4vw,40px);top:clamp(18px,3vw,30px);border:3px solid var(--wine);color:var(--wine);border-radius:12px;padding:6px 12px;font-family:var(--display);font-stretch:118%;font-weight:900;letter-spacing:.12em;font-size:.9rem;transform:rotate(8deg);opacity:0}
+.stamp.on{animation:stamp .5s var(--ease) .9s forwards}
+@keyframes stamp{from{opacity:0;transform:rotate(8deg) scale(2.4)}to{opacity:.9;transform:rotate(8deg) scale(1)}}
+.ticket h3{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1;margin:0 0 6px;max-width:16ch}
+.ticket .sub{color:var(--muted);margin:0 0 22px}
+.fix{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px 0;border-top:2px dashed var(--line)}
+.fix .no{width:46px;height:46px;border-radius:14px;background:var(--wine);color:var(--sand);display:grid;place-items:center;font-family:var(--display);font-stretch:118%;font-weight:900;font-size:1.1rem}
+.fix .area{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.fix h5{margin:4px 0 6px;font-size:1.15rem;line-height:1.25}
+.fix p{margin:0 0 6px;color:var(--muted)}
+.fix p b{color:var(--ink)}
+.symp{border-left:5px solid var(--wine);padding:6px 0 6px 18px;margin:0 0 22px;max-width:62ch}
+.symp q{display:block;font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(1.2rem,2.8vw,1.6rem);line-height:1.1;quotes:"„" "“";margin:6px 0 8px}
+.symp small{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.symp p{margin:0;color:var(--muted)}
+.symp p b{color:var(--ink)}
+.loss{display:none;border-radius:22px;background:var(--ink);color:var(--sand);padding:22px 24px;margin:0 0 30px}
+.loss.on{display:block}
+.loss small{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.loss b{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2rem,6vw,3.4rem);line-height:.95;margin:8px 0 8px}
+.loss p{margin:0;color:rgba(245,235,208,.82);font-size:.95rem;max-width:58ch}
+.fix .lbl{font-weight:700;color:var(--ink)}
+.strong{display:flex;gap:14px;align-items:center;margin-top:8px;padding:16px 18px;border-radius:18px;background:var(--bg2);font-weight:600}
+.strong i{font-style:normal;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--sand)}
+
+.cta{margin-top:28px;border-radius:32px;padding:clamp(24px,5vw,44px);background:radial-gradient(90% 120% at 0% 100%,#381932 0%,transparent 60%),radial-gradient(90% 120% at 100% 0%,var(--wine2),transparent 55%),var(--wine);color:var(--sand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.cta h2{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,4.6vw,3.2rem);line-height:.92;letter-spacing:-.02em;margin:14px 0 14px}
+.cta p{color:rgba(245,235,208,.88);margin:0;max-width:44ch}
+.cta label{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px}
+.cta input{width:100%;padding:17px 18px;border-radius:16px;border:2px solid rgba(245,235,208,.35);background:rgba(245,235,208,.08);color:var(--sand);font-size:1rem;margin-bottom:14px}
+.cta input::placeholder{color:rgba(245,235,208,.55)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .row .btn{flex:1 1 auto}
+.done{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:rgba(245,235,208,.12);font-weight:600}
+.done.on{display:block;animation:rise .4s var(--ease)}
+.who{margin-top:16px;font-size:.9rem;color:rgba(245,235,208,.78)}
+.who b{color:var(--sand)}
+.again{text-align:center;margin-top:22px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 40px}
+footer a{color:inherit}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+/* responsive */
+@media (max-width:900px){
+  .start{grid-template-columns:1fr;gap:10px;min-height:0}
+  .seal{width:min(72vw,300px);margin:26px auto 0}
+  .quiz{grid-template-columns:1fr;gap:18px}
+  .panel{position:relative;top:0;min-height:0;padding:20px 22px;border-radius:24px}
+  .panel>.pill{align-self:flex-start}
+.panel .big{font-size:150px;bottom:-34px;right:-8px}
+  .panel .ar h2{font-size:clamp(1.8rem,8vw,2.6rem);margin:10px 0 6px}
+  .panel .ar p{font-size:.95rem}
+  .segs{margin-top:16px}
+  .rtop{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .opt{padding:16px 14px;font-size:1rem}
+  .seg span{font-size:.55rem}
+  .kbd{display:none}
+  .seg:not(.cur) span{visibility:hidden}
+  .panel .big{-webkit-text-stroke-color:rgba(245,235,208,.12)}
+  .symp{padding-right:84px}
+  .stamp{font-size:.75rem;padding:5px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .screen.on,.opt,.done.on{animation:none;opacity:1}
+  .seal svg.spin,.seal .core::after{animation:none}
+  #wipe.go{animation:none}
+  .radar .shape{transition:none}
+  .stamp.on{animation:none;opacity:.9}
+}
+</style>
+</head>
+<body>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div id="wipe" aria-hidden="true"><div><span class="pill sand" id="wipeTag">Bereich 01 / 05</span><h2 id="wipeName">Angebot</h2></div><span class="n" id="wipeNum">01</span></div>
+
+<header>
+  <a class="logo" href="/">KUNO<span></span></a>
+  <span class="hstat" id="hstat" aria-live="polite">Ad-Check</span>
+</header>
+
+<main>
+  <!-- START -->
+  <section class="screen on" id="s-start">
+    <div class="start">
+      <div>
+        <span class="pill">Ad-Check · 3 Minuten</span>
+        <h1 class="disp">Warum <span class="o">verkaufen</span>deine Ads <span class="s">nicht?</span></h1>
+        <p class="lead">14 Fragen, 3 Minuten. Du findest heraus, wo deine Ads Geld verlieren, woran du es merkst und was es dich gerade kostet.</p>
+        <button class="btn" id="startBtn">Check starten <span class="arr">→</span></button>
+        <p class="note">Je ehrlicher du antwortest, desto genauer dein Ergebnis. Kostenlos, ohne Anmeldung, nichts wird gespeichert.</p>
+        <ul class="areas" aria-label="Die 5 Bereiche">
+          <li><b>1</b>Angebot</li><li><b>2</b>Creatives</li><li><b>3</b>Werbekonto</li><li><b>4</b>Funnel</li><li><b>5</b>Organic</li>
+        </ul>
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg class="spin" viewBox="0 0 400 400"><defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
+          <circle cx="200" cy="200" r="194" fill="none" stroke="#7F011F" stroke-width="2"/>
+          <circle cx="200" cy="200" r="146" fill="none" stroke="#7F011F" stroke-width="2" stroke-dasharray="3 9"/>
+          <text font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="24" textLength="1060" lengthAdjust="spacing" fill="#7F011F" style="font-stretch:125%"><textPath href="#circ">ANGEBOT ✦ CREATIVES ✦ WERBEKONTO ✦ FUNNEL ✦ ORGANIC ✦ </textPath></text>
+        </svg>
+        <div class="core"><div><b>14</b><small>FRAGEN · 5 BEREICHE</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="s-q">
+    <div class="quiz">
+      <aside class="panel" aria-hidden="true">
+        <span class="big" id="pBig">01</span>
+        <span class="pill sand" id="pTag">Bereich 01 / 05</span>
+        <div class="ar"><h2 class="disp" id="pName">Angebot</h2><p id="pDesc"></p></div>
+        <div class="segs" id="segs"></div>
+      </aside>
+      <div class="qcard">
+        <div class="qmeta"><span class="qnum" id="qNum">Frage 01 / 14</span><span class="qbar"><i id="qBar"></i></span></div>
+        <div id="qBox"></div>
+        <div class="qnav"><button class="link" id="backBtn">← Zurück</button><span class="kbd">Tipp: Tasten A bis E</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-result">
+    <div class="rtop">
+      <div class="scorecard">
+        <span class="bg" id="rBg">0</span>
+        <span class="pill sand">Dein Ergebnis</span>
+        <div class="snum"><b id="scoreNum">0</b><small>/ 100</small></div>
+        <p class="type" id="type"></p>
+        <p id="typeText"></p>
+        <span class="pill sand verdict" id="verdict"></span>
+      </div>
+      <div class="radarbox">
+        <h4>Deine 5 Bereiche</h4>
+        <svg class="radar" id="radar" viewBox="0 0 520 390" role="img" aria-label="Ergebnis je Bereich"></svg>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <span class="stamp" id="stamp">BEFUND</span>
+      <div class="symp" id="symp"></div>
+      <div class="loss" id="loss"></div>
+      <h3 id="fixHead">Die 3 Dinge, die ich zuerst ändern würde</h3>
+      <p class="sub">Sortiert nach Hebel. Der erste Punkt bringt dir am meisten.</p>
+      <div id="fixes"></div>
+      <div class="strong" id="strong"></div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <span class="pill sand">Nächster Schritt</span>
+        <h2 id="ctaHead">Soll ich mir deine Ads selbst anschauen?</h2>
+        <p id="ctaText">Kostenlos: Ich schau mir deine laufenden Ads an und schick dir ein kurzes Video mit dem, was mir auffällt. Kein Verkaufsgespräch.</p>
+      </div>
+      <div>
+        <label for="site">Dein Shop, deine Website oder dein Instagram</label>
+        <input id="site" type="text" inputmode="url" autocomplete="url" placeholder="z. B. deinshop.de">
+        <div class="row">
+          <button class="btn sand" id="copyBtn">Ergebnis kopieren</button>
+          <a class="btn line" id="mailBtn" href="#">Per E-Mail</a>
+        </div>
+        <div class="done" id="done"><span id="doneText"></span><span id="igWrap"></span></div>
+        <div class="who">Du schreibst direkt mit <b>Kuno Hildebrandt</b>. Ads &amp; Copywriting, von E-Com bis High-Ticket.</div>
+      </div>
+    </div>
+    <p class="again"><button class="link" id="againBtn">Check nochmal machen</button></p>
+  </section>
+</main>
+
+<footer>© 2026 Kuno Hildebrandt · <a href="/">kunogrowth.de</a></footer>
+
+<script>
+(() => {
+  /* ===== EINSTELLUNGEN: hier kannst du anpassen ===== */
+  const CONFIG = {
+    instagram: '',                 // dein Instagram-Name ohne @, z. B. 'kuno.ads' -> zeigt nach dem Kopieren einen Button zum Chat
+    email: 'kunoh029@gmail.com'    // hierhin geht "Per E-Mail"
+  };
+  /* ================================================== */
+
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad = n => String(n).padStart(2, '0');
+
+  const AREAS = [
+    {id:'offer',   name:'Angebot',    short:'Angebot',  w:.30, desc:'Das Angebot entscheidet mehr als jede Ad.',
+     type:'Das Angebot bremst', typeText:'Solange dein Angebot nicht richtig zieht, zahlst du für jeden Kauf zu viel. Hier liegt dein größter Hebel.'},
+    {id:'creative',name:'Creatives',  short:'Creatives',w:.25, desc:'Heute ist das Creative deine Zielgruppe.',
+     type:'Zu wenig Munition', typeText:'Deine Ads zeigen dein Angebot zu wenigen Leuten auf zu wenige Arten. Hier liegt dein größter Hebel.'},
+    {id:'account', name:'Werbekonto', short:'Konto',    w:.15, desc:'Einfach aufbauen und Meta arbeiten lassen.',
+     type:'Das Werbekonto bremst', typeText:'Dein Konto ist so aufgebaut, dass Meta nur schwer lernt, wer bei dir kauft. Das kostet dich bei jedem Euro Budget.'},
+    {id:'funnel',  name:'Funnel',     short:'Funnel',   w:.15, desc:'Der Klick ist erst die halbe Miete.',
+     type:'Nach dem Klick geht es verloren', typeText:'Wer klickt, findet nicht schnell genug den Grund zu kaufen. Und wer zögert, wird nicht wieder abgeholt.'},
+    {id:'organic', name:'Organic',    short:'Organic',  w:.15, desc:'Vertrauen, das deine Ads später ernten.',
+     type:'Unsichtbar ohne Budget', typeText:'Sobald die Ads aus sind, passiert nichts mehr. Guter Organic-Content macht deine Ads günstiger.'}
+  ];
+
+  const QS = [
+    {id:'pain', a:-1, q:'Was nervt dich an deinen Ads gerade am meisten?', hint:'Wähl das, was am meisten wehtut.',
+     o:[['Jeder Kauf oder Lead kostet zu viel'],['Erst lief es gut, jetzt bricht alles ein'],['Viele Klicks, aber kaum Käufe'],['Ich weiß nicht, was ich als Nächstes testen soll'],['Ich hab noch keine Ads oder trau mich nicht ran']]},
+    {id:'type', a:-1, q:'Was verkaufst du?', hint:'Damit ich dein Ergebnis richtig einordne.',
+     o:[['E-Com oder Dropshipping'],['Coaching, Kurs oder Infoprodukt'],['Dienstleistung oder B2B'],['Etwas anderes']]},
+    {id:'budget', a:-1, q:'Wie viel gibst du im Monat für Ads aus?', hint:'Ungefähr reicht.',
+     o:[['Noch gar nichts'],['Unter 1.000 €'],['1.000 bis 5.000 €'],['5.000 bis 20.000 €'],['Über 20.000 €']]},
+
+    {id:'o1', a:0, title:'Dein Angebot ist ein Nice-to-have', q:'Wie dringend brauchen deine Kunden, was du verkaufst?', hint:'Denk an deinen typischen Kunden, nicht an deinen besten.',
+     o:[['Eher spontan, es ist ein schönes Extra',0],['Sie spüren das Problem jeden Tag oder wollen das Ergebnis unbedingt',3],['Sie finden es gut, aber es eilt nicht',1]],
+     sym:'Leute finden dein Angebot gut, kaufen aber nicht. Oder nur mit Rabatt.',
+     cost:'Ohne Druck, jetzt zu handeln, musst du jeden Kauf teuer erkaufen.',
+     fix:'Verkauf das Ergebnis, nicht das Produkt. Zeig in den Ads, welches Problem du löst und was es kostet, nichts zu tun.'},
+    {id:'o2', a:0, title:'Der Kunde trägt das ganze Risiko', q:'Jemand sieht deine Ad zum ersten Mal. Woran merkt er, dass es bei ihm klappt?', hint:'Stell dir jemanden vor, der dich noch nie gesehen hat.',
+     o:[['An ein paar Bewertungen auf der Seite',1],['Eigentlich muss er uns einfach vertrauen',0],['An vielen Bewertungen und Vorher-Nachher-Beispielen',2],['An Ergebnissen anderer Kunden und einer Garantie, die schon in der Ad steht',3]],
+     sym:'Viele legen in den Warenkorb oder fragen nach, springen aber kurz vor dem Kauf ab.',
+     cost:'Jeder Zweifel kostet dich Käufe, für die du den Klick schon bezahlt hast.',
+     fix:'Sammle Beweise systematisch und nimm das Risiko raus: eine Garantie, die du in den Ads zeigst und nicht im Kleingedruckten versteckst.'},
+    {id:'o3', a:0, title:'Der Weg zum Ergebnis ist zu lang', q:'Wie lange dauert es nach dem Kauf, bis dein Kunde merkt: Das hat sich gelohnt?', hint:'Aus seiner Sicht, nicht aus deiner.',
+     o:[['Ein paar Tage, und er muss kaum etwas dafür tun',3],['Ein paar Wochen, er muss selbst dranbleiben',1],['Monate, und er muss viel selbst umsetzen',0]],
+     sym:'Kunden kaufen einmal und kommen nicht wieder. Oder es gibt Rückgaben und Beschwerden.',
+     cost:'Je länger der Kunde warten und selbst arbeiten muss, desto weniger ist dein Angebot für ihn wert. Das macht jeden Verkauf teurer.',
+     fix:'Bau einen schnellen ersten Erfolg ein und nimm ihm Arbeit ab: Vorlagen, fertige Bausteine, ein einfacher Start.'},
+    {id:'o4', a:0, title:'Dich unterscheidet nichts', q:'Ein Kunde vergleicht dich mit der Konkurrenz. Was gibt am Ende den Ausschlag?', hint:'Sei ehrlich, nur dann hilft dir das Ergebnis.',
+     o:[['Meistens der Preis',0],['Unsere Qualität, wir sind einfach besser',1],['Dass wir etwas anbieten, das es so sonst nirgends gibt',3],['Weiß ich ehrlich gesagt nicht',0]],
+     sym:'Du hörst oft: „Woanders ist es günstiger.“',
+     cost:'Wenn dich nichts unterscheidet, kämpfst du über den Preis. Dabei verliert immer der mit der kleineren Marge.',
+     fix:'Gib deinem Angebot etwas Eigenes: eine benannte Methode, ein Bündel oder einen Bonus, den es nur bei dir gibt.'},
+
+    {id:'c1', a:1, title:'Deine Ads sind sich zu ähnlich', q:'Leg deine letzten 5 Ads nebeneinander. Wie sehen sie aus?', hint:'Gemeint sind neue Ads, nicht neue Kampagnen.',
+     o:[['Ziemlich ähnlich, nur Text oder Bild ist anders',1],['Komplett verschieden: andere Person, anderes Format, andere Botschaft',3],['Es gab in letzter Zeit keine 5 neuen Ads',0]],
+     sym:'Neue Ads laufen kurz gut und brechen dann ein. Die Kosten pro Kauf steigen Woche für Woche.',
+     cost:'Meta zeigt fast gleiche Ads immer wieder denselben Leuten. Du zahlst für Reichweite, die du schon hattest.',
+     fix:'Teste Konzepte statt Varianten: Founder-Video, Kundenstimme, Demo, Static mit einer starken Zahl. Jedes Konzept spricht andere Käufer an.'},
+    {id:'c2', a:1, title:'Du verschenkst die ersten 3 Sekunden', q:'Was sieht man in den ersten 3 Sekunden deiner Ads?', hint:'Schau dir deine wichtigste Ad an.',
+     o:[['Unser Logo oder das Produkt',0],['Einen Satz, der das Problem des Kunden anspricht',2],['Je nach Version andere Einstiege, wir behalten den besten',3],['Keine Ahnung, das Video fängt einfach an',0]],
+     sym:'Viele Impressionen, aber kaum jemand schaut länger als ein paar Sekunden.',
+     cost:'Wer im ersten Moment nicht hängen bleibt, sieht dein Angebot nie. Bezahlt hast du ihn trotzdem.',
+     fix:'Schreib für dein bestes Video 5 bis 10 neue Hooks und teste sie gegeneinander. Das ist der günstigste Hebel überhaupt.'},
+
+    {id:'a1', a:2, title:'Neue Ads haben keine Chance', q:'Was passiert meistens, wenn du eine neue Ad startest?', hint:'Grob reicht. Wenn du es nicht weißt, ist das auch eine Antwort.',
+     o:[['Sie läuft in einer eigenen Test-Kampagne, Gewinner wandern in die Hauptkampagne',3],['Sie läuft neben den alten und bekommt kaum Budget',1],['Ich starte dafür eine neue Kampagne mit eigener Zielgruppe',0],['Weiß ich nicht genau',0]],
+     sym:'Neue Ads bekommen kaum Budget, oder jede neue Kampagne fängt wieder bei null an.',
+     cost:'Dein Budget verteilt sich zu dünn, Meta lernt langsamer, und gute Ideen sterben, bevor sie zeigen können, was sie können.',
+     fix:'Vereinfache: breit ausspielen, neue Creatives in einer eigenen Test-Kampagne, Gewinner in eine Kampagne zum Skalieren.'},
+    {id:'a2', a:2, title:'Du steuerst blind', q:'Stimmen die Verkäufe im Werbekonto mit deinem Shop oder CRM überein?', hint:'Leads zählen genauso.',
+     o:[['Hab ich nie verglichen',0],['Ja, fast genau, Pixel und Conversions API sind eingerichtet',3],['Grob, aber es fehlen einige',1]],
+     sym:'Shop und Werbekonto zeigen unterschiedliche Zahlen, und du weißt nicht, welcher du glauben sollst.',
+     cost:'Meta optimiert auf unvollständige Daten. Im schlimmsten Fall schaltest du deine besten Ads ab.',
+     fix:'Prüf, ob Pixel und Conversions API jeden Kauf oder Lead melden. Dann entscheide nach Kosten pro Ergebnis, nicht nach Likes.'},
+
+    {id:'f1', a:3, title:'Ad und Seite passen nicht zusammen', q:'Jemand klickt auf deine Ad. Wo landet er?', hint:'Die Seite direkt hinter der Ad.',
+     o:[['Auf einer Seite, die genau das Versprechen der Ad weiterführt',3],['Auf der Startseite',0],['Auf der Produkt- oder Angebotsseite',2]],
+     sym:'Gute Klickrate, aber kaum Käufe oder Anfragen.',
+     cost:'Jeder Klick, der auf der falschen Seite landet, ist bezahltes Geld, das direkt wieder rausgeht.',
+     fix:'Schick jede Ad auf eine Seite, die genau ihr Versprechen weiterführt: gleiche Worte, gleiches Bild, ein klarer nächster Schritt.'},
+    {id:'f2', a:3, title:'Du lässt fast Überzeugte gehen', q:'Jemand war auf deiner Seite und hat nicht gekauft. Was passiert dann?', hint:'Die wenigsten kaufen beim ersten Kontakt.',
+     o:[['Er sieht dieselben Ads nochmal',1],['Er bekommt eigene Ads mit Beweisen und Antworten auf Einwände, dazu E-Mails oder Nachrichten',3],['Nichts, er ist weg',0]],
+     sym:'Viele Besucher, aber nur wenige kaufen beim ersten Mal.',
+     cost:'Die meisten kaufen nicht beim ersten Kontakt. Ohne Nachfassen schenkst du sie der Konkurrenz.',
+     fix:'Fass nach: Retargeting-Ads, die Einwände beantworten und Beweise zeigen, dazu eine kurze E-Mail- oder WhatsApp-Strecke.'},
+
+    {id:'g1', a:4, title:'Ohne Budget bist du unsichtbar', q:'Wie läuft dein organischer Content gerade?', hint:'Instagram, TikTok, YouTube oder LinkedIn.',
+     o:[['Wir posten kaum oder unregelmäßig',0],['Regelmäßig, aber fast nur Werbung für unser Produkt',1],['Regelmäßig Mehrwert und Beweise, die besten Posts testen wir auch als Ads',3],['Unterhaltsam, aber ohne Bezug zum Verkauf',1]],
+     sym:'Sobald du die Ads pausierst, kommt fast nichts mehr rein.',
+     cost:'Wer nach einer Ad dein Profil checkt und dort nichts Überzeugendes findet, kauft seltener. Das macht jede Ad teurer.',
+     fix:'Poste regelmäßig Mehrwert und Beweise rund um dein Angebot und teste deine besten Posts auch als Ads.'}
+  ];
+  const N = QS.length;
+  const ans = {};
+  let i = 0, lock = false, lastArea = null;
+
+  /* segments */
+  $('segs').innerHTML = AREAS.map((a, k) => `<div class="seg" data-k="${k}"><i></i><span>${a.short}</span></div>`).join('');
+  function updatePanel(q){
+    const k = q.a < 0 ? 0 : q.a, A = AREAS[k];
+    const label = q.a < 0 ? 'Kurz vorab' : `Bereich ${pad(k+1)} / 05`;
+    $('pTag').textContent = label;
+    $('pName').textContent = q.a < 0 ? 'Über dich' : A.name;
+    $('pDesc').textContent = q.a < 0 ? 'Drei kurze Fragen, damit ich dein Ergebnis richtig einordne.' : A.desc;
+    $('pBig').textContent = q.a < 0 ? '00' : pad(k+1);
+    document.querySelectorAll('.seg').forEach(s => {
+      const sk = +s.dataset.k, inArea = QS.filter(x => x.a === sk), done = inArea.filter(x => QS.indexOf(x) < i).length;
+      s.querySelector('i').style.setProperty('--w', (done / inArea.length * 100) + '%');
+      s.classList.toggle('cur', sk === q.a);
+    });
+  }
+
+  function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); }
+
+  function wipe(k, then){
+    if (reduce){ then(); return; }
+    const w = $('wipe'); $('wipeTag').textContent = `Bereich ${pad(k+1)} / 05`; $('wipeName').textContent = AREAS[k].name; $('wipeNum').textContent = pad(k+1);
+    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); w.onanimationend = () => w.classList.remove('go');
+    setTimeout(then, 480);
+  }
+
+  function renderQ(){
+    const q = QS[i];
+    $('qNum').textContent = `Frage ${pad(i+1)} / ${N}`;
+    $('qBar').style.width = (i / N * 100) + '%';
+    $('hstat').textContent = `${Math.round(i / N * 100)} % geschafft`;
+    updatePanel(q);
+    const box = $('qBox');
+    box.innerHTML = `<h3>${q.q}</h3><p class="hint">${q.hint}</p><div class="opts" role="radiogroup" aria-label="${q.q.replace(/"/g,'')}"></div>`;
+    const opts = box.querySelector('.opts');
+    q.o.forEach((o, k) => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (ans[q.id] === k ? ' sel' : '');
+      b.style.animationDelay = (reduce ? 0 : 60 * k) + 'ms';
+      b.setAttribute('role','radio'); b.setAttribute('aria-checked', ans[q.id] === k);
+      b.innerHTML = `<span class="k">${String.fromCharCode(65+k)}</span><span>${o[0]}</span>`;
+      b.addEventListener('click', () => pick(k, b));
+      opts.appendChild(b);
+    });
+    $('backBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
+  }
+
+  function go(to){
+    const prevA = QS[i] ? QS[i].a : null; i = to; const q = QS[i];
+    if (q.a >= 0 && q.a !== lastArea && (prevA === null || q.a > prevA)){ lastArea = q.a; wipe(q.a, renderQ); }
+    else { lastArea = q.a; renderQ(); }
+  }
+
+  function pick(k, b){
+    if (lock) return; lock = true;
+    ans[QS[i].id] = k;
+    b.parentElement.querySelectorAll('.opt').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-checked','false'); });
+    b.classList.add('sel'); b.setAttribute('aria-checked','true');
+    setTimeout(() => { lock = false; if (i < N - 1) go(i + 1); else result(); }, reduce ? 80 : 340);
+  }
+
+  $('startBtn').addEventListener('click', () => { lastArea = null; show('s-q'); i = 0; lastArea = -1; renderQ(); });
+  $('backBtn').addEventListener('click', () => { if (i > 0){ i--; lastArea = QS[i].a; renderQ(); } });
+  $('againBtn').addEventListener('click', () => { for (const k in ans) delete ans[k]; show('s-q'); i = 0; lastArea = -1; renderQ(); });
+  document.addEventListener('keydown', e => {
+    if (!$('s-q').classList.contains('on') || e.target.tagName === 'INPUT') return;
+    const k = e.key.toUpperCase().charCodeAt(0) - 65, opts = $('qBox').querySelectorAll('.opt');
+    if (e.key.length === 1 && k >= 0 && k < opts.length) opts[k].click();
+  });
+
+  /* radar */
+  function radar(vals){
+    const cx = 260, cy = 186, R = 136, ang = k => (-90 + k * 72) * Math.PI / 180;
+    const pt = (k, r) => [cx + Math.cos(ang(k)) * r, cy + Math.sin(ang(k)) * r];
+    const poly = r => AREAS.map((_, k) => pt(k, r).join(',')).join(' ');
+    let s = '';
+    [.25,.5,.75,1].forEach(f => s += `<polygon points="${poly(R*f)}" fill="${f===1?'rgba(127,1,31,.04)':'none'}" stroke="rgba(56,25,50,.16)" stroke-width="1.2"/>`);
+    AREAS.forEach((_, k) => { const [x, y] = pt(k, R); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(56,25,50,.16)" stroke-width="1.2"/>`; });
+    const dp = vals.map((v, k) => pt(k, R * Math.max(.04, v)).join(',')).join(' ');
+    s += `<g class="shape"><polygon points="${dp}" fill="rgba(127,1,31,.22)" stroke="#7F011F" stroke-width="3" stroke-linejoin="round"/>${vals.map((v, k) => { const [x, y] = pt(k, R * Math.max(.04, v)); return `<circle cx="${x}" cy="${y}" r="5.5" fill="#7F011F" stroke="#FBF5E4" stroke-width="2"/>`; }).join('')}</g>`;
+    AREAS.forEach((a, k) => { const [x, y] = pt(k, R + 22), anchor = Math.abs(x - cx) < 10 ? 'middle' : (x > cx ? 'start' : 'end'), dy = y < cy - 60 ? -8 : (y > cy + 40 ? 14 : 0);
+      s += `<text x="${x}" y="${y + dy}" text-anchor="${anchor}">${a.name}</text><text class="pct" x="${x}" y="${y + dy + 16}" text-anchor="${anchor}">${Math.round(vals[k]*100)} %</text>`; });
+    const el = $('radar'); el.innerHTML = s; el.classList.remove('on'); void el.getBoundingClientRect(); requestAnimationFrame(() => el.classList.add('on'));
+  }
+
+  let summary = () => '';
+  function result(){
+    $('qBar').style.width = '100%'; $('hstat').textContent = 'Fertig';
+    const scored = QS.filter(q => q.a >= 0).map((q, n) => { const pts = q.o[ans[q.id]][1], max = Math.max(...q.o.map(o => o[1])); return {q, n, pts, max, r: pts / max}; });
+    const areaVals = AREAS.map((_, k) => { const xs = scored.filter(s => s.q.a === k); return xs.reduce((a, s) => a + s.pts, 0) / xs.reduce((a, s) => a + s.max, 0); });
+    const score = Math.round(AREAS.reduce((a, A, k) => a + A.w * areaVals[k], 0) * 100);
+    // weakest area: lowest value, ties -> higher weight
+    const order = AREAS.map((A, k) => ({k, v: areaVals[k], w: A.w})).sort((a, b) => a.v - b.v || b.w - a.w);
+    const weakA = order[0], strongA = [...order].sort((a, b) => b.v - a.v || b.w - a.w)[0];
+    const top = scored.filter(s => s.r < 1).sort((a, b) => (a.r - b.r) || (AREAS[b.q.a].w - AREAS[a.q.a].w) || (a.n - b.n)).slice(0, 3);
+
+    let typeT, typeX;
+    if (score >= 80 && weakA.v >= .66){ typeT = 'Bereit zum Skalieren'; typeX = 'Deine Basis ist stark. Jetzt geht es darum, mehr Budget sauber reinzustecken, ohne dass die Kosten davonlaufen.'; }
+    else { typeT = AREAS[weakA.k].type; typeX = AREAS[weakA.k].typeText; }
+    let v;
+    if (score >= 80) v = 'Starke Basis'; else if (score >= 60) v = 'Da liegt Geld auf dem Tisch'; else if (score >= 35) v = 'Deine Ads bremsen sich selbst'; else v = 'Deine Ads verbrennen Budget';
+    $('type').textContent = typeT; $('typeText').textContent = typeX; $('verdict').textContent = v;
+
+    $('fixHead').textContent = top.length === 3 ? 'Die 3 Dinge, die ich zuerst ändern würde' : (top.length ? `Die ${top.length === 1 ? 'eine Sache' : '2 Dinge'}, die ich zuerst ändern würde` : 'Kaum Baustellen gefunden');
+    $('fixes').innerHTML = top.map((s, k) => `<div class="fix"><span class="no">${k+1}</span><div><span class="area">${AREAS[s.q.a].name}</span><h5>${s.q.title}</h5><p><span class="lbl">Woran du es merkst:</span> ${s.q.sym}</p><p><span class="lbl">Was es dich kostet:</span> ${s.q.cost}</p><p><b>Was ich machen würde:</b> ${s.q.fix}</p></div></div>`).join('');
+    const painTxt = QS[0].o[ans.pain][0];
+    $('symp').innerHTML = top.length ? `<small>Dein Symptom</small><q>${painTxt}</q><p>Das ist meistens nur das Symptom, nicht die Ursache. Bei dir liegt die Ursache vor allem im Bereich <b>${AREAS[weakA.k].name}</b>: <b>${(scored.filter(x => x.q.a === weakA.k).sort((p, q) => p.r - q.r)[0]).q.title}</b>.</p>` : `<small>Dein Symptom</small><q>${painTxt}</q><p>Deine Basis ist stark. Dein Problem liegt eher im Feinschliff als im Fundament.</p>`;
+    const LOSS = [null, ['bis zu 200 €','bis zu 2.400 €'], ['200 bis 1.000 €','2.400 bis 12.000 €'], ['1.000 bis 4.000 €','12.000 bis 48.000 €'], ['über 4.000 €','über 48.000 €']];
+    const lo = $('loss');
+    if (score < 80 && LOSS[ans.budget]){ lo.innerHTML = `<small>Rechenbeispiel</small><b>${LOSS[ans.budget][0]} im Monat</b><p>So viel versickert bei deinem Budget, wenn an diesen Stellen nur jeder fünfte Euro verloren geht. Aufs Jahr sind das ${LOSS[ans.budget][1]}. Das ist eine Beispielrechnung, keine Messung.</p>`; lo.classList.add('on'); }
+    else if (ans.budget === 0){ lo.innerHTML = `<small>Bevor du startest</small><b>Erst die Basis, dann Budget</b><p>Jede Ad, die du ohne diese Basis startest, verbrennt Geld, bevor sie überhaupt lernen kann.</p>`; lo.classList.add('on'); }
+    else lo.classList.remove('on');
+    $('strong').innerHTML = `<i>✓</i><span>Dein stärkster Bereich: <b>${AREAS[strongA.k].name}</b> mit ${Math.round(strongA.v*100)} %. Darauf kannst du aufbauen.</span>`;
+    $('strong').style.display = strongA.v >= .5 ? 'flex' : 'none';
+
+    const noAds = ans.budget === 0;
+    if (noAds){ $('ctaHead').textContent = 'Soll ich dir vor der ersten Ad helfen?'; $('ctaText').textContent = 'Kostenlos: Ich schau mir deine Seite und dein Angebot an und sag dir in einem kurzen Video, was ich vor der ersten Ad ändern würde.'; }
+    else { $('ctaHead').textContent = 'Soll ich mir deine Ads selbst anschauen?'; $('ctaText').textContent = 'Kostenlos: Ich schau mir deine laufenden Ads an und schick dir ein kurzes Video mit dem, was mir auffällt. Kein Verkaufsgespräch.'; }
+
+    const typeAns = QS[1].o[ans.type][0], budget = QS[2].o[ans.budget][0], painAns = QS[0].o[ans.pain][0];
+    summary = site => `Hey Kuno, hier ist mein Ad-Check:\n\nScore: ${score}/100\nTyp: ${typeT}\n\n${AREAS.map((A, k) => `${A.name}: ${Math.round(areaVals[k]*100)} %`).join('\n')}\n\nBaustellen: ${top.map(s => s.q.title).join('; ') || 'keine große'}\nWas mich nervt: ${painAns}\nIch verkaufe: ${typeAns}\nAd-Budget im Monat: ${budget}\nMeine Seite: ${site || '(trag ich gleich nach)'}\n\nSchau gern mal drüber!`;
+
+    show('s-result');
+    radar(areaVals);
+    const st = $('stamp'); st.classList.remove('on'); void st.offsetWidth; st.classList.add('on');
+    const num = $('scoreNum'), bgn = $('rBg');
+    if (reduce){ num.textContent = score; bgn.textContent = score; }
+    else { const t0 = performance.now(); const tick = now => { const p = Math.min(1, (now - t0) / 1300), val = Math.round(score * (1 - Math.pow(1 - p, 3))); num.textContent = val; bgn.textContent = val; if (p < 1) requestAnimationFrame(tick); else burst(); }; requestAnimationFrame(tick); }
+    $('done').classList.remove('on'); updateMail();
+  }
+
+  function updateMail(){ $('mailBtn').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Mein Ad-Check')}&body=${encodeURIComponent(summary($('site').value.trim()))}`; }
+  $('site').addEventListener('input', updateMail);
+  $('copyBtn').addEventListener('click', async () => {
+    const s = summary($('site').value.trim()); let ok = false;
+    try { await navigator.clipboard.writeText(s); ok = true; } catch(e) {
+      const ta = document.createElement('textarea'); ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch(e2) {} ta.remove(); }
+    $('doneText').textContent = ok ? 'Kopiert! Geh jetzt zurück in unseren Instagram-Chat und füg es dort ein.' : 'Kopieren hat nicht geklappt. Schick mir dein Ergebnis per E-Mail oder schreib mir deinen Score in den Chat.';
+    $('igWrap').innerHTML = CONFIG.instagram ? `<br><br><a class="btn sand" href="https://ig.me/m/${encodeURIComponent(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram-Chat öffnen</a>` : '';
+    $('done').classList.add('on');
+  });
+
+  /* shard burst */
+  const cv = $('burst'), ctx = cv.getContext('2d');
+  function burst(){
+    if (reduce) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const r = $('scoreNum').getBoundingClientRect(), ox = r.left + r.width/2, oy = r.top + r.height/2;
+    const ps = Array.from({length:80}, () => { const a = Math.random()*Math.PI*2, v = 4 + Math.random()*10; return {x:ox, y:oy, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 3, s:4 + Math.random()*10, rot:Math.random()*6, vr:(Math.random()-.5)*.4, c: Math.random() < .55 ? '#7F011F' : (Math.random() < .5 ? '#E8143F' : '#381932')}; });
+    let f = 0;
+    (function loop(){ ctx.clearRect(0,0,W,H); f++;
+      ps.forEach(p => { p.vx *= .97; p.vy = p.vy * .97 + .35; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.max(0, 1 - f/85); ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.moveTo(0,-p.s); ctx.lineTo(p.s*.6,p.s*.7); ctx.lineTo(-p.s*.8,p.s*.4); ctx.fill(); ctx.restore(); });
+      if (f < 85) requestAnimationFrame(loop); else ctx.clearRect(0,0,W,H); })();
+  }
+})();
+</script>
+</body>
+</html>

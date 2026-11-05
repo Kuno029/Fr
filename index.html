@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7F011F">
-<title>Kuno Hildebrandt | Growth Operator</title>
-<meta name="description" content="Kuno Hildebrandt, Growth Operator: Offer Building, Meta Ads, Organic, Creative Strategy, Funnels, Copywriting und Coaching für Marketer.">
+<title>Kuno Hildebrandt | Ads &amp; Copywriting</title>
+<meta name="description" content="Kuno Hildebrandt, Ads &amp; Copywriting. Ads, die verkaufen. Von E-Com bis High-Ticket. Gedacht als ganzes System bis zum Verkauf. Kostenloser Ad-Check in 3 Minuten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -132,31 +132,97 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .tip{margin:0;opacity:.9;min-height:3.2em}
 @media (max-width:860px){.meter-grid{grid-template-columns:1fr}}
 
-/* Hook wall */
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin:-26px 0 44px}
-.badges span{font-family:var(--display);font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:99px;background:var(--magenta);color:var(--sand)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-20px 0 30px}
-.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+/* Chips */
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.chip:hover{transform:translateY(-2px)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.hook{perspective:1200px;min-height:300px;border:none;padding:0;background:none;cursor:pointer;text-align:left;color:inherit}
-.hook-in{position:relative;width:100%;height:100%;min-height:300px;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
-.hook.flip .hook-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:26px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
-.front{background:var(--card)}
-.front q{font-family:var(--display);font-weight:800;font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.22;letter-spacing:-.015em;quotes:none}
-.front .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
-.stagepill{font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg2);color:var(--ink)}
-.back{transform:rotateY(180deg);background:linear-gradient(150deg,#381932,#7F011F);color:#F5EBD0}
-.back dl{margin:0;display:grid;gap:12px}
-.back dt{font-size:.82rem;opacity:.65}
-.back dd{margin:0;font-weight:600}
-.back .why{font-size:.95rem;opacity:.9;margin:0}
-.hook[hidden]{display:none}
-@media (max-width:900px){.hooks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.hooks{grid-template-columns:1fr}.hook,.hook-in{min-height:260px}}
-.src{margin-top:22px;color:var(--muted);font-size:.92rem}
 
+/* Hook-Labor */
+.lab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.lab-in{position:sticky;top:100px;border-radius:30px;padding:clamp(22px,3.5vw,34px);background:var(--plum);color:var(--sand)}
+.lab-in .fld{display:block;margin-bottom:16px}
+.lab-in .fld span{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;opacity:.85}
+.lab-in input{width:100%;font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:16px;border:2px solid rgba(245,235,208,.25);background:rgba(245,235,208,.08);color:var(--sand);transition:border-color .2s,background .2s}
+.lab-in input::placeholder{color:rgba(245,235,208,.45)}
+.lab-in input:focus{outline:none;border-color:#E8143F;background:rgba(245,235,208,.14)}
+.lab-in .angles{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.lab-in .chip{border-color:rgba(245,235,208,.5);color:var(--sand)}
+.lab-in .chip[aria-pressed="true"]{background:var(--sand);color:#7F011F;border-color:var(--sand)}
+.lab-in .btn{width:100%;justify-content:center;background:#E8143F;color:#fff}
+.lab-out{display:grid;gap:14px}
+.hk{position:relative;border:2px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,28px);background:var(--card);transition:border-color .2s,transform .25s}
+.hk:hover{border-color:var(--magenta);transform:translateX(6px) rotate(-.4deg)}
+.hk q{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.15rem,2.1vw,1.5rem);line-height:1.18;letter-spacing:-.02em;quotes:none;margin-bottom:16px}
+.hk q mark{background:none;color:var(--magenta);box-shadow:inset 0 -.28em 0 color-mix(in srgb,var(--cyan) 22%,transparent)}
+.hk .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;color:var(--muted)}
+.hk .stagepill{font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg2);color:var(--ink)}
+.hk .why{margin:12px 0 0;color:var(--muted);font-size:.96rem;max-width:58ch}
+.hk .copy{margin-left:auto;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
+.hk .copy.ok{background:var(--magenta);border-color:var(--magenta);color:var(--sand)}
+.hk.pop{animation:hkIn .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes hkIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.nda{display:flex;gap:14px;align-items:flex-start;margin-top:26px;padding:18px 20px;border-radius:20px;border:2px dashed var(--magenta);color:var(--ink);max-width:70ch}
+.nda b{font-family:var(--display);color:var(--magenta)}
+.nda i{flex:none;font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--magenta);color:var(--sand)}
+.buddy{margin-top:18px;padding:22px 24px;border-radius:24px;background:var(--bg2);transform:rotate(-.6deg)}
+.buddy p{margin:0 0 16px;font-size:1.1rem;color:var(--ink);max-width:60ch}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.lab-in{position:relative;top:0}}
+
+/* Ad-Check Band */
+.check{position:relative;border-radius:40px;padding:clamp(26px,5vw,64px);background:radial-gradient(110% 90% at 0% 0%,#A3052B 0%,transparent 55%),#7F011F;color:#F5EBD0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.check .kick{display:inline-block;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border-radius:99px;background:#F5EBD0;color:#7F011F;margin-bottom:22px}
+.check h2{color:#F5EBD0;text-transform:uppercase;font-size:clamp(2rem,3.9vw,4rem);line-height:.9;max-width:none}
+.check>div{position:relative;z-index:1}
+.check h2 .ol{display:block;color:transparent;-webkit-text-stroke:2px #F5EBD0}
+.check h2 .stk{display:inline-block;background:#F5EBD0;color:#7F011F;padding:.02em .18em 0;border-radius:.1em;transform:rotate(-3deg);margin-top:.08em}
+.check p{color:rgba(245,235,208,.88);font-size:1.12rem;max-width:44ch;margin:0 0 26px}
+.check .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.check .pills li{display:flex;align-items:center;gap:8px;font-weight:600;padding:7px 14px 7px 7px;border-radius:99px;background:rgba(245,235,208,.12);border:1px solid rgba(245,235,208,.25)}
+.check .pills b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F5EBD0;color:#7F011F;font-size:.78rem}
+.check .btn.hot{background:#F5EBD0;color:#7F011F;box-shadow:0 14px 50px -10px rgba(0,0,0,.5)}
+.check small{display:block;margin-top:14px;color:rgba(245,235,208,.7)}
+.seal{position:absolute;right:-70px;top:-70px;width:260px;height:260px;opacity:.22;animation:spin 22s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.q1{position:relative;z-index:1;border-radius:30px;background:#F5EBD0;color:#381932;padding:clamp(20px,3vw,28px);box-shadow:0 30px 80px -30px rgba(0,0,0,.6);transform:rotate(1.5deg);transition:transform .3s}
+.q1:hover{transform:rotate(0deg)}
+.q1 .qh{display:flex;align-items:center;gap:12px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:.78rem;letter-spacing:.1em;color:#7F011F;margin-bottom:12px}
+.q1 .qh i{flex:1;height:6px;border-radius:9px;background:rgba(56,25,50,.12);overflow:hidden}
+.q1 .qh i::after{content:"";display:block;height:100%;width:var(--p,0%);background:#7F011F;transition:width .5s}
+.q1 h3{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+.q1 .opts{display:grid;gap:8px}
+.q1 .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px solid rgba(56,25,50,.14);background:#FBF5E4;color:#381932;padding:11px 14px;border-radius:16px;cursor:pointer;font-weight:600;font-size:.98rem;transition:border-color .2s,transform .2s,background .2s,color .2s}
+.q1 .opt:hover{border-color:#7F011F;transform:translateX(4px)}
+.q1 .opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#EBDCB8;font-family:var(--display);font-size:.85rem}
+.q1 .opt[aria-pressed="true"]{background:#7F011F;color:#F5EBD0;border-color:#7F011F}
+.q1 .opt[aria-pressed="true"] b{background:rgba(245,235,208,.2);color:#F5EBD0}
+.q1 .ans{margin-top:14px;min-height:0}
+.q1 .ans p{color:#381932;font-size:1rem;margin:0 0 12px;max-width:none}
+.q1 .ans a{font-family:var(--display);font-weight:800;color:#7F011F}
+@media (max-width:900px){.check{grid-template-columns:1fr}.check h2{font-size:clamp(2rem,9vw,4rem)}}
+
+/* Angebotsleiter */
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end}
+.rung{position:relative;display:flex;flex-direction:column;gap:10px;border:2px solid var(--line);border-radius:24px;padding:22px 18px;background:var(--card);min-height:calc(300px + var(--i)*30px);transition:border-color .2s,transform .25s,box-shadow .25s}
+.rung:hover{border-color:var(--magenta);transform:translateY(-8px);box-shadow:0 24px 50px -28px var(--magenta)}
+.rung .n{font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--magenta)}
+.rung h3{font-family:var(--display);font-size:1.08rem;line-height:1.1;letter-spacing:-.02em;margin:0}
+.rung .price{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:.85rem;padding:6px 11px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.rung p{margin:0;color:var(--muted);font-size:.95rem}
+.rung.free .price{background:#E8143F;color:#fff}
+.rung.top{background:var(--panel);color:var(--sand);border-color:transparent}
+.rung.top p{color:rgba(245,235,208,.85)}
+.rung.top .n{-webkit-text-stroke-color:var(--sand)}
+.rung.top .price{background:var(--sand);color:#7F011F}
+.rung a{margin-top:auto;font-weight:700;color:var(--magenta)}
+@media (max-width:1100px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}.rung{min-height:0}}
+@media (max-width:620px){.ladder{grid-template-columns:1fr}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,1.1,.3,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}.hk.pop{animation:none}}
 /* Process */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .step{border-top:4px solid var(--magenta);padding-top:20px;position:relative}
@@ -221,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .track{animation:none}
   html{scroll-behavior:auto}
   .swap{animation:none}
-  .hook-in{transition:none}
+  .rv{opacity:1!important;transform:none!important}
 }
 
 /* Foto */
@@ -256,24 +322,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <a href="#ueber">Über mich</a>
     <a href="#engpass">Engpass</a>
     <a href="#offer">Offer</a>
-    <a href="#hooks">Hooks</a>
-    <a href="#coaching">Coaching</a>
+    <a href="#labor">Hook-Labor</a>
+    <a href="#modelle">Angebot</a>
+    <a href="#kontakt">Kontakt</a>
     <button class="theme-btn" id="themeBtn" aria-label="Hell- oder Dunkelmodus wechseln">◐</button>
-    <a href="#kontakt" class="cta-mini">Kontakt</a>
+    <a href="audit.html" class="cta-mini">Ad-Check</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <p class="hello"><span class="av me-img" role="img" aria-label="Foto von Kuno Hildebrandt"></span>Kuno Hildebrandt, Growth Operator</p>
+    <p class="hello"><span class="av me-img" role="img" aria-label="Foto von Kuno Hildebrandt"></span>Kuno Hildebrandt, Ads &amp; Copywriting</p>
     <h1>
-      <span class="row">Ich skaliere.</span>
-      <span class="row outline">Egal wen.</span>
-      <span class="row role" id="role">Coaches.</span>
+      <span class="row">Ads, die</span>
+      <span class="row outline">verkaufen.</span>
+      <span class="row role" id="role">Für E-Com.</span>
     </h1>
     <div class="hero-foot">
-      <p>Offer, Ads, Organic, Funnel, Copy. Ich baue das ganze System und nicht nur ein Teil davon. <b>Und wenn dein Offer nicht trägt, baue ich dir eins, das trägt.</b></p>
+      <div>
+        <p>Von E-Com bis High-Ticket. Angebot, Creatives, Copy und Funnel, gedacht als ein System bis zum Verkauf. <b>Und wenn dein Angebot nicht trägt, sag ich dir das. Bevor du noch mehr Budget verbrennst.</b></p>
+        <div class="hero-cta"><a class="btn hot magnetic" href="audit.html">Ad-Check starten <span aria-hidden="true">→</span></a><a class="btn ghost magnetic" href="#labor">Hook bauen</a></div>
+      </div>
       <div class="hud" role="status" aria-live="polite">
         <b id="count">0</b>
         <small>Leads eingesammelt. Beweg die Maus, klick für mehr Budget.</small>
@@ -283,12 +353,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </header>
 
 <div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="track">
-  <span>Offer Building</span><span>Meta Ads</span><span>Organic Content</span><span>Creative Strategy</span><span>Media Buying</span><span>Funnels</span>
-  <span>Offer Building</span><span>Meta Ads</span><span>Organic Content</span><span>Creative Strategy</span><span>Media Buying</span><span>Funnels</span>
+  <span>Meta Ads</span><span>Copywriting</span><span>Hooks</span><span>Ad-Skripte</span><span>Creative Strategy</span><span>Offer Building</span>
+  <span>Meta Ads</span><span>Copywriting</span><span>Hooks</span><span>Ad-Skripte</span><span>Creative Strategy</span><span>Offer Building</span>
 </div></div>
 <div class="marquee two" aria-hidden="true"><div class="track">
-  <span>Landing Pages</span><span>Copywriting</span><span>Marketer Coaching</span><span>No-Brainer Offers</span><span>Growth Ops</span>
-  <span>Landing Pages</span><span>Copywriting</span><span>Marketer Coaching</span><span>No-Brainer Offers</span><span>Growth Ops</span>
+  <span>Ad Audits</span><span>Funnels</span><span>Landing Pages</span><span>VSLs</span><span>Marketer Coaching</span>
+  <span>Ad Audits</span><span>Funnels</span><span>Landing Pages</span><span>VSLs</span><span>Marketer Coaching</span>
 </div></div></div>
 
 <!-- Über mich -->
@@ -301,7 +371,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div>
       <h2>Hi, ich bin Kuno.</h2>
       <p>Ich komme aus Performance Marketing, Media Buying und Copywriting. Vor allem für High-Ticket-Angebote im B2B und in Financial Services.</p>
-      <p>Ich denke nicht in einzelnen Ads, sondern im ganzen System: vom Angebot über die Creatives bis zum Abschluss. Und wenn eine Stelle hakt, repariere ich genau die.</p>
+      <p>Ich habe Meta Ads gefahren, VSLs und Ad-Skripte geschrieben, Funnels gebaut und Editoren geführt. Ich denke nicht in einzelnen Ads, sondern im ganzen System: vom Angebot über die Creatives bis zum Verkauf.</p>
+      <ul class="facts"><li>Meta Ads</li><li>Copywriting</li><li>VSLs &amp; Ad-Skripte</li><li>Funnels</li><li>Ben Heath Meta Ads Academy</li></ul>
     </div>
   </div>
 </section>
@@ -310,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="engpass" style="padding-top:0">
   <div class="wrap">
     <h2>Wo hakt es bei dir?</h2>
-    <p class="lead">Wachstum scheitert fast immer an einer Stelle. Wähl deine, und du siehst, was ich dort mache.</p>
+    <p class="lead">Ads scheitern fast immer an einer Stelle. Wähl deine, und du siehst, was ich dort mache.</p>
     <div class="finder">
       <div class="probs" role="tablist" aria-label="Engpässe" id="probs"></div>
       <div class="fix" id="fix" role="tabpanel" aria-live="polite"></div>
@@ -346,19 +417,53 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
-<!-- Hook wall -->
-<section id="hooks" style="padding-top:0">
+<!-- Hook-Labor -->
+<section id="labor" style="padding-top:0">
   <div class="wrap">
-    <h2>Hooks, die ich geschrieben habe.</h2>
-    <p class="lead">Echte Hooks aus einer laufenden Kampagne für UK-Unternehmer. Mit genau diesen Hooks: <b style="color:var(--ink)">Special Ad Category smart umgangen und High-Ticket-Leads geholt.</b> Tipp eine Karte an, um die Strategie dahinter zu sehen.</p>
-    <div class="badges"><span>✦ Ohne Special Ad Category</span><span>✦ High-Ticket-Leads</span><span>✦ Financial Services</span></div>
-    <div class="filters" role="group" aria-label="Nach Awareness-Stufe filtern" id="filters">
-      <button class="chip" aria-pressed="true" data-f="all">Alle</button>
-      <button class="chip" aria-pressed="false" data-f="Unaware">Unaware</button>
-      <button class="chip" aria-pressed="false" data-f="Problem aware">Problem aware</button>
-      <button class="chip" aria-pressed="false" data-f="Solution aware">Solution aware</button>
+    <h2>Bau dir deinen Hook.</h2>
+    <p class="lead">Die ersten drei Sekunden entscheiden, ob jemand weiterschaut. Gib ein, was du verkaufst, und du bekommst drei Hooks nach drei verschiedenen Prinzipien. Aus derselben Bibliothek, mit der ich selbst schreibe.</p>
+    <div class="lab">
+      <form class="lab-in" id="labForm" autocomplete="off">
+        <label class="fld"><span>Was verkaufst du?</span><input id="inP" maxlength="60" placeholder="z. B. Hautpflege für Männer"></label>
+        <label class="fld"><span>Wen willst du erreichen?</span><input id="inZ" maxlength="60" placeholder="z. B. Männer über 30"></label>
+        <label class="fld"><span>Welches Problem löst du?</span><input id="inS" maxlength="60" placeholder="z. B. unreine Haut"></label>
+        <div class="angles" role="group" aria-label="Ton wählen" id="angles">
+          <button type="button" class="chip" aria-pressed="true" data-a="hart">Harte Wahrheit</button>
+          <button type="button" class="chip" aria-pressed="false" data-a="sarkasmus">Sarkasmus</button>
+          <button type="button" class="chip" aria-pressed="false" data-a="ego">Ego</button>
+          <button type="button" class="chip" aria-pressed="false" data-a="szene">Szene</button>
+        </div>
+        <button type="submit" class="btn magnetic">Neu würfeln 🎲</button>
+      </form>
+      <div>
+        <div class="lab-out" id="labOut" aria-live="polite"></div>
+        <p class="nda"><i aria-hidden="true">✦</i><span><b>Warum hier keine Kunden-Hooks stehen:</b> Was ich für Kunden schreibe, gehört meinen Kunden. Das bleibt vertraulich, auch bei dir.</span></p>
+        <div class="buddy"><p>Ich würde dir ja jetzt erklären, wie wir das noch mehr auf dich und dein Angebot zuschneiden und wie es danach weitergeht. Hatte aber kein Bock, das hier zu kompliziert zu machen.</p><a class="btn hot magnetic" href="mailto:kunoh029@gmail.com?subject=Hook-Labor">Meld dich einfach, mein Freund <span aria-hidden="true">→</span></a></div>
+      </div>
     </div>
-    <div class="hooks" id="hookgrid"></div>
+  </div>
+</section>
+
+<!-- Ad-Check -->
+<section id="check" style="padding-top:0">
+  <div class="wrap">
+    <div class="check">
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealp" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text font-family="Archivo" font-weight="900" font-size="17" letter-spacing="3" fill="#F5EBD0"><textPath href="#sealp">ANGEBOT ✦ CREATIVES ✦ WERBEKONTO ✦ FUNNEL ✦ ORGANIC ✦</textPath></text></svg>
+      <div>
+        <span class="kick">Ad-Check · 3 Minuten</span>
+        <h2>Warum <span class="ol">verkaufen</span> deine Ads <span class="stk">nicht?</span></h2>
+        <p>14 Fragen, 3 Minuten. Du findest heraus, wo deine Ads Geld verlieren, woran du es merkst und was es dich gerade kostet.</p>
+        <ul class="pills"><li><b>1</b>Angebot</li><li><b>2</b>Creatives</li><li><b>3</b>Werbekonto</li><li><b>4</b>Funnel</li><li><b>5</b>Organic</li></ul>
+        <a class="btn hot magnetic" href="audit.html">Check starten <span aria-hidden="true">→</span></a>
+        <small>Kostenlos, ohne Anmeldung, nichts wird gespeichert.</small>
+      </div>
+      <div class="q1" id="q1">
+        <div class="qh">FRAGE 01 / 14 <i></i></div>
+        <h3>Was nervt dich an deinen Ads gerade am meisten?</h3>
+        <div class="opts" id="q1opts"></div>
+        <div class="ans" id="q1ans" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -366,13 +471,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="ablauf" style="padding-top:0">
   <div class="wrap">
     <h2>So steige ich ein.</h2>
-    <p class="lead">Wie ein Operator, nicht wie eine Agentur. Erst verstehen, dann bauen, dann skalieren.</p>
+    <p class="lead">Wie ein Partner, nicht wie eine Agentur. Erst verstehen, dann bauen, dann skalieren.</p>
     <div class="progress" aria-hidden="true"><i id="bar"></i></div>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Diagnose</h3><p>Zahlen, Offer, Funnel und Creatives ansehen. Den einen Engpass finden, der gerade alles bremst.</p></div>
-      <div class="step"><div class="num">2</div><h3>Offer</h3><p>Wenn das Angebot nicht trägt, bauen wir es um. Bis es für die Zielgruppe ein No-Brainer ist.</p></div>
-      <div class="step"><div class="num">3</div><h3>Engine</h3><p>Meta Ads, Organic, Landingpage und Funnel. Creatives nach Awareness-Stufe, sauberes Testing.</p></div>
-      <div class="step"><div class="num">4</div><h3>Skalieren</h3><p>Was funktioniert, bekommt mehr Budget. Und dein Team lernt, das System selbst zu fahren.</p></div>
+      <div class="step"><div class="num">1</div><h3>Diagnose</h3><p>Angebot, Creatives, Werbekonto und Funnel ansehen. Die eine Stelle finden, an der dein Geld verloren geht.</p></div>
+      <div class="step"><div class="num">2</div><h3>Angebot</h3><p>Trägt das Angebot nicht, fangen wir dort an. Sonst macht jede Ad es nur teurer.</p></div>
+      <div class="step"><div class="num">3</div><h3>Creatives &amp; Copy</h3><p>Hooks, Ad-Texte, Skripte und Statics. Wirklich verschiedene Ideen statt fünf Farben derselben Ad.</p></div>
+      <div class="step"><div class="num">4</div><h3>Skalieren</h3><p>Was funktioniert, bekommt mehr Budget. Was nicht funktioniert, fliegt raus.</p></div>
     </div>
   </div>
 </section>
@@ -408,23 +513,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
-<!-- Models -->
+<!-- Angebotsleiter -->
 <section id="modelle" style="padding-top:0">
   <div class="wrap">
     <h2>Wie wir zusammenarbeiten.</h2>
-    <p class="lead">Du entscheidest, wie tief ich einsteige.</p>
-    <div class="models">
-      <div class="model star"><h3>Growth Operator</h3><p>Ich übernehme das Wachstum komplett, vom Offer bis zum Media Buying. Mit Beteiligung am Ergebnis.</p></div>
-      <div class="model"><h3>Done for you</h3><p>Fester Umfang: Offer, Ads, Funnel oder Creatives. Ich baue es, dein Team betreibt es.</p></div>
-      <div class="model"><h3>Coaching</h3><p>1:1 für dich oder deine Marketer. Wir arbeiten an euren echten Kampagnen.</p></div>
+    <p class="lead">Du gehst nur so weit, wie es für dich Sinn ergibt. Die ersten zwei Stufen kosten nichts.</p>
+    <div class="ladder">
+      <div class="rung free" style="--i:0"><span class="n">1</span><span class="price">Kostenlos</span><h3>Ad-Check</h3><p>14 Fragen, 3 Minuten. Du siehst, wo deine Ads Geld verlieren.</p><a href="audit.html">Starten →</a></div>
+      <div class="rung free" style="--i:1"><span class="n">2</span><span class="price">Kostenlos</span><h3>Mini-Audit-Video</h3><p>3 Minuten Video. Ich schau mir deine Ads in der Meta-Werbebibliothek an.</p></div>
+      <div class="rung" style="--i:2"><span class="n">3</span><span class="price">5 Werktage</span><h3>Ad-Audit</h3><p>In 5 Werktagen: die 5 wichtigsten Fixes und 5 neue Hooks, per Video oder Call. Wird angerechnet, wenn wir weitermachen.</p></div>
+      <div class="rung" style="--i:3"><span class="n">4</span><span class="price">Paket</span><h3>Creative- &amp; Copy-Paket</h3><p>Hooks, Ad-Texte, Skripte und Statics. Geschnitten von meinem Editor-Team.</p></div>
+      <div class="rung top" style="--i:4"><span class="n">5</span><span class="price">Retainer</span><h3>Done-for-you Ads</h3><p>Ich übernehme deine Ads komplett. Nur wenn es auf beiden Seiten passt.</p></div>
+      <div class="rung" style="--i:5"><span class="n">6</span><span class="price">1:1</span><h3>Coaching</h3><p>1:1 für Gründer oder Marketer, an euren echten Kampagnen.</p></div>
     </div>
   </div>
 </section>
 
 <section id="kontakt">
   <div class="wrap">
-    <p class="big">Lass uns<span>skalieren.</span></p>
-    <div class="cta-row"><a class="btn hot magnetic" href="mailto:kunoh029@gmail.com?subject=Growth%20Anfrage">Gespräch anfragen</a><span class="av me-img" role="img" aria-label="Kuno Hildebrandt"></span><small>Du sprichst direkt mit mir. Kein Vertriebler, kein Junior.</small></div>
+    <p class="big">Lass uns<span>verkaufen.</span></p>
+    <div class="cta-row"><a class="btn hot magnetic" href="mailto:kunoh029@gmail.com?subject=Anfrage%20Ads%20%26%20Copy">Gespräch anfragen</a><a class="btn ghost magnetic" href="audit.html" style="color:var(--sand);box-shadow:inset 0 0 0 2px var(--sand)">Erst den Ad-Check machen</a><span class="av me-img" role="img" aria-label="Kuno Hildebrandt"></span><small>Du sprichst direkt mit mir. Kein Vertriebler, kein Junior.</small></div>
   </div>
 </section>
 
@@ -504,7 +612,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   requestAnimationFrame(tick);
 
   /* Role scramble */
-  const roles = ['Coaches.','E-Com Brands.','Agenturen.','Finanz-Offers.','Gründer.','Infoprodukte.','dich.'];
+  const roles = ['Für E-Com.','Für High-Ticket.','Für Coaches.','Für Agenturen.','Für Gründer.','Für Kurse.','Für dich.'];
   const roleEl = $('role'); let ri = 0; const glyphs = '▲◆●✦#%&@$+*';
   function scramble(to){
     if (reduce){ roleEl.textContent = to; return; }
@@ -563,29 +671,74 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   }
   s.forEach(e => e.addEventListener('input', calc)); calc();
 
-  /* Hook wall */
-  const hooks = [
-    {q:"Seven-figure company. And one email from a fintech app can switch your whole international side off. Still feel like the boss?", st:'Problem aware', pain:'Abhängigkeit von einem Anbieter', ang:'Sieben Stellen Umsatz, aber ein Starter-Setup', why:'Trifft das Ego: Er ist der Chef, aber ein Support-Ticket entscheidet.'},
-    {q:"You question every invoice. You've never once questioned the thing your whole company depends on. Bit embarrassing, isn't it?", st:'Unaware', pain:'Blinder Fleck', ang:'Klug genug zum Aufbauen, zu beschäftigt zum Hinterfragen', why:'Er prüft alles. Der Widerspruch macht neugierig, ohne das Produkt zu nennen.'},
-    {q:"You think you're running your business. You're running whatever one country lets you run.", st:'Problem aware', pain:'Kontrollverlust', ang:'Du führst die Firma, aber nicht den Boden darunter', why:'Kurz, hart, dreht sein Selbstbild in einem Satz um.'},
-    {q:"Seven figures and you're still a puppet. Someone else holds the strings on everything your business stands on.", st:'Problem aware', pain:'Kontrollverlust', ang:'Erfolg nach außen, Fremdbestimmung nach innen', why:'Starkes Bild statt Erklärung. Provoziert, damit er weiterliest.'},
-    {q:"You've thought about leaving the UK. You're not going to. So stop daydreaming and fix the actual problem.", st:'Problem aware', pain:'Auswanderungsgedanken, Familie', ang:'Du musst nicht gehen, um unabhängig zu werden', why:'Spricht einen geheimen Gedanken aus und löst ihn sofort auf.'},
-    {q:"You built a seven-figure business. Why are you taking structure advice from a 22-year-old with a ring light?", st:'Solution aware', pain:'Schlechte, billige Beratung', ang:'Echte Unternehmer gegen Ringlicht-Gurus', why:'Grenzt vom Markt ab, ohne einen Konkurrenten zu nennen.'},
-    {q:"Your whole family lives off your business. And your business lives off one country. You'd call that reckless if anyone else did it.", st:'Problem aware', pain:'Familie, Verlustangst', ang:'Das Business trägt die ganze Familie', why:'Er würde es bei jedem anderen verurteilen. Bei sich hat er nie hingeschaut.'},
-    {q:"Most founders build their plan B the day they need it. That's not a plan. That's panic.", st:'Problem aware', pain:'Kein Backup', ang:'Plan B wird zu spät gebaut', why:'Wortspiel mit Rhythmus. Bleibt hängen und verkauft das Timing.'},
-    {q:"Paying £299 for a company abroad when you're sitting on serious capital isn't smart. It's cheap. There's a difference.", st:'Solution aware', pain:'Billige Lösungen', ang:'Smart gegen billig', why:'Holt den ab, der schon Angebote vergleicht, und rahmt den Preis neu.'}
+  /* Hook-Labor */
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const T = {
+    hart:[
+      {t:'Dein Problem ist nicht {S}. Dein Problem ist, dass du seit Monaten das Falsche dagegen machst.', st:'Problem aware', f:'Harte Wahrheit', w:'Sagt, was sonst keiner sagt. Und lenkt den Blick weg von der Ausrede, hin zur Lösung.'},
+      {t:'Mehr vom Gleichen löst {S} nicht. Etwas anderes schon.', st:'Problem aware', f:'Gegen die Annahme', w:'Widerspricht dem, was jeder glaubt. Genau da bleibt der Daumen stehen.'},
+      {t:'Gegen {S} immer das Gleiche zu probieren ist wie Vollgas mit angezogener Handbremse.', st:'Problem aware', f:'Bild statt Begriff', w:'Ein Bild bleibt im Kopf. Ein Fachbegriff nicht.'},
+      {t:'{P} funktioniert. Dein bisheriger Plan gegen {S} nicht.', st:'Solution aware', f:'Provokation', w:'Zwei kurze Sätze, ein Stich, sofort aufgelöst. Kein Wort zu viel.'}
+    ],
+    sarkasmus:[
+      {t:'{S}? Liegt bestimmt am Wetter. Oder am Mond. Ganz sicher nicht an deinem Plan.', st:'Problem aware', f:'Sarkasmus', w:'Der Witz zielt auf die Ausrede, nicht auf den Menschen. Er fühlt sich ertappt und lacht trotzdem.'},
+      {t:'Alle verkaufen dir Tricks gegen {S}. Und du wunderst dich, warum du das Problem immer noch hast.', st:'Solution aware', f:'Feind benennen', w:'Ein gemeinsamer Gegner. Ab dem zweiten Satz steht ihr auf derselben Seite.'},
+      {t:'Du hältst {S} inzwischen für normal? Glückwunsch. Du hast dich an ein Problem gewöhnt.', st:'Unaware', f:'Weckruf mit Ironie', w:'Holt Leute ab, die ihr Problem schon gar nicht mehr sehen.'},
+      {t:'Du wirst {S} nie wieder los. Entspann dich, stimmt nicht. Aber mit deinem jetzigen Plan fast.', st:'Problem aware', f:'Musterbruch', w:'Erst Schock, dann sofort die Auflösung. Der Kopf will wissen, wie es weitergeht.'}
+    ],
+    ego:[
+      {t:'Du prüfst jede Rechnung zweimal. Aber {S} lässt du einfach laufen?', st:'Problem aware', f:'Ego-Treffer', w:'Er ist sorgfältig. Nur hier nicht. Den Widerspruch will er sofort auflösen.'},
+      {t:'Was hast du eigentlich gegen {S} gemacht? Und warum hast du damit aufgehört?', st:'Problem aware', f:'Unangenehme Frage', w:'Eine Frage, auf die man keine gute Antwort hat. Genau deshalb schaut man weiter.'},
+      {t:'In einem Jahr sagst du: Ich wusste es. Ich hab {S} nur nie richtig angegangen.', st:'Problem aware', f:'Zukunft und Reue', w:'Verlust wirkt stärker als Gewinn. Niemand will sich diesen Satz selbst sagen hören.'},
+      {t:'Du bist gut in dem, was du tust. Warum hast du dann immer noch {S}?', st:'Problem aware', f:'Lob plus Stich', w:'Erst Anerkennung, dann der Widerspruch. Das Ego will die Frage beantworten.'}
+    ],
+    szene:[
+      {t:'Abends, Handy in der Hand, und da ist es wieder: {S}.', st:'Unaware', f:'Szene', w:'Zeigen statt behaupten. Er sieht sich selbst, bevor du überhaupt etwas verkaufst.'},
+      {t:'An alle {Z}: Du kennst {S}? Dann liegt es wahrscheinlich nicht an dem, was du denkst.', st:'Unaware', f:'Symptom-Callout', w:'Nur die richtige Person fühlt sich angesprochen. Der Hook stoppt und filtert zugleich.'},
+      {t:'Du hast schon Geld gegen {S} ausgegeben, und nichts hat sich geändert?', st:'Problem aware', f:'Ja-Frage', w:'Ein ehrliches Ja im Kopf, und er ist drin. Kein Trick, nur seine eigene Lage.'},
+      {t:'{P} gibt es längst. Und du bekämpfst {S} immer noch wie vor zehn Jahren.', st:'Solution aware', f:'Kontrast', w:'Zwei Dinge, die nicht zusammenpassen. Der Kontrast macht die Lücke sichtbar.'}
+    ]
+  };
+  const inP = $('inP'), inZ = $('inZ'), inS = $('inS'), labOut = $('labOut');
+  let angle = 'hart', seed = 0;
+  const val = (el, d) => esc(el.value.trim() || d);
+  function fill(t){
+    const P = val(inP,'Hautpflege für Männer'), Z = val(inZ,'Männer über 30'), S = val(inS,'unreine Haut');
+    let h = t.replace(/\{P\}/g, `<mark>${P}</mark>`).replace(/\{Z\}/g, Z).replace(/\{S\}/g, `<mark>${S}</mark>`);
+    return h.replace(/^<mark>(.)/, (m,c) => '<mark>' + c.toUpperCase());
+  }
+  function renderLab(anim){
+    const list = T[angle];
+    const pick = [0,1,2].map(i => list[(i + seed) % list.length]);
+    labOut.innerHTML = pick.map((x,i) => `<article class="hk${anim?' pop':''}" style="animation-delay:${i*.08}s"><q>${fill(x.t)}</q><div class="meta"><span class="stagepill">${x.st}</span><span>Formel: ${x.f}</span><button type="button" class="copy">Kopieren</button></div><p class="why">${x.w}</p></article>`).join('');
+    labOut.querySelectorAll('.copy').forEach(b => { hot(b); b.addEventListener('click', () => {
+      const txt = b.closest('.hk').querySelector('q').textContent;
+      const done = () => { b.textContent = 'Kopiert ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Kopieren'; b.classList.remove('ok'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
+    }); });
+  }
+  let lt; [inP,inZ,inS].forEach(el => el.addEventListener('input', () => { clearTimeout(lt); lt = setTimeout(() => renderLab(false), 120); }));
+  document.querySelectorAll('#angles .chip').forEach(c => { hot(c); c.addEventListener('click', () => {
+    document.querySelectorAll('#angles .chip').forEach(x => x.setAttribute('aria-pressed', x===c));
+    angle = c.dataset.a; seed = 0; renderLab(true); }); });
+  $('labForm').addEventListener('submit', e => { e.preventDefault(); seed++; renderLab(true); });
+  renderLab(false);
+
+  /* Ad-Check Frage 1 */
+  const q1 = [
+    ['A','Jeder Kauf oder Lead kostet zu viel','Teure Ergebnisse liegen selten am Budget. Meistens am Angebot oder am Creative. Der Check zeigt dir, an welchem.'],
+    ['B','Erst lief es gut, jetzt bricht alles ein','Klingt nach müden Creatives. Kommt ständig vor. Der Check zeigt dir, ob es wirklich daran liegt.'],
+    ['C','Viele Klicks, aber kaum Käufe','Dann verlierst du das Geld nach dem Klick. Oft passen Ad und Seite nicht zusammen.'],
+    ['D','Ich weiß nicht, was ich als Nächstes testen soll','Dann fehlt dir kein Einfall, sondern ein Plan. Der Check sagt dir, wo du anfängst.'],
+    ['E','Ich hab noch keine Ads oder trau mich nicht ran','Gut. Dann machst du die teuren Fehler gar nicht erst. Der Check zeigt, ob dein Angebot bereit ist.']
   ];
-  const grid = $('hookgrid');
-  hooks.forEach(h => { const b = document.createElement('button'); b.className = 'hook'; b.dataset.st = h.st;
-    b.setAttribute('aria-label', 'Hook umdrehen: ' + h.q);
-    b.innerHTML = `<div class="hook-in"><div class="face front"><q>${h.q}</q><div class="meta"><span class="stagepill">${h.st}</span><span>Umdrehen ↻</span></div></div>
-      <div class="face back" aria-hidden="true"><dl><div><dt>Schmerz</dt><dd>${h.pain}</dd></div><div><dt>Angle</dt><dd>${h.ang}</dd></div></dl><p class="why">${h.why}</p></div></div>`;
-    b.addEventListener('click', () => b.classList.toggle('flip')); hot(b); grid.appendChild(b); });
-  const chips = document.querySelectorAll('.chip');
-  chips.forEach(c => { hot(c); c.addEventListener('click', () => {
-    chips.forEach(x => x.setAttribute('aria-pressed', x===c));
-    grid.querySelectorAll('.hook').forEach(h => { h.hidden = !(c.dataset.f === 'all' || h.dataset.st === c.dataset.f); h.classList.remove('flip'); });
-  }); });
+  const q1o = $('q1opts'), q1a = $('q1ans'), q1el = $('q1');
+  q1.forEach(([k,t,r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed','false');
+    b.innerHTML = `<b>${k}</b>${t}`; hot(b);
+    b.addEventListener('click', () => { q1o.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x===b));
+      q1el.style.setProperty('--p','7%');
+      q1a.innerHTML = `<div class="swap"><p>${r}</p><a href="audit.html">Weiter mit Frage 2 von 14 →</a></div>`; });
+    q1o.appendChild(b); });
 
   /* Process bar on scroll */
   const bar = $('bar'), steps = document.querySelector('.steps');
@@ -621,6 +774,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     por.style.setProperty('--ry', ((e.clientX-r.left)/r.width-.5)*14+'deg'); por.style.setProperty('--rx', -((e.clientY-r.top)/r.height-.5)*14+'deg'); });
     por.addEventListener('pointerleave', () => { por.style.setProperty('--rx','0deg'); por.style.setProperty('--ry','0deg'); }); }
   document.querySelectorAll('a,.theme-btn').forEach(hot);
+
+  /* Reveal beim Scrollen */
+  if ('IntersectionObserver' in window && !reduce){
+    const els = document.querySelectorAll('section h2, section .lead, .step, .rung, .prob, .skill, .facts li, .nda, .coach-card, .q1');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el => { const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty('--d', Math.min(sib,6)*.06 + 's'); el.classList.add('rv'); io.observe(el); });
+  }
 })();
 </script>
 </body>
