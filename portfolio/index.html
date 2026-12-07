@@ -47,7 +47,7 @@ nav a:hover{color:var(--wine)}
 @media (max-width:720px){nav a:not(.btn){display:none}}
 
 /* Hero */
-.hero{padding:64px 0 0}
+.hero{padding-top:64px}
 .eyebrow{color:var(--wine);margin-bottom:20px}
 h1{font-family:var(--display);font-weight:900;font-stretch:68%;text-transform:uppercase;font-size:clamp(60px,11vw,150px);line-height:.86;margin:0;text-wrap:balance}
 h1 em{font-style:normal;color:var(--wine)}
@@ -166,6 +166,31 @@ h2{font-family:var(--display);font-weight:900;font-stretch:70%;text-transform:up
 .lightbox .close{background:var(--sand)}
 .lightbox video,.lightbox img{width:100%;max-height:86vh;object-fit:contain;background:var(--ink)}
 
+/* Mobile polish */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .hero{padding-top:40px}
+  h1{font-size:clamp(52px,15vw,80px)}
+  .lead{font-size:17.5px}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .stats{margin-top:34px}
+  .stat{padding:16px 0 18px}
+  section{padding-top:64px}
+  .cards{gap:40px}
+  .card{padding:22px 18px 18px;min-height:0}
+  .card .name,.card.wide .name{font-size:30px}
+  .card.wide .num,.card.feature .num{font-size:clamp(48px,15vw,66px)}
+  .strip{grid-template-columns:repeat(4,1fr);gap:6px}
+  .badge{font-size:9px;padding:2px 5px;top:6px;left:6px}
+  .play{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .ads{gap:12px}
+  .ad figcaption{font-size:13px}
+  .modal{padding:40px 10px}
+  .sheet-head{padding-top:26px}
+  .contact{margin-top:64px;padding:52px 0 46px}
+  .contact p{font-size:17px}
+}
 /* Services */
 .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
 .svc{padding:24px 22px 26px 0;border-bottom:1px solid var(--line)}
@@ -273,8 +298,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <p>Want to know what's holding your offer back? Message me. I'll tell you straight if I can help.</p>
         <div class="lines">
           <div><span class="mono">Website</span><a href="https://kunogrowth.de">kunogrowth.de</a></div>
+          <div><span class="mono">Email</span><a href="mailto:kunoh029@gmail.com">kunoh029@gmail.com</a></div>
           <div><span class="mono">Instagram</span>Kuno Growth</div>
-          <div><span class="mono">Phone / WhatsApp</span>+49 174 6608342</div>
+          <div><span class="mono">Phone / WhatsApp</span><a href="https://wa.me/491746608342">+49 174 6608342</a></div>
         </div>
       </div>
     </div>
@@ -315,15 +341,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <script>
 /* Only these creatives are cleared for sharing. Redacted brands have no real name anywhere in this file. */
 const ADS = {
-  breevo: [
-    {type:"static", src:"/portfolio/media/breevo-scent-picker.jpg", ratio:"4/5", title:"Scent Picker", tag:"Static · Quiz angle"},
-    {type:"static", src:"/portfolio/media/breevo-gym.jpg", ratio:"4/5", title:"Between Sets", tag:"Static · Gym moment"},
-    {type:"static", src:"/portfolio/media/breevo-smoke-break.jpg", ratio:"4/5", title:"Smoke Break", tag:"Static · Humor"},
-    {type:"static", src:"/portfolio/media/breevo-lipstick.jpg", ratio:"4/5", title:"Not a Lipstick", tag:"Static · Pattern interrupt"},
-    {type:"static", src:"/portfolio/media/breevo-confession.jpg", ratio:"4/5", title:"The Confession", tag:"Static · Honest copy"},
-    {type:"static", src:"/portfolio/media/breevo-no-caffeine.jpg", ratio:"4/5", title:"No Caffeine", tag:"Static · Energy without coffee"},
-    {type:"static", src:"/portfolio/media/breevo-ice-cold.jpg", ratio:"4/5", title:"Ice Cold", tag:"Static · Sensory"},
-    {type:"static", src:"/portfolio/media/breevo-callouts.jpg", ratio:"4/5", title:"Feature Callouts", tag:"Static · Benefits"}
+  dtc: [
+    {type:"static", src:"/portfolio/media/dtc-scent-picker.jpg", ratio:"4/5", title:"Scent Picker", tag:"Static · Quiz angle"},
+    {type:"static", src:"/portfolio/media/dtc-gym.jpg", ratio:"4/5", title:"Between Sets", tag:"Static · Gym moment"},
+    {type:"static", src:"/portfolio/media/dtc-smoke-break.jpg", ratio:"4/5", title:"Smoke Break", tag:"Static · Humor"},
+    {type:"static", src:"/portfolio/media/dtc-lipstick.jpg", ratio:"4/5", title:"Not a Lipstick", tag:"Static · Pattern interrupt"},
+    {type:"static", src:"/portfolio/media/dtc-confession.jpg", ratio:"4/5", title:"The Confession", tag:"Static · Honest copy"},
+    {type:"static", src:"/portfolio/media/dtc-no-caffeine.jpg", ratio:"4/5", title:"No Caffeine", tag:"Static · Energy without coffee"},
+    {type:"static", src:"/portfolio/media/dtc-ice-cold.jpg", ratio:"4/5", title:"Ice Cold", tag:"Static · Sensory"},
+    {type:"static", src:"/portfolio/media/dtc-callouts.jpg", ratio:"4/5", title:"Feature Callouts", tag:"Static · Benefits"}
   ],
   al: [
     {type:"video", src:"/portfolio/media/al-1-a6-hook-a.mp4", poster:"/portfolio/media/al-1-a6-hook-a.jpg", ratio:"9/16", title:"Founder Ad 01", tag:"Video · 9:16"},
@@ -340,10 +366,10 @@ const ADS = {
 
 const CASES = [
   {
-    id:"breevo", file:"CASE 00 · DTC LAUNCH", wide:true, redact:false,
-    name:"Breevo", tag:"DTC · E-commerce · Germany · New",
+    id:"dtc", file:"CASE 00 · DTC LAUNCH", wide:true, redact:false,
+    name:"DTC Launch", tag:"DTC · E-commerce · Germany · New",
     short:"First-time founder, a product nobody searches for, zero brand and zero data on day one.",
-    offer:"Breevo nasal inhaler sticks with essential oils in four scents: Tropical, Mint, Wintermint and Lavender. A first-time founder's first brand.",
+    offer:"A nasal inhaler stick with essential oils in four scents. A first-time founder's first brand.",
     role:"Role: launch marketing, creative strategy, ad copy and shop concept",
     problem:"A new founder, a product category most people have never heard of and no brand behind it. It looks like a lip balm, nobody searches for it, and there was no data to learn from.",
     did:[
@@ -355,9 +381,8 @@ const CASES = [
     lesson:"<b>Honest status:</b> this is an early-stage launch, not a scale story yet. It shows how I build DTC creatives and a launch from day one.",
     metric:{v:"5 sales", l:"in the first 24h after launch"},
     metrics:[{v:"5", l:"sales in the first 24 hours"},{v:"7", l:"Meta ads live on launch day"},{v:"8", l:"creative angles, shown below"}],
-    links:[{label:"Visit breevo.de", href:"https://breevo.de"}],
     pills:["New","DTC","8 statics below"],
-    media:"breevo"
+    media:"dtc"
   },
   {
     id:"al", file:"CASE 01 · US BANKING ACCESS", feature:true, redact:false,
@@ -504,8 +529,8 @@ CASES.forEach(c => {
 
 /* Ads section */
 const groups = document.getElementById("adGroups");
-[["breevo", "Breevo", "DTC launch · 8 statics"], ["al", "American Leverage", "Founder ads and statics"], ["tax", null, "Tax offer · 2 winner ads"]].forEach(([k, name, sub]) => {
-  const g = el("div", "group" + (k === "breevo" ? " dtc" : ""));
+[["dtc", "DTC Launch", "Wellness product · 8 statics"], ["al", "American Leverage", "Founder ads and statics"], ["tax", null, "Tax offer · 2 winner ads"]].forEach(([k, name, sub]) => {
+  const g = el("div", "group" + (k === "dtc" ? " dtc" : ""));
   const h = el("div", "group-head");
   h.appendChild(el("h3", null, name ? name : '<span class="redact" style="--w:4.8em" aria-hidden="true"></span><span class="nda">NDA</span>'));
   h.appendChild(el("span", "mono", sub));
