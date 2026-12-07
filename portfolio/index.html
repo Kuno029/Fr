@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuno Hildebrandt Portfolio</title>
-<meta name="description" content="Kuno Hildebrandt: performance marketing, creative strategy and copywriting for high-ticket offers, B2B, B2C and DTC.">
+<meta name="description" content="Kuno Hildebrandt: performance marketing, creative strategy and copywriting for DTC brands and high-ticket offers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -89,6 +89,20 @@ h2{font-family:var(--display);font-weight:900;font-stretch:70%;text-transform:up
 .card.feature .prob b{color:var(--sand)}
 .card.feature .num{color:var(--sand);font-size:clamp(54px,6.6vw,90px)}
 .card.feature .name{font-size:38px}
+.card.wide{grid-column:1/-1;background:var(--ink);border-color:var(--ink);color:var(--sand);display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:stretch;min-height:0}
+.card.wide::before{background:var(--wine);color:var(--sand)}
+.card.wide:hover{box-shadow:6px 6px 0 var(--wine)}
+.card.wide .tag{color:#E8143F}
+.card.wide .prob,.card.wide .mlabel{color:color-mix(in srgb,var(--sand) 72%,var(--ink))}
+.card.wide .prob b{color:var(--sand)}
+.card.wide .num{color:var(--sand);font-size:clamp(54px,6.6vw,90px)}
+.card.wide .name{font-size:38px}
+.card.wide .txt{display:flex;flex-direction:column;gap:12px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid color-mix(in srgb,var(--sand) 25%,var(--ink))}
+.pill.new{background:#E8143F;border-color:#E8143F;color:var(--sand)}
+.group.dtc .ads{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.card.wide{grid-template-columns:1fr}.group.dtc .ads{grid-template-columns:repeat(2,1fr)}}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid currentColor;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:3px 8px;text-transform:uppercase;white-space:nowrap}
 .card .pills{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
@@ -197,10 +211,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <main id="top">
   <div class="wrap hero">
-    <div class="eyebrow mono rise">Kuno Hildebrandt · Ads · Creative Strategy · Copywriting</div>
+    <div class="eyebrow mono rise">Kuno Hildebrandt · Meta Ads · Creative Strategy · Copywriting · Now DTC</div>
     <h1 class="rise d1">Scaled under<br>the <em>radar.</em></h1>
     <div class="hero-grid rise d2">
-      <p class="lead">Performance marketer, creative strategist and copywriter for high-ticket offers. B2B, B2C and DTC. Most of my work is under NDA. The numbers are real.</p>
+      <p class="lead">Performance marketer, creative strategist and copywriter. Years of high-ticket B2B and B2C, now building DTC brands from launch day. Most of my work is under NDA. The numbers are real.</p>
       <div class="hero-cta">
         <a class="btn" href="#cases">See the cases</a>
         <a class="btn ghost" href="#ads">Watch the ads</a>
@@ -228,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head">
         <h2>Ads I can show</h2>
-        <p>These are the only creatives I'm allowed to share. Everything else stays under NDA.</p>
+        <p>These are the creatives I'm allowed to share. Everything else stays under NDA.</p>
       </div>
       <div id="adGroups"></div>
     </div>
@@ -299,8 +313,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div>
 
 <script>
-/* Only these 7 creatives are cleared for sharing. Redacted brands have no real name anywhere in this file. */
+/* Only these creatives are cleared for sharing. Redacted brands have no real name anywhere in this file. */
 const ADS = {
+  breevo: [
+    {type:"static", src:"/portfolio/media/breevo-scent-picker.jpg", ratio:"4/5", title:"Scent Picker", tag:"Static · Quiz angle"},
+    {type:"static", src:"/portfolio/media/breevo-gym.jpg", ratio:"4/5", title:"Between Sets", tag:"Static · Gym moment"},
+    {type:"static", src:"/portfolio/media/breevo-smoke-break.jpg", ratio:"4/5", title:"Smoke Break", tag:"Static · Humor"},
+    {type:"static", src:"/portfolio/media/breevo-lipstick.jpg", ratio:"4/5", title:"Not a Lipstick", tag:"Static · Pattern interrupt"},
+    {type:"static", src:"/portfolio/media/breevo-confession.jpg", ratio:"4/5", title:"The Confession", tag:"Static · Honest copy"},
+    {type:"static", src:"/portfolio/media/breevo-no-caffeine.jpg", ratio:"4/5", title:"No Caffeine", tag:"Static · Energy without coffee"},
+    {type:"static", src:"/portfolio/media/breevo-ice-cold.jpg", ratio:"4/5", title:"Ice Cold", tag:"Static · Sensory"},
+    {type:"static", src:"/portfolio/media/breevo-callouts.jpg", ratio:"4/5", title:"Feature Callouts", tag:"Static · Benefits"}
+  ],
   al: [
     {type:"video", src:"/portfolio/media/al-1-a6-hook-a.mp4", poster:"/portfolio/media/al-1-a6-hook-a.jpg", ratio:"9/16", title:"Founder Ad 01", tag:"Video · 9:16"},
     {type:"video", src:"/portfolio/media/al-2-b1-h3.mp4", poster:"/portfolio/media/al-2-b1-h3.jpg", ratio:"9/16", title:"Founder Ad 02", tag:"Video · Guarantee offer"},
@@ -315,6 +339,26 @@ const ADS = {
 };
 
 const CASES = [
+  {
+    id:"breevo", file:"CASE 00 · DTC LAUNCH", wide:true, redact:false,
+    name:"Breevo", tag:"DTC · E-commerce · Germany · New",
+    short:"First-time founder, a product nobody searches for, zero brand and zero data on day one.",
+    offer:"Breevo nasal inhaler sticks with essential oils in four scents: Tropical, Mint, Wintermint and Lavender. A first-time founder's first brand.",
+    role:"Role: launch marketing, creative strategy, ad copy and shop concept",
+    problem:"A new founder, a product category most people have never heard of and no brand behind it. It looks like a lip balm, nobody searches for it, and there was no data to learn from.",
+    did:[
+      "Planned the shop as the sales engine: clear scent choice, benefits up front and an FAQ that answers the doubts before checkout",
+      "Built distinct creative concepts instead of variations, so Meta can match each one to a different buyer: gym, office, quiz, humor, honesty and pure product",
+      "Wrote the copy: short, human, with an edge. \"Das ist kein Lippenstift.\" \"Die Kollegen denken, ich rauche heimlich.\"",
+      "Launched with 7 Meta ads on day one, one campaign, broad targeting, creative as the targeting"
+    ],
+    lesson:"<b>Honest status:</b> this is an early-stage launch, not a scale story yet. It shows how I build DTC creatives and a launch from day one.",
+    metric:{v:"5 sales", l:"in the first 24h after launch"},
+    metrics:[{v:"5", l:"sales in the first 24 hours"},{v:"7", l:"Meta ads live on launch day"},{v:"8", l:"creative angles, shown below"}],
+    links:[{label:"Visit breevo.de", href:"https://breevo.de"}],
+    pills:["New","DTC","8 statics below"],
+    media:"breevo"
+  },
   {
     id:"al", file:"CASE 01 · US BANKING ACCESS", feature:true, redact:false,
     name:"American Leverage", tag:"High-ticket B2B · Non-US founders · Miami",
@@ -432,9 +476,22 @@ function adGrid(list){ const g = el("div", "ads"); list.forEach(a => g.appendChi
 /* Cards */
 const cards = document.getElementById("cards");
 CASES.forEach(c => {
-  const b = el("button", "card" + (c.feature ? " feature" : ""));
+  const b = el("button", "card" + (c.feature ? " feature" : "") + (c.wide ? " wide" : ""));
   b.dataset.file = c.file;
   b.setAttribute("aria-label", "Open case: " + (c.redact ? c.tag + ", brand under NDA" : c.name));
+  const pillHTML = p => '<span class="pill' + (p === "New" ? " new" : "") + '">' + p + '</span>';
+  if (c.wide){
+    b.innerHTML =
+      '<div class="txt"><div class="tag mono">' + c.tag + '</div>' +
+      '<div class="name">' + nameHTML(c) + '</div>' +
+      '<p class="prob"><b>Problem:</b> ' + c.short + '</p>' +
+      '<div class="pills">' + c.pills.map(pillHTML).join("") + '</div>' +
+      '<div class="bottom"><div><div class="num">' + c.metric.v + '</div><span class="mlabel">' + c.metric.l + '</span></div><span class="open-link">Open case →</span></div></div>' +
+      '<div class="strip" aria-hidden="true">' + ADS[c.media].slice(0, 8).map(a => '<img src="' + a.src + '" alt="" loading="lazy">').join("") + '</div>';
+    b.addEventListener("click", () => openCase(c, b));
+    cards.appendChild(b);
+    return;
+  }
   b.innerHTML =
     '<div class="tag mono">' + c.tag + '</div>' +
     '<div class="name">' + nameHTML(c) + '</div>' +
@@ -447,8 +504,8 @@ CASES.forEach(c => {
 
 /* Ads section */
 const groups = document.getElementById("adGroups");
-[["al", "American Leverage", "Founder ads and statics"], ["tax", null, "Tax offer · 2 winner ads"]].forEach(([k, name, sub]) => {
-  const g = el("div", "group");
+[["breevo", "Breevo", "DTC launch · 8 statics"], ["al", "American Leverage", "Founder ads and statics"], ["tax", null, "Tax offer · 2 winner ads"]].forEach(([k, name, sub]) => {
+  const g = el("div", "group" + (k === "breevo" ? " dtc" : ""));
   const h = el("div", "group-head");
   h.appendChild(el("h3", null, name ? name : '<span class="redact" style="--w:4.8em" aria-hidden="true"></span><span class="nda">NDA</span>'));
   h.appendChild(el("span", "mono", sub));
