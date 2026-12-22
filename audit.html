@@ -81,6 +81,9 @@ html[data-lang="de"] .en,html[data-lang="en"] .de,[hidden]{display:none!importan
 .neu .qtext>*,.neu .opt{animation:schub .38s cubic-bezier(.2,.9,.3,1) both}
 @keyframes schub{from{transform:translateX(-2.2rem);opacity:0}}
 
+.rl a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.95rem;text-underline-offset:.25em}.rl a+a{margin-left:1.2rem}
+.recht{position:absolute;z-index:3;left:var(--gut);bottom:.6rem}.fertig .recht{display:none}
+
 /* Ergebnis */
 .erg{gap:clamp(.7rem,2vh,1.2rem);justify-items:start}
 .erg .punkte{font-size:clamp(8rem,min(21vw,42vh),24rem);line-height:.74;font-weight:900;font-stretch:125%;letter-spacing:-.075em;color:var(--volt);font-variant-numeric:tabular-nums;margin-left:-.05em}
@@ -130,12 +133,13 @@ html[data-lang="en"] .symp q{quotes:"“" "”"}
 .fuss{margin-top:clamp(3rem,9vh,6rem);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:center;font-size:.98rem}
 
 @media (max-width:900px),(max-aspect-ratio:1/1){
-  #play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(17rem,1fr) auto}
+  #play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(17rem,1fr) auto auto}
   .bild{grid-row:1}
   .bild img.k,.bild::after{-webkit-mask-image:none;mask-image:none}
   .bild img.k{object-position:50% 14%}
   .bild img.k.ganz{object-fit:contain;object-position:50% 0;width:auto;left:50%;transform:translateX(-50%);aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent)}
   .bild::after{inset:58% 0 0}
+  .recht{position:relative;grid-row:3;left:0;bottom:0;background:var(--ink);padding:0 var(--gut) .7rem;color:#cdbfa6}
   .spruch{left:var(--gut);bottom:2.6rem;text-align:left;font-size:clamp(1.45rem,6.6vw,3.2rem)}
   .txt{background:var(--ink);border-radius:1.8rem 1.8rem 0 0;margin-top:-1.7rem;padding:1.35rem var(--gut) 1.2rem;align-content:start}
   .start h1{font-size:clamp(2.35rem,11.6vw,5rem)}
@@ -184,6 +188,8 @@ html[data-lang="en"] .symp q{quotes:"“" "”"}
     <p class="tt" id="typText"></p>
   </div>
 
+  <p class="recht rl"><a href="/impressum.html"><span class="de">Impressum</span><span class="en">Legal notice</span></a><a href="/datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></p>
+
   <div class="bild" id="bild">
     <div class="in"><img class="k" id="kuno" src="img/q/start.webp" width="1000" height="1250" alt=""></div>
     <p class="spruch big" id="spruch"></p>
@@ -216,7 +222,7 @@ html[data-lang="en"] .symp q{quotes:"“" "”"}
       <div class="done" id="done" role="status" hidden><p id="doneText"></p><a class="btn" href="https://ig.me/m/kuno.growth" target="_blank" rel="noopener"><span class="de">Instagram-Chat öffnen</span><span class="en">Open Instagram chat</span></a></div>
     </div>
   </div>
-  <div class="fuss"><button class="lnk" id="againBtn" type="button"><span class="de">Check nochmal machen</span><span class="en">Take the check again</span></button><span>&copy; 2026 Kuno, <a href="/">kunogrowth.de</a></span><span><span class="de">Bilder sind mit KI gemacht. Kuno ist echt.</span><span class="en">Images are made with AI. Kuno is real.</span></span></div>
+  <div class="fuss"><button class="lnk" id="againBtn" type="button"><span class="de">Check nochmal machen</span><span class="en">Take the check again</span></button><span>&copy; 2026 Kuno, <a href="/">kunogrowth.de</a></span><span><span class="de">Bilder sind mit KI gemacht. Kuno ist echt.</span><span class="en">Images are made with AI. Kuno is real.</span></span><span class="rl"><a href="/impressum.html"><span class="de">Impressum</span><span class="en">Legal notice</span></a><a href="/datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></span></div>
 </div></section>
 </div>
 </main>
