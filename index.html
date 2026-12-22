@@ -298,7 +298,17 @@ h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
 .nums p{font-size:clamp(1.05rem,1.45vw,1.35rem);line-height:1.4;max-width:30ch;font-weight:520}
 .nda{display:inline-grid;vertical-align:-.28em;border:0;padding:0 .6em;height:1.45em;min-width:7.4em;background:#000;color:#000;font:700 .9em/1.6 var(--sans);cursor:pointer;place-items:center;white-space:nowrap}
 .nda:hover,.nda:focus-visible{color:var(--volt)}
-.schwur{margin-top:clamp(2.2rem,6vh,4rem);font-size:clamp(1.6rem,3vw,3.1rem);line-height:1.04;font-weight:820;font-stretch:116%;letter-spacing:-.035em;max-width:25ch;text-wrap:balance}
+.beleg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem clamp(1.5rem,4vw,5rem);align-items:center;margin-top:clamp(2rem,6vh,4rem)}
+#nachricht{margin:0;position:relative;display:grid;justify-items:center;padding-top:clamp(9.5rem,13vw,13.5rem);padding-bottom:clamp(6.5rem,9vw,9rem)}
+#nachricht .bh{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform-origin:31% 100%;transform:translateX(-46%) rotate(7deg)}
+#nachricht .bn{position:relative;width:100%;max-width:41rem;height:auto;border-radius:clamp(.7rem,1.3vw,1.15rem);transform:rotate(-3deg)}
+#nachricht figcaption{position:absolute;right:0;bottom:clamp(1.4rem,3vw,3rem);font-weight:750;font-stretch:108%;font-size:1.05rem}
+.film #nachricht:not(.da) .bh{transform:translate(-46%,14%) rotate(58deg);opacity:0}
+.film #nachricht:not(.da) .bn{transform:scale(1.5) rotate(9deg);opacity:0}
+.film #nachricht.da .bh{transition:transform .3s cubic-bezier(.6,0,.6,1),opacity .1s}
+.film #nachricht.da .bn{transition:transform .5s var(--pop) .24s,opacity .08s .24s}
+@media (max-width:900px){.beleg{grid-template-columns:1fr}#nachricht{padding-top:9.5rem;padding-bottom:7.5rem}#nachricht figcaption{bottom:1.6rem;max-width:8.2rem;text-align:right;line-height:1.25}}
+.schwur{font-size:clamp(1.6rem,3vw,3.1rem);line-height:1.04;font-weight:820;font-stretch:116%;letter-spacing:-.035em;max-width:25ch;text-wrap:balance}
 .note{margin-top:1.1rem;max-width:56ch;color:#5a4c46}
 #ablauf{padding:clamp(3rem,8vh,5rem) 0 clamp(7rem,18vh,11rem)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem 1.6rem;margin-top:clamp(2rem,6vh,4rem);counter-reset:s}
@@ -314,12 +324,15 @@ h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
   <h2><span class="de">Zahlen aus Projekten, an denen ich gearbeitet habe</span><span class="en">Numbers from projects I worked on</span></h2>
   <ul class="nums">
     <li><b><span class="de">~15&nbsp;Mio.</span><span class="en">~15M</span></b><p><span class="de">Umsatz im ersten Jahr, US-Kredit- und Funding-Offer </span><span class="en">revenue in year one, US credit and funding offer </span><button class="nda" type="button" aria-label="Name unter NDA"><span class="de">Netter Versuch</span><span class="en">Nice try</span></button></p></li>
-    <li><b>30K&#8239;&rsaquo;&#8239;200K</b><p><span class="de">in 14 Tagen bei </span><span class="en">in 14 days at </span><button class="nda" type="button" aria-label="Name unter NDA"><span class="de">Netter Versuch</span><span class="en">Nice try</span></button></p></li>
+    <li><b>30K&#8239;&rsaquo;&#8239;200K</b><p><span class="de">Umsatz in 14 Tagen bei </span><span class="en">revenue in 14 days at </span><button class="nda" type="button" aria-label="Name unter NDA"><span class="de">Netter Versuch</span><span class="en">Nice try</span></button></p></li>
     <li><b>260K</b><p><span class="de">Ticketpreis, Steuer-Offer für kanadische Gründer </span><span class="en">ticket price, tax offer for Canadian founders </span><button class="nda" type="button" aria-label="Name unter NDA"><span class="de">Netter Versuch</span><span class="en">Nice try</span></button></p></li>
     <li><b>500+</b><p><span class="de">Ads für Marketer und Marken analysiert und verbessert</span><span class="en">ads analysed and improved for marketers and brands</span></p></li>
   </ul>
+  <div class="beleg"><div class="bl">
   <p class="schwur"><span class="de">Was ich für Kunden schreibe, gehört meinen Kunden. Bei dir genauso.</span><span class="en">What I write for clients belongs to my clients. Same goes for yours.</span></p>
   <p class="note"><span class="de">Schwarze Balken stehen für NDA. Im Gespräch zeige ich dir, was ich zeigen darf.</span><span class="en">Black bars mean NDA. On a call I show you what I am allowed to show.</span></p>
+  </div>
+  <figure id="nachricht"><img class="bh" src="img/hand.webp" width="649" height="1182" alt="" loading="lazy"><img class="bn" src="img/nachricht.webp" width="1188" height="257" loading="lazy" alt="Screenshot einer Chat-Nachricht an Kuno: bro ive seen you fill a calendar within hours"><figcaption><span class="de">Echte Nachricht, keine KI.</span><span class="en">Real message, no AI.</span></figcaption></figure></div>
 </div></section>
 <section id="ablauf"><div class="wrap">
   <h2><span class="de">So arbeiten wir zusammen</span><span class="en">How we work together</span></h2>
@@ -607,6 +620,7 @@ function frame(now){
   var best=0,bd=1e9;lis.forEach(function(l,i){var q=l.getBoundingClientRect(),d=Math.abs(q.top+q.height*(nar?.35:.5)-v*(nar?.66:.5));if(d<bd){bd=d;best=i}});setAct(best);
   $('tilt').style.transform='translateY('+Math.sin(now/900)*9+'px) rotateY('+sx*14+'deg) rotateX('+sy*-10+'deg) rotate('+Math.sin(now/1400)*2+'deg)';
   hand.tick(dt,now/1000);
+  var na=$('nachricht'),nb=na.getBoundingClientRect();if(nb.top<v*.62&&nb.bottom>0)na.classList.add('da');
   // Fußzeile: die Hälften rasten ein
   var g=$('foot').getBoundingClientRect(),z=1-cl((v-g.top)/Math.min(g.height,v*.8));if(g.top<v){$('ft').setAttribute('transform','translate('+z*420+' 0)');$('fu').setAttribute('transform','translate('+z*-420+' 0)')}
 }
