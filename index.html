@@ -79,9 +79,10 @@ h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
 .teile{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem clamp(.9rem,2vw,2.2rem)}
 .teile li{display:grid;justify-items:center;gap:.25rem;font-weight:700;font-stretch:108%;font-size:clamp(.92rem,1.05vw,1.1rem);line-height:1.2}
 .teile img{width:auto;height:clamp(2.6rem,7.4vh,4.6rem);transition:transform .4s var(--pop)}.teile li:hover img{transform:scale(1.25) rotate(-10deg)}
-html[data-lang="en"] #top h1{white-space:nowrap}
-@media (max-width:900px),(max-aspect-ratio:1/1){html[data-lang="en"] #top h1{font-size:min(7.15vw,4.4rem)}}
-@media (max-width:900px) and (max-height:760px){#top h1{font-size:clamp(1.8rem,8.6vw,3rem)}#top .teile{display:flex;gap:.3rem .9rem}#top .teile img{display:none}#top .teile li{color:var(--volt)}#top .copy{padding-block:1.2rem;gap:.75rem}#top .copy p{font-size:1rem}}
+#top h1{font-size:clamp(1.9rem,min(4.05vw,8.2vh),5.4rem)}
+#top h1 span span{display:block;white-space:nowrap}
+@media (max-width:900px),(max-aspect-ratio:1/1){#top h1{font-size:min(4.5vw,2.6rem);line-height:1.08}#top h1 .z1{font-size:1.5em;line-height:1}html[data-lang="de"] #top h1{font-size:min(4.95vw,2.8rem)}html[data-lang="de"] #top h1 .z1{font-size:1.72em}}
+@media (max-width:900px) and (max-height:760px){#top .teile{display:flex;gap:.3rem .9rem}#top .teile img{display:none}#top .teile li{color:var(--volt)}#top .copy{padding-block:1.2rem;gap:.75rem}#top .copy p{font-size:1rem}}
 .boom{position:absolute;z-index:4;inset:0;display:grid;place-content:center;gap:1.4rem;padding:5rem var(--gut) 2rem;color:var(--ink);text-align:center;justify-items:center;opacity:0;pointer-events:none}
 .boom .big{font-size:clamp(3.2rem,min(20vw,33vh),20rem);line-height:.8;letter-spacing:-.06em}
 .boom p:last-child{font-size:clamp(1.1rem,1.7vw,1.6rem);line-height:1.35;font-weight:560;max-width:34ch}
@@ -104,7 +105,7 @@ html[data-lang="en"] #top h1{white-space:nowrap}
     <canvas class="fig" id="fa" aria-hidden="true"></canvas>
     <canvas id="brille" aria-hidden="true"></canvas>
     <div class="copy" id="copy">
-      <h1><span class="de">Pervers gute Ads. Und das ganze System dahinter.</span><span class="en">Disgustingly good ads<br>and systems.</span></h1>
+      <h1><span class="de"><span class="z1">Pervers gute Ads.</span> <span class="z2">Und das ganze System dahinter.</span></span><span class="en"><span class="z1">Disgustingly good ads.</span> <span class="z2">And the whole system behind them.</span></span></h1>
       <ul class="teile"><li><img src="img/s/tag.webp" width="200" height="200" alt=""><span class="de">Angebot</span><span class="en">Offer</span></li><li><img src="img/s/stift.webp" width="200" height="200" alt=""><span class="de">Skripte &amp; VSLs</span><span class="en">Scripts &amp; VSLs</span></li><li><img src="img/s/kamera.webp" width="200" height="200" alt="">Creatives</li><li><img src="img/s/mega.webp" width="200" height="200" alt=""><span class="de">Media Buying</span><span class="en">Media buying</span></li><li><img src="img/s/trichter.webp" width="200" height="200" alt="">Funnel</li><li><img src="img/s/telefon.webp" width="200" height="200" alt="">Sales</li></ul>
       <p><span class="de">Alles aus einer Hand. Taugt dein Angebot nichts, fangen wir da an.</span><span class="en">All in one hand. If your offer is no good, we start there.</span></p>
       <a class="btn" href="#kontakt" data-book><span class="de">Gespräch buchen</span><span class="en">Book a call</span></a>
