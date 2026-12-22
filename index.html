@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuno Growth</title>
-<meta name="description" content="Pervers gute Ads und VSLs. Angebot, Skript, Funnel und Sales aus einer Hand.">
+<meta name="description" content="Pervers gute Ads. Und das ganze System dahinter: Angebot, Skripte, VSLs, Creatives, Media Buying, Funnel und Sales aus einer Hand.">
 <meta name="theme-color" content="#8f1130">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='445 438 1053 1003'%3E%3Crect x='445' y='438' width='1053' height='1003' fill='%23171112'/%3E%3Cg fill='%23c22b4e'%3E%3Cpath d='M592 497H987V520H873V940H696V520H592Z'/%3E%3Cpath d='M1119 497H1393V520H1272L1030 803L1110 940H880L1240 520H1119Z'/%3E%3C/g%3E%3Cg fill='%23f7eed8'%3E%3Cpath d='M649 966H865L827 1010V1358H930V1380H545V1358H649Z'/%3E%3Cpath d='M868 966H1063L1296 1358H1398V1380H987V1358H1090Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/kuno.webp">
@@ -73,9 +73,13 @@ html[data-lang="de"] .en,html[data-lang="en"] .de,[hidden]{display:none!importan
 .fall{position:absolute;bottom:min(0px,calc(100svh - 59vw));left:-1%;width:111%;max-width:none;height:auto}
 .on .fall{visibility:hidden}
 #brille{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0}
-.copy{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;gap:clamp(.8rem,2.2vh,1.4rem);justify-items:center;text-align:center;padding:clamp(6rem,20vh,12rem) var(--gut) clamp(1.6rem,5vh,3.5rem);background:linear-gradient(rgba(70,0,19,0),rgba(70,0,19,.88) 52%,rgba(70,0,19,.96))}
-h1{font-size:clamp(2.4rem,min(5.6vw,11vh),7rem)}
+.copy{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;gap:clamp(.8rem,2.2vh,1.4rem);justify-items:center;text-align:center;padding:clamp(4rem,11vh,7rem) var(--gut) clamp(1.4rem,4vh,3rem);background:linear-gradient(rgba(70,0,19,0),rgba(70,0,19,.88) 52%,rgba(70,0,19,.96))}
+h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
 .copy p{font-size:clamp(1.05rem,1.25vw,1.3rem);line-height:1.38;max-width:60ch}
+.teile{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem clamp(.9rem,2vw,2.2rem)}
+.teile li{display:grid;justify-items:center;gap:.25rem;font-weight:700;font-stretch:108%;font-size:clamp(.92rem,1.05vw,1.1rem);line-height:1.2}
+.teile img{width:auto;height:clamp(2.6rem,7.4vh,4.6rem);transition:transform .4s var(--pop)}.teile li:hover img{transform:scale(1.25) rotate(-10deg)}
+@media (max-width:900px) and (max-height:760px){#top h1{font-size:clamp(1.8rem,8.6vw,3rem)}#top .teile{display:flex;gap:.3rem .9rem}#top .teile img{display:none}#top .teile li{color:var(--volt)}#top .copy{padding-block:1.2rem;gap:.75rem}#top .copy p{font-size:1rem}}
 .boom{position:absolute;z-index:4;inset:0;display:grid;place-content:center;gap:1.4rem;padding:5rem var(--gut) 2rem;color:var(--ink);text-align:center;justify-items:center;opacity:0;pointer-events:none}
 .boom .big{font-size:clamp(3.2rem,min(20vw,33vh),20rem);line-height:.8;letter-spacing:-.06em}
 .boom p:last-child{font-size:clamp(1.1rem,1.7vw,1.6rem);line-height:1.35;font-weight:560;max-width:34ch}
@@ -84,6 +88,7 @@ h1{font-size:clamp(2.4rem,min(5.6vw,11vh),7rem)}
 @media (max-width:900px),(max-aspect-ratio:1/1){
   .copy{left:0;right:0;bottom:0;width:auto;background:var(--ink);border-radius:1.8rem 1.8rem 0 0;padding:1.5rem var(--gut) 1.7rem;gap:.9rem;min-height:39svh;align-content:center}
   h1{font-size:clamp(2.35rem,10.8vw,4.6rem)}.copy p{max-width:32ch}
+  .teile{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem .4rem;width:100%}.teile li{white-space:nowrap}.teile img{height:2.5rem}
   .word{left:13vw;right:13vw;top:5.4rem}
   .fall{left:-31%;width:162%;bottom:38svh}
   .boom .big{font-size:29vw;line-height:.88}
@@ -97,8 +102,9 @@ h1{font-size:clamp(2.4rem,min(5.6vw,11vh),7rem)}
     <canvas class="fig" id="fa" aria-hidden="true"></canvas>
     <canvas id="brille" aria-hidden="true"></canvas>
     <div class="copy" id="copy">
-      <h1><span class="de">Pervers gute Ads und VSLs.</span><span class="en">Filthy good ads and VSLs.</span></h1>
-      <p><span class="de">Sie stoppen, klatschen, verkaufen. Wenn dein Angebot was taugt.</span><span class="en">They stop, slap and sell. If your offer is any good.</span></p>
+      <h1><span class="de">Pervers gute Ads. Und das ganze System dahinter.</span><span class="en">Filthy good ads. And the whole system behind them.</span></h1>
+      <ul class="teile"><li><img src="img/s/tag.webp" width="200" height="200" alt=""><span class="de">Angebot</span><span class="en">Offer</span></li><li><img src="img/s/stift.webp" width="200" height="200" alt=""><span class="de">Skripte &amp; VSLs</span><span class="en">Scripts &amp; VSLs</span></li><li><img src="img/s/kamera.webp" width="200" height="200" alt="">Creatives</li><li><img src="img/s/mega.webp" width="200" height="200" alt=""><span class="de">Media Buying</span><span class="en">Media buying</span></li><li><img src="img/s/trichter.webp" width="200" height="200" alt="">Funnel</li><li><img src="img/s/telefon.webp" width="200" height="200" alt="">Sales</li></ul>
+      <p><span class="de">Alles aus einer Hand. Taugt dein Angebot nichts, fangen wir da an.</span><span class="en">All in one hand. If your offer is no good, we start there.</span></p>
       <a class="btn" href="#kontakt" data-book><span class="de">Gespräch buchen</span><span class="en">Book a call</span></a>
     </div>
     <div class="boom" id="boom"><p class="big">GOT<br>YOU.</p><p><span class="de">Genau das muss deine Ad in der ersten Sekunde schaffen. Den Rest erledigt das Skript.</span><span class="en">That is what your ad has to do in the first second. The script does the rest.</span></p></div>
@@ -240,13 +246,13 @@ h1{font-size:clamp(2.4rem,min(5.6vw,11vh),7rem)}
 <section id="leistungen"><div class="wrap svc">
   <h2 class="sr"><span class="de">Was ich für dich baue</span><span class="en">What I build for you</span></h2>
   <div class="obj" aria-hidden="true"><div class="tilt" id="tilt">
-    <img class="act" src="img/stift.webp" alt=""><img src="img/kamera.webp" alt=""><img src="img/mega.webp" alt=""><img src="img/tag.webp" alt=""><img src="img/trichter.webp" alt=""><img src="img/telefon.webp" alt="">
+    <img class="act" src="img/tag.webp" alt=""><img src="img/stift.webp" alt=""><img src="img/kamera.webp" alt=""><img src="img/mega.webp" alt=""><img src="img/trichter.webp" alt=""><img src="img/telefon.webp" alt="">
   </div></div>
   <ol>
-    <li class="s act"><h3><span class="de">Ads &amp; VSL-<br>Skripte</span><span class="en">Ad &amp; VSL<br>scripts</span></h3><p><span class="de">Alles, was gesprochen oder geschrieben wird, aus einer Hand und in einer Stimme.</span><span class="en">Everything that is spoken or written, from one hand and in one voice.</span></p><ul><li>Hooks</li><li><span class="de">Ad-Skripte</span><span class="en">Ad scripts</span></li><li>VSL</li><li>Webinar</li><li><span class="de">Landing-Page-Text</span><span class="en">Landing page copy</span></li></ul></li>
+    <li class="s act"><h3><span class="de">Angebot</span><span class="en">Offer</span></h3><p><span class="de">Ich schärfe dein Angebot, bis es die Werbung trägt. Trägt es nicht, erfährst du das zuerst.</span><span class="en">I sharpen your offer until it can carry the advertising. If it cannot, you hear that first.</span></p><ul><li><span class="de">Versprechen</span><span class="en">Promise</span></li><li><span class="de">Paket und Preis</span><span class="en">Package and price</span></li><li><span class="de">Einwände</span><span class="en">Objections</span></li></ul></li>
+    <li class="s"><h3><span class="de">Ads &amp; VSL-<br>Skripte</span><span class="en">Ad &amp; VSL<br>scripts</span></h3><p><span class="de">Alles, was gesprochen oder geschrieben wird, aus einer Hand und in einer Stimme.</span><span class="en">Everything that is spoken or written, from one hand and in one voice.</span></p><ul><li>Hooks</li><li><span class="de">Ad-Skripte</span><span class="en">Ad scripts</span></li><li>VSL</li><li>Webinar</li><li><span class="de">Landing-Page-Text</span><span class="en">Landing page copy</span></li></ul></li>
     <li class="s"><h3>Creatives &amp; Organic</h3><p><span class="de">Statics, Videos und Organic Content. Ich briefe die Editoren und nehme jedes Stück ab.</span><span class="en">Statics, videos and organic content. I brief the editors and sign off every piece.</span></p><ul><li>Statics</li><li><span class="de">Gründer-Ads</span><span class="en">Founder ads</span></li><li>Raw-Editing</li><li>Organic Content</li></ul></li>
     <li class="s"><h3>Media Buying</h3><p><span class="de">Meta Ads von der Kontostruktur bis zur Skalierung, auch für Finanzangebote mit strengen Regeln.</span><span class="en">Meta ads from account structure to scaling, including financial offers with strict rules.</span></p><ul><li><span class="de">Kontostruktur</span><span class="en">Account structure</span></li><li>Testing</li><li><span class="de">Lead-Qualität</span><span class="en">Lead quality</span></li><li>Audit</li></ul></li>
-    <li class="s"><h3><span class="de">Angebot</span><span class="en">Offer</span></h3><p><span class="de">Ich schärfe dein Angebot, bis es die Werbung trägt. Trägt es nicht, erfährst du das zuerst.</span><span class="en">I sharpen your offer until it can carry the advertising. If it cannot, you hear that first.</span></p><ul><li><span class="de">Versprechen</span><span class="en">Promise</span></li><li><span class="de">Paket und Preis</span><span class="en">Package and price</span></li><li><span class="de">Einwände</span><span class="en">Objections</span></li></ul></li>
     <li class="s"><h3>Funnel</h3><p><span class="de">Die Strecke von der Ad bis zum Gespräch, gebaut, damit Interessenten vorgewärmt ankommen.</span><span class="en">The path from ad to call, built so prospects arrive warmed up.</span></p><ul><li>Landing Page</li><li><span class="de">Formular</span><span class="en">Form</span></li><li>Pre-Call-Assets</li><li><span class="de">Webinar-Funnel</span><span class="en">Webinar funnel</span></li></ul></li>
     <li class="s"><h3>Sales &amp; Coaching</h3><p><span class="de">Ich habe viele Teams von innen gesehen. Dein Vertrieb und deine Marketer bekommen Feedback an echten Kampagnen und Gesprächen.</span><span class="en">I have seen many teams from the inside. Your sales people and marketers get feedback on real campaigns and calls.</span></p><ul><li><span class="de">Sales-Feedback</span><span class="en">Sales feedback</span></li><li><span class="de">Team-Coaching</span><span class="en">Team coaching</span></li><li><span class="de">1:1 für Gründer</span><span class="en">1:1 for founders</span></li></ul></li>
   </ol>
