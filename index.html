@@ -21,6 +21,7 @@ h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}img{di
 h1,h2,.big{font-weight:850;font-stretch:122%;letter-spacing:-.045em;line-height:.94;text-wrap:balance}
 h2{font-size:clamp(2.3rem,5.6vw,5.6rem)}
 :focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+main,#foot{overflow-x:clip}
 html[data-lang="de"] .en,html[data-lang="en"] .de,[hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;min-height:3.25rem;padding:0 1.6rem;border-radius:99px;border:0;background:var(--volt);color:var(--ink);font:750 1rem/1 var(--sans);font-stretch:110%;text-decoration:none;cursor:pointer;transition:transform .35s var(--pop)}
 .btn:hover{transform:scale(1.06) rotate(-1.5deg)}.btn:active{transform:scale(.96)}
@@ -94,7 +95,9 @@ h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
   h1{font-size:clamp(2.35rem,10.8vw,4.6rem)}.copy p{max-width:32ch}
   .teile{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem .4rem;width:100%}.teile li{white-space:nowrap}.teile img{height:2.5rem}
   .word{left:13vw;right:13vw;top:5.4rem}
-  .fall{left:-31%;width:162%;bottom:38svh}
+  /* volle Höhe ohne Adressleiste, der Text bleibt trotzdem darüber sichtbar */
+  .film .stage{height:100vh}.film #top .copy{min-height:calc(39svh + 100vh - 100svh);padding-bottom:calc(1.4rem + 100vh - 100svh)}
+  .fall{left:-31%;width:162%;bottom:38svh}.film .fall{bottom:calc(38svh + 100vh - 100svh)}
   .boom .big{font-size:29vw;line-height:.88}
 }
 </style>
@@ -129,8 +132,8 @@ h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
 .hit{animation:hit .42s linear}
 @keyframes hit{0%{transform:none}12%{transform:translate(26px,-6px) rotate(.7deg)}30%{transform:translate(-16px,5px) rotate(-.5deg)}52%{transform:translate(9px,-3px) rotate(.25deg)}74%{transform:translate(-4px,1px)}100%{transform:none}}
 @media (max-width:900px),(max-aspect-ratio:1/1){
-  .st2{background:var(--ink)}.st2 canvas,.st2 img{height:62svh}.st2::after{display:none}
-  .say{top:65svh;bottom:auto;font-size:clamp(2.5rem,12.6vw,6rem)}html:not(.film) .say:not(.two){display:none}
+  .st2{background:var(--ink)}.film .st2{height:100vh}.st2 canvas,.st2 img{height:62vh}.st2::after{display:none}
+  .say{top:65vh;bottom:auto;font-size:clamp(2.5rem,12.6vw,6rem)}html:not(.film) .say:not(.two){display:none}
 }
 </style>
 <section id="treffer">
@@ -219,6 +222,7 @@ h1{font-size:clamp(2.2rem,min(4.7vw,8.6vh),6rem)}
 #system{background:var(--ink);padding:clamp(7rem,24vh,15rem) 0 clamp(5rem,16vh,10rem);position:relative;border-radius:clamp(1.8rem,4vw,4rem) clamp(1.8rem,4vw,4rem) 0 0;margin-top:-3rem;z-index:2}
 #satz{font-size:clamp(2rem,5vw,5.2rem);line-height:1.02;max-width:19ch;font-weight:800;font-stretch:118%;letter-spacing:-.04em;text-wrap:pretty}
 #satz span span{transition:opacity .25s}
+@media (max-width:350px){#satz{font-size:7.6vw!important}}
 </style>
 <section id="system"><div class="wrap">
   <p id="satz"><span class="de">Eine Ad verkauft nichts allein. Angebot, Skript, Funnel und Sales müssen ineinandergreifen. Reißt eine Stelle ab, zahlst du für Klicks, die nie ankommen. Ich baue dir das ganze System.</span><span class="en">An ad sells nothing on its own. Offer, script, funnel and sales have to interlock. If one part breaks, you pay for clicks that never arrive. I build you the whole system.</span></p>
@@ -462,7 +466,8 @@ setLang(lang);$('lang').addEventListener('click',function(){setLang(lang==='de'?
 
 function cl(x){return x<0?0:x>1?1:x}function mix(a,b,t){return a+(b-a)*t}
 function ss(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)}
-function prog(el){var r=el.getBoundingClientRect(),s=r.height-innerHeight;return s>0?cl(-r.top/s):0}
+// Gemessen wird gegen die feste Bühne, nicht gegen das Fenster: Am Handy ändert die Adressleiste beim Scrollen die Fensterhöhe
+function prog(el,b){var r=el.getBoundingClientRect(),s=r.height-b;return s>0?cl(-r.top/s):0}
 
 // ---------- Leistungen: das Objekt wechselt mit dem Text ----------
 var lis=all('.svc li.s'),objs=all('.obj img'),act=0;
@@ -478,13 +483,31 @@ if(reduce){all('.obj').forEach(function(o){o.style.position='relative'})}
 function seq(dir,n,step){var a=[],i;for(i=0;i<n;i++)a.push(null);
   function load(i,cb){var im=new Image();im.decoding='async';im.onload=function(){a[i]=im;cb&&cb()};im.onerror=function(){cb&&cb()};im.src=dir+'/'+(i<10?'0':'')+i+'.webp'}
   return{n:n,start:function(done){var q=[],i;for(i=0;i<n;i+=8)q.push(i);for(i=0;i<n;i+=step)if(i%8)q.push(i);if(q.indexOf(n-1)<0)q.unshift(n-1);var open=0;(function next(){while(open<6&&q.length){open++;load(q.shift(),function(){open--;dirty=true;next()})}if(!q.length&&!open&&done){done();done=null}})()},
-  get:function(i){i=Math.round(i);for(var d=0;d<n;d++){if(a[i-d])return a[i-d];if(a[i+d])return a[i+d]}return null}}}
-var small=Math.min(innerWidth,innerHeight)<700,A=seq('a',53,small?2:1),B=seq('b',57,small?2:1),dirty=true;
+  get:function(i){i=Math.round(i);for(var d=0;d<n;d++){if(a[i-d])return[a[i-d]];if(a[i+d])return[a[i+d]]}return null}}}
+// Handy: feinere Bildfolge mit Zwischenbildern. Nur die Bilder rund um die aktuelle Stelle sind entpackt, zwischen zweien wird übergeblendet.
+function fein(dir,P){var n=P.length,bl=[],bm=[],st=[],soll=0,dec=0,letzt=-1,R=9,o={n:n,neu:false};
+  function weg(k){if(bm[k]&&k!==letzt){bm[k].close();bm[k]=null}}
+  function pump(){var k,d,i;for(k=0;k<n;k++)if(Math.abs(k-soll)>R+4)weg(k);
+    for(d=0;d<=R&&dec<3;d++)for(i=0;i<2&&dec<3;i++){k=i?soll-d:soll+d;if(k>=0&&k<n&&bl[k]&&!bm[k]&&!st[k])auf(k)}}
+  function auf(k){st[k]=1;dec++;createImageBitmap(bl[k]).then(function(b){st[k]=0;dec--;bm[k]=b;if(Math.abs(k-soll)>R+4)weg(k);o.neu=true;pump()},function(){dec--;pump()})}
+  o.start=function(done){var q=[],k,open=0;for(k=0;k<n;k+=8)q.push(k);for(k=4;k<n;k+=8)q.push(k);for(k=0;k<n;k++)if(k%4)q.push(k);if((n-1)%4)q.splice(1,0,n-1);
+    (function next(){while(open<6&&q.length){open++;(function(k){fetch(dir+'/'+('00'+k).slice(-3)+'.webp').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){bl[k]=b;pump()}).catch(function(){}).then(function(){open--;next()})})(q.shift())}if(!q.length&&!open&&done){done();done=null}})()};
+  o.get=function(i){var k=0,d;while(k<n-2&&P[k+1]<=i)k++;if(k!==soll){soll=k;pump()}
+    if(bm[k]){letzt=k;return[bm[k],bm[k+1],cl((i-P[k])/(P[k+1]-P[k]))]}
+    for(d=1;d<n;d++){if(bm[k-d]){letzt=k-d;return[bm[letzt]]}if(bm[k+d]){letzt=k+d;return[bm[letzt]]}}return null};
+  return o}
+var small=Math.min(innerWidth,innerHeight)<700,dirty=true,A=null,B=null,hoch=null,satz={},lahm=false,takt=.016;
+var PA=[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19,19.5,20,20.5,21,21.5,22,22.5,23,23.5,24,24.5,25,25.5,26,26.33,26.67,27,27.5,28,28.5,29,29.5,30,30.5,31,31.33,31.67,32,32.33,32.67,33,33.33,33.67,34,34.33,34.67,35,35.33,35.67,36,36.33,36.67,37,37.33,37.67,38,38.33,38.67,39,39.33,39.67,40,40.33,40.67,41,41.33,41.67,42,42.33,42.67,43,43.33,43.67,44,44.33,44.67,45,45.33,45.67,46,46.33,46.67,47,47.33,47.67,48,48.33,48.67,49,49.33,49.67,50,50.5,51,52],PB=[0,.5,1,1.5,2,2.5,3,3.5,4,4.33,4.67,5,5.33,5.67,6,6.33,6.67,7,7.33,7.67,8,8.33,8.67,9,9.33,9.67,10,10.33,10.67,11,11.33,11.67,12,12.33,12.67,13,13.33,13.67,14,14.33,14.67,15,15.33,15.67,16,16.5,17,17.5,18,18.5,19,19.33,19.67,20,20.33,20.67,21,21.5,22,22.5,23,23.5,24,24.33,24.67,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30,30.5,31,31.5,32,32.5,33,33.5,34,34.5,35,35.5,36,36.5,37,37.5,38,38.5,39,39.5,40,40.5,41,41.5,42,42.5,43,43.5,44,44.5,45,45.5,46,46.5,47,47.5,48,48.5,49,49.5,50,50.5,51,51.5,52,52.5,53,53.5,54,54.5,55,55.5,56];
+function film(){var m=small&&innerHeight>innerWidth&&!!window.createImageBitmap&&!!window.fetch;if(m===hoch)return;hoch=m;var k=m?'m':'d',x=satz[k];
+  if(!x)x=satz[k]=m?{A:fein('ma',PA),B:fein('mb',PB)}:{A:seq('a',53,small?2:1),B:seq('b',57,small?2:1)};A=x.A;B=x.B;if(!x.an){x.an=true;x.A.start(function(){x.B.start()})}}
+// Zeichnet ein Bild oder zwei überblendete. Die Handy-Bilder sind Ausschnitte aus dem großen Raster.
+function mal(c,g,x,y,s,ox,w,h,vw){var m=hoch,bx=m?x+ox*s:x,bw=(m?w:vw)*s,bh=h*s;c.globalAlpha=1;c.drawImage(g[0],bx,y,bw,bh);if(g[1]&&g[2]>.02&&!lahm){c.globalAlpha=g[2];c.drawImage(g[1],bx,y,bw,bh);c.globalAlpha=1}}
 var still=new Image();still.src='img/kuno.webp';
 
-var fa=$('fa'),ca=fa.getContext('2d'),fb=$('fb'),cb=fb.getContext('2d'),W=0,H=0,dpr=1,nar=false;
-function size(){W=$('stage').clientWidth;H=$('stage').clientHeight;dpr=Math.min(devicePixelRatio||1,small?2:1.75);nar=W<=900||W/H<=1;
-  fa.width=W*dpr;fa.height=H*dpr;fb.width=fb.clientWidth*dpr;fb.height=fb.clientHeight*dpr;dirty=true}
+var fa=$('fa'),ca=fa.getContext('2d'),fb=$('fb'),cb=fb.getContext('2d'),W=0,H=0,HS=0,dpr=1,nar=false,mass='';
+var mess=document.createElement('div');mess.style.cssText='position:absolute;top:0;left:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(mess);
+function size(){film();var w=$('stage').clientWidth,h=$('stage').clientHeight,m=[w,h,fb.clientWidth,fb.clientHeight,devicePixelRatio].join();if(m===mass)return;mass=m;W=w;H=h;HS=Math.min(H,mess.offsetHeight||H);dpr=Math.min(devicePixelRatio||1,small?(lahm?1.3:2):1.75);nar=W<=900||W/H<=1;
+  fa.width=W*dpr;fa.height=H*dpr;fb.width=fb.clientWidth*dpr;fb.height=fb.clientHeight*dpr;dirty=dirtyA=true}
 addEventListener('resize',size);
 
 // ---------- Brille: Die Maus zieht eine Spur, darunter grinst Kuno mit Brille ----------
@@ -580,18 +603,18 @@ var ab=all('#ant button'),ar=all('#ant-r p'),erst=true;
 ab.forEach(function(b,i){b.addEventListener('click',function(){ab.forEach(function(o){o.setAttribute('aria-pressed',o===b)});ar.forEach(function(p,j){p.hidden=j!==i+1});hand.luft(0,erst?0:3.4);if(!reduce&&!erst)clap();erst=false});
   b.addEventListener('pointerenter',function(){hand.zucken&&hand.zucken(i%2?.5:-.5)})});
 
-var mx=0,my=0,sx=0,sy=0,box={x:0,y:0,s:1},last=0,pa=0,pb=0,hitDone=false,demo=0;
-addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;
+var mx=0,my=0,sx=0,sy=0,box={x:0,y:0,s:1},last=0,pa=0,pb=0,hitDone=false,demo=0,dirtyA=true;
+addEventListener('pointermove',function(e){if(e.pointerType!=='touch'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}
   if(G&&pa<.05&&!reduce){var s=box.s*1440,h=box.s*810;G.stamp(((e.clientX-box.x)/s-FX)/FW,((e.clientY-box.y+$('stage').getBoundingClientRect().top*-1)/h-FY)/FH);demo=9}},{passive:true});
 
 function drawA(){
   var e=nar?ss(.05,.27,pa):ss(.08,.27,pa),s0,x0,b0,cov=Math.max(W/1440,H/810)*1.03;
-  if(nar){s0=Math.max(W*1.62/1440,H*.5/810);x0=W*.5-.47*1440*s0;b0=H*mix(.625,1,ss(.02,.2,pa))}else{s0=Math.max(W*1.11/1440,H/810);x0=W*.5-.46*1440*s0;b0=Math.max(H+2,810*s0*.945)}
+  if(nar){s0=Math.max(W*1.62/1440,HS*.5/810);x0=W*.5-.47*1440*s0;b0=mix(HS*.625,H,ss(.02,.2,pa))}else{s0=Math.max(W*1.11/1440,H/810);x0=W*.5-.46*1440*s0;b0=Math.max(H+2,810*s0*.945)}
   var s=mix(s0,cov,e),x=mix(x0,(W-1440*cov)/2,e)+sx*-7*(1-e),b=mix(b0,H+(810*cov-H)/2,e);
   box.s=s;box.x=x;box.y=b-810*s;
   var i=ss(0,1,1)*cl((pa-.05)/.63);i=Math.pow(i,.86)*52;
-  var im=i<.5&&still.complete&&still.naturalWidth?still:(A.get(i)||still);
-  ca.setTransform(dpr,0,0,dpr,0,0);ca.clearRect(0,0,W,H);if(im&&im.naturalWidth){ca.imageSmoothingQuality='high';ca.drawImage(im,x,box.y,1440*s,810*s);$('stage').classList.add('on')}
+  var g=A.get(i),im=i<.5&&still.complete&&still.naturalWidth?null:g;
+  ca.setTransform(dpr,0,0,dpr,0,0);ca.clearRect(0,0,W,H);ca.imageSmoothingQuality=small?'medium':'high';if(im){mal(ca,im,x,box.y,s,225,905,810,1440);$('stage').classList.add('on')}else if(still.naturalWidth){ca.drawImage(still,x,box.y,1440*s,810*s);$('stage').classList.add('on')}
   // Schriftzug: oben und unten rutschen auseinander wie im Logo
   var c=ss(.3,.62,pa);c=c*c*2400;$('wt').setAttribute('transform','translate('+(c+kick*9)+' 0)');$('wb').setAttribute('transform','translate('+(-c-kick*9)+' 0)');
   $('word').style.transform='translate('+(sx*14)+'px,'+(sy*8)+'px)';
@@ -601,19 +624,21 @@ function drawA(){
 }
 function drawB(){
   var w=fb.clientWidth,h=fb.clientHeight,i=cl((pb-.06)/.72)*56,im=B.get(i);if(!im)return;
-  var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),f=nar?mix(.49,.46,cl((i-14)/12)):.5;if(nar&&i>30)f=mix(.46,.54,cl((i-30)/18));
-  cb.setTransform(dpr,0,0,dpr,0,0);cb.imageSmoothingQuality='high';cb.drawImage(im,w/2-f*im.naturalWidth*s,(h-im.naturalHeight*s)*.4,im.naturalWidth*s,im.naturalHeight*s);
+  var s=Math.max(w/1430,h/804),f=nar?mix(.49,.46,cl((i-14)/12)):.5;if(nar&&i>30)f=mix(.46,.54,cl((i-30)/18));
+  cb.setTransform(dpr,0,0,dpr,0,0);cb.imageSmoothingQuality=small?'medium':'high';mal(cb,im,w/2-f*1430*s,(h-804*s)*.4,s,285,860,804,1430);
   var on=i>27;if(on!==hitDone){hitDone=on;if(on)shake($('st2'))}
   $('s1').style.opacity=1-ss(20,25,i);$('s2').style.opacity=ss(27,29,i);$('s2').style.transform='scale('+mix(1.18,1,ss(27,32,i))+')';$('s2').style.transformOrigin='0 100%'
 }
 function frame(now){
   requestAnimationFrame(frame);if(document.hidden){last=now;return}
-  var dt=Math.min(.05,(now-last)/1000);last=now;var a=Math.min(1,dt*9),v=innerHeight;
-  var ta=prog($('top')),tb=prog($('treffer')),oa=pa,ob=pb;pa+=(ta-pa)*a;pb+=(tb-pb)*a;if(Math.abs(ta-pa)<.0004)pa=ta;if(Math.abs(tb-pb)<.0004)pb=tb;
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  // Kommt das Handy nicht hinterher, wird der Film leichter statt ruckelig
+  if(hoch&&!lahm&&now>3000&&pa>.02&&pb<1){takt+=(dt-takt)*.06;if(takt>.027){lahm=true;mass='';size()}}var a=Math.min(1,dt*9),v=innerHeight;
+  var ta=prog($('top'),H),tb=prog($('treffer'),H),oa=pa,ob=pb;pa+=(ta-pa)*a;pb+=(tb-pb)*a;if(Math.abs(ta-pa)<.0004)pa=ta;if(Math.abs(tb-pb)<.0004)pb=tb;
   sx+=(mx-sx)*.06;sy+=(my-sy)*.06;kv+=(-kick*160-kv*9)*dt;kick+=kv*dt;
   var ra=$('top').getBoundingClientRect(),rb=$('treffer').getBoundingClientRect();
-  if(ra.bottom>0){drawA();if(G){if(demo<2.4&&pa<.03&&now>1500){demo+=dt;if(demo>.3&&demo<1.5){var k=(demo-.3)/1.2;G.stamp(.2+.55*k,.42+.13*Math.sin(k*9))}}G.draw(dt,now/1000,1-ss(.02,.05,pa))}}
-  if(rb.top<v&&rb.bottom>0&&(ob!==pb||dirty)){drawB();dirty=false}
+  if(ra.bottom>0){if(!hoch||oa!==pa||A.neu||dirtyA||Math.abs(kick)>.002||pa===0){drawA();A.neu=dirtyA=false}if(G){if(demo<2.4&&pa<.03&&now>1500){demo+=dt;if(demo>.3&&demo<1.5){var k=(demo-.3)/1.2;G.stamp(.2+.55*k,.42+.13*Math.sin(k*9))}}G.draw(dt,now/1000,1-ss(.02,.05,pa))}}
+  if(rb.top<v&&rb.bottom>0&&(ob!==pb||dirty||B.neu)){drawB();dirty=B.neu=false}
   var rk=$('kontakt').getBoundingClientRect();root.classList.toggle('onvolt',(ra.bottom>40&&pa>.44)||(rk.top<40&&rk.bottom>40));
   // Satz
   var r=$('satz').getBoundingClientRect(),k=cl((v*.86-r.top)/(r.height+v*.38));if(r.top<v*1.1&&r.bottom>-50)words.forEach(function(w){w.style.opacity=k>w._k?1:.2});
@@ -625,7 +650,7 @@ function frame(now){
   // Fußzeile: die Hälften rasten ein
   var g=$('foot').getBoundingClientRect(),z=1-cl((v-g.top)/Math.min(g.height,v*.8));if(g.top<v){$('ft').setAttribute('transform','translate('+z*420+' 0)');$('fu').setAttribute('transform','translate('+z*-420+' 0)')}
 }
-if(!reduce){root.classList.add('film');size();A.start(function(){B.start()});requestAnimationFrame(frame);
+if(!reduce){root.classList.add('film');size();requestAnimationFrame(frame);
   addEventListener('load',size)}
 })();
 </script>
