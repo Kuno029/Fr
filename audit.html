@@ -1,564 +1,442 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" data-lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ad Check: Why aren't your ads selling? | Kuno Hildebrandt</title>
-<meta name="description" content="14 questions, 3 minutes: find out where your ads leak money. Offer, creatives, ad account, funnel and organic.">
-<meta property="og:title" content="Ad Check: Why aren't your ads selling?">
-<meta property="og:description" content="14 questions, 3 minutes. Then you know where it breaks.">
-<meta name="theme-color" content="#7F011F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad-Check | Kuno Growth</title>
+<meta name="description" content="14 Fragen, 3 Minuten: Finde raus, wo deine Ads Geld verlieren und was du als Erstes ändern solltest.">
+<meta name="theme-color" content="#8f1130">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='445 438 1053 1003'%3E%3Crect x='445' y='438' width='1053' height='1003' fill='%23171112'/%3E%3Cg fill='%23c22b4e'%3E%3Cpath d='M592 497H987V520H873V940H696V520H592Z'/%3E%3Cpath d='M1119 497H1393V520H1272L1030 803L1110 940H880L1240 520H1119Z'/%3E%3C/g%3E%3Cg fill='%23f7eed8'%3E%3Cpath d='M649 966H865L827 1010V1358H930V1380H545V1358H649Z'/%3E%3Cpath d='M868 966H1063L1296 1358H1398V1380H987V1358H1090Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/q/start.webp">
+<link rel="preload" as="font" type="font/woff2" href="font/archivo.woff2" crossorigin>
 <style>
-:root{
-  --bg:#F5EBD0; --bg2:#EBDCB8; --card:#FBF5E4; --ink:#381932; --muted:#6B4A5A;
-  --wine:#7F011F; --wine2:#A3052B; --deep:#4A0012; --hot:#E8143F; --line:rgba(56,25,50,.16); --sand:#F5EBD0;
-  --display:"Archivo","Arial Black",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.2,.9,.2,1);
+@font-face{font-family:"Archivo";src:url(font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Idee: Jede Antwort ist eine Klatsche. Die Vinylhand haut Kuno in die nächste dumme Szene, links kommt die nächste Frage. */
+:root{--ink:#171112;--cream:#f7eed8;--crimson:#8f1130;--volt:#dcf21c;--sand:#cdbfa6;
+--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:clamp(1.1rem,3.2vw,3rem);--pop:cubic-bezier(.3,1.7,.45,1);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:#7d0c28}
+body{margin:0;color:var(--cream);font:460 1.0625rem/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}img{display:block;max-width:100%}
+h1,h2,.big{font-weight:850;font-stretch:122%;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+html[data-lang="de"] .en,html[data-lang="en"] .de,[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6rem;border-radius:99px;border:0;background:var(--volt);color:var(--ink);font:750 1rem/1 var(--sans);font-stretch:110%;text-decoration:none;cursor:pointer;transition:transform .35s var(--pop)}
+.btn:hover{transform:scale(1.06) rotate(-1.5deg)}.btn:active{transform:scale(.96)}
+.lnk{font:650 1rem/1 var(--sans);color:inherit;background:none;border:0;min-height:2.75rem;padding:0 .1rem;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+.lnk:hover{color:var(--volt)}
+
+.nav{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:.9rem var(--gut);pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav a,.nav button{font:650 .9rem/1 var(--sans);text-decoration:none;color:var(--cream);background:var(--ink);border:0;border-radius:99px;min-height:2.75rem;padding:0 1.05rem;display:inline-flex;align-items:center;cursor:pointer;transition:background .2s,color .2s}
+.nav a:hover,.nav button:hover{background:var(--cream);color:var(--ink)}
+.nav .chip{padding:0 .8rem}.nav .chip svg{width:1.5rem;height:1.55rem}
+.nav .end{display:flex;gap:.3rem}
+#ton{padding:0 .8rem}#ton svg{width:1.25rem;height:1.25rem}#ton[aria-pressed=false] .w{display:none}#ton[aria-pressed=true] .x{display:none}
+
+/* Bühne: links Text, rechts Kuno, ein gemeinsamer karminroter Raum */
+#play{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(70% 90% at 72% 40%,#a01434 0,#8b0f2d 50%,#68001d 100%);display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+.txt{position:relative;z-index:3;display:grid;align-content:center;padding:5.5rem 0 3rem var(--gut)}
+.bild{position:relative}
+.bild .in{position:absolute;inset:0;will-change:transform}
+.bild img.k{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.bild::after{content:"";position:absolute;inset:56% 0 0;background:linear-gradient(rgba(70,0,19,0),rgba(70,0,19,.94) 88%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.bild img.k.ganz{object-position:50% 0}
+.bild img.breit{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+.spruch{position:absolute;z-index:2;left:12%;right:var(--gut);bottom:clamp(1.4rem,4.5vh,2.8rem);font-size:clamp(1.7rem,3.1vw,3.5rem);color:var(--volt);text-align:right}
+.fertig .spruch{bottom:clamp(4.6rem,10vh,6.5rem)}
+.klatsch{position:absolute;z-index:4;top:2%;right:-6%;height:92%;width:auto;max-width:none;pointer-events:none;visibility:hidden;transform-origin:50% 130%}
+
+.hau .klatsch{visibility:visible;animation:hau .56s linear both}
+@keyframes hau{0%{transform:translateX(95%) rotate(62deg);animation-timing-function:cubic-bezier(.6,0,1,.8)}34%{transform:translateX(-26%) rotate(-16deg)}46%{transform:translateX(-32%) rotate(-22deg);animation-timing-function:cubic-bezier(.4,0,.9,.6)}100%{transform:translateX(-175%) rotate(-75deg)}}
+.wackel .in{animation:wackel .5s linear}
+@keyframes wackel{0%{transform:translate(-34px,8px) rotate(-3deg) scale(1.07)}20%{transform:translate(20px,-6px) rotate(1.6deg) scale(1.04)}42%{transform:translate(-11px,4px) rotate(-.8deg) scale(1.02)}68%{transform:translate(5px,-1px) rotate(.3deg)}100%{transform:none}}
+.wackel .spruch{animation:rein .45s var(--pop) both}
+@keyframes rein{from{transform:scale(1.35) rotate(-4deg);opacity:0}}
+
+/* Start */
+.start{gap:clamp(1.1rem,3vh,1.9rem);justify-items:start}
+.start h1{font-size:clamp(2.7rem,min(6.4vw,13vh),7.4rem);line-height:.9}
+.start .lead{font-size:clamp(1.12rem,1.45vw,1.4rem);line-height:1.4;font-weight:540;max-width:36ch}
+.start .klein{font-size:1rem;color:#f0d9cf;max-width:44ch}
+.start .btn{min-height:3.8rem;padding:0 2.1rem;font-size:1.15rem}
+
+/* Frage */
+.frage{gap:clamp(.9rem,2.4vh,1.5rem)}
+.stand{display:flex;gap:.3rem}
+.stand i{height:.42rem;flex:1;border-radius:9px;background:rgba(247,238,216,.24);transition:background .3s}
+.stand i.da{background:var(--volt)}.stand i.nu{background:var(--cream)}
+.wo{font-weight:650;font-size:1.02rem}
+.frage h2{font-size:clamp(1.65rem,min(3.05vw,5.6vh),3.5rem);line-height:1.03;max-width:20ch}
+.hint{font-size:1.05rem;color:#f0d9cf;margin-top:.6rem}
+.opts{display:grid;gap:.5rem}
+.stand,.opts,.unten{max-width:clamp(40rem,43vw,54rem)}
+.opt{display:flex;align-items:center;gap:.95rem;width:100%;text-align:left;min-height:3.65rem;padding:.6rem 1.2rem .6rem .7rem;border:0;border-radius:1.9rem;background:var(--ink);color:var(--cream);font:620 clamp(1.06rem,1.12vw,1.35rem)/1.28 var(--sans);cursor:pointer;transition:transform .35s var(--pop),background .15s,color .15s}
+.opt .k{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:#3a2c2f;font-weight:800;font-size:.98rem}
+@media (hover:hover){.opt:hover{background:var(--cream);color:var(--ink);transform:translateX(.6rem)}.opt:hover .k{background:var(--ink);color:var(--cream)}}
+.opt.sel,.opt.sel:hover{background:var(--volt);color:var(--ink)}.opt.sel .k,.opt.sel:hover .k{background:var(--ink);color:var(--volt)}
+.unten{display:flex;gap:1.6rem;align-items:center;min-height:2.75rem;justify-content:space-between}
+.tast{font-size:.98rem;color:#f0d9cf}
+@media (hover:none){.tast{display:none}}
+.neu .qtext>*,.neu .opt{animation:schub .38s cubic-bezier(.2,.9,.3,1) both}
+@keyframes schub{from{transform:translateX(-2.2rem);opacity:0}}
+
+/* Ergebnis */
+.erg{gap:clamp(.7rem,2vh,1.2rem);justify-items:start}
+.erg .punkte{font-size:clamp(8rem,min(21vw,42vh),24rem);line-height:.74;font-weight:900;font-stretch:125%;letter-spacing:-.075em;color:var(--volt);font-variant-numeric:tabular-nums;margin-left:-.05em}
+.erg .von{font-weight:650;font-size:1.15rem}
+.erg h2{font-size:clamp(1.9rem,3.6vw,4rem)}
+.erg .tt{font-size:clamp(1.08rem,1.35vw,1.3rem);line-height:1.42;font-weight:520;max-width:42ch}
+
+#mehr{position:relative;z-index:5;background:var(--cream);color:var(--ink);color-scheme:light;border-radius:clamp(1.8rem,4vw,4rem) clamp(1.8rem,4vw,4rem) 0 0;margin-top:-3rem;padding:clamp(3.5rem,10vh,7rem) var(--gut) clamp(6rem,14vh,9rem)}
+#mehr .lnk:hover{color:var(--crimson)}
+.w{max-width:84rem;margin:0 auto}
+#mehr h2{font-size:clamp(2.1rem,4.9vw,4.9rem)}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:start}
+.balk{display:grid;gap:1.05rem}
+.balk li{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;font-weight:750;font-size:1.12rem}
+.balk .b{grid-column:1/-1;height:1.15rem;border-radius:99px;background:#e3d6ba;overflow:hidden}
+.balk .b i{display:block;height:100%;min-width:1.15rem;border-radius:99px;background:var(--ink);width:var(--v)}
+.balk .lo .b i{background:var(--crimson)}
+.balk span:nth-child(2){font-variant-numeric:tabular-nums}
+.symp{font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.45;display:grid;gap:.9rem}
+.symp q{quotes:"„" "“";font-weight:850;font-stretch:118%;letter-spacing:-.03em;font-size:clamp(1.5rem,2.5vw,2.5rem);line-height:1.08}
+html[data-lang="en"] .symp q{quotes:"“" "”"}
+.loss{margin-top:clamp(2.5rem,7vh,4.5rem);background:var(--ink);color:var(--cream);border-radius:clamp(1.4rem,2.6vw,2.6rem);padding:clamp(1.5rem,3.4vw,3.2rem);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem 3rem;align-items:center}
+.loss b{font-weight:850;font-stretch:122%;letter-spacing:-.045em;line-height:1;font-size:clamp(1.8rem,3.9vw,4rem);color:var(--volt)}
+.fixh{margin-top:clamp(3.5rem,10vh,6.5rem);display:grid;gap:.9rem}
+.fixh p{font-size:1.15rem;font-weight:520}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.1rem clamp(2rem,5vw,5rem);padding:clamp(1.8rem,5vh,3rem) 0;border-top:2px solid var(--ink)}
+#fixes{margin-top:clamp(1.8rem,5vh,3rem)}
+.fix h3{font-weight:850;font-stretch:118%;letter-spacing:-.035em;line-height:1.03;font-size:clamp(1.6rem,2.9vw,2.9rem);text-wrap:balance}
+.fix .ar{font-weight:700;color:var(--crimson);margin-bottom:.5rem}
+.fix dl{margin:0;display:grid;gap:.95rem}.fix dt{font-weight:750}.fix dd{margin:0;max-width:58ch}
+.fix .tu{background:var(--volt);border-radius:1.3rem;padding:1rem 1.2rem}
+.strong{border-top:2px solid var(--ink);padding-top:1.6rem;font-size:1.15rem;font-weight:520}
+
+#hol{position:relative;z-index:6;background:var(--crimson);border-radius:clamp(1.8rem,4vw,4rem) clamp(1.8rem,4vw,4rem) 0 0;margin-top:-3rem;padding:clamp(3.5rem,10vh,7rem) var(--gut) clamp(2rem,5vh,3rem)}
+#hol h2{font-size:clamp(2.2rem,5.2vw,5.2rem)}
+#hol .zwei{align-items:center}
+#hol .zwei>div:first-child{display:grid;gap:1.2rem}
+#hol .zwei p{font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.42;font-weight:520;max-width:44ch}
+.form{display:grid;gap:.8rem}
+.form label{font-weight:700;font-size:1.08rem}
+.form input{width:100%;min-height:3.7rem;border-radius:99px;border:0;background:var(--cream);color:var(--ink);font:600 1.1rem/1 var(--sans);padding:0 1.5rem;color-scheme:light}
+.form input::placeholder{color:#7a6b60}
+.form .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
+.btn.zu{background:var(--ink);color:var(--cream)}
+.done{display:grid;gap:.9rem;justify-items:start;margin-top:.5rem}
+.done p{font-size:1.05rem!important}
+.fuss{margin-top:clamp(3rem,9vh,6rem);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:center;font-size:.98rem}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  #play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(17rem,1fr) auto}
+  .bild{grid-row:1}
+  .bild img.k,.bild::after{-webkit-mask-image:none;mask-image:none}
+  .bild img.k{object-position:50% 14%}
+  .bild img.k.ganz{object-fit:contain;object-position:50% 0;width:auto;left:50%;transform:translateX(-50%);aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent)}
+  .bild::after{inset:58% 0 0}
+  .spruch{left:var(--gut);bottom:2.6rem;text-align:left;font-size:clamp(1.45rem,6.6vw,3.2rem)}
+  .txt{background:var(--ink);border-radius:1.8rem 1.8rem 0 0;margin-top:-1.7rem;padding:1.35rem var(--gut) 1.2rem;align-content:start}
+  .start h1{font-size:clamp(2.35rem,11.6vw,5rem)}
+  .start{padding-bottom:1.8rem}
+  .frage h2{font-size:clamp(1.42rem,6.1vw,2.6rem)}.hint{margin-top:.35rem;font-size:1rem}
+  .frage{gap:.8rem}.opts{gap:.4rem}.stand,.opts,.unten{max-width:none}
+  .fertig .spruch{bottom:2.6rem}
+  .opt{background:#2c2123;min-height:3.25rem;font-size:1rem;padding-block:.45rem;border-radius:1.65rem}.opt .k{width:2.1rem;height:2.1rem;background:#46363a}
+  .erg .punkte{font-size:40vw}.erg{padding-bottom:4.5rem}
+  .klatsch{height:105%;right:-10%}
+  .zwei,.loss,.fix{grid-template-columns:minmax(0,1fr)}
+  .form .btn{flex:1 1 100%}
 }
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-::selection{background:var(--wine);color:var(--sand)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-button,input{font:inherit;color:inherit}
-.disp{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
-
-/* header */
-header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(1180px,calc(100% - 32px));margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 0 0}
-.logo{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:1.1rem;color:var(--wine);text-decoration:none}
-.logo span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wine);margin-left:4px}
-.hstat{font-weight:600;font-size:.9rem;color:var(--muted)}
-
-main{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:22px 0 50px}
-.screen{display:none}
-.screen.on{display:block;animation:rise .6s var(--ease)}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-
-.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.76rem;letter-spacing:.14em;padding:8px 14px;border-radius:99px;background:var(--wine);color:var(--sand);text-transform:uppercase}
-.pill.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine)}
-.pill.sand{background:var(--sand);color:var(--wine)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1rem;padding:19px 30px;border-radius:99px;border:none;cursor:pointer;background:var(--wine);color:var(--sand);text-decoration:none;box-shadow:0 14px 40px -14px var(--wine);transition:transform .15s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 18px 46px -12px var(--wine)}
-.btn:active{transform:scale(.98)}
-.btn .arr{display:inline-block;transition:transform .2s}
-.btn:hover .arr{transform:translateX(4px)}
-.btn.sand{background:var(--sand);color:var(--wine);box-shadow:0 14px 40px -16px rgba(0,0,0,.55)}
-.btn.line{background:transparent;color:var(--sand);border:2px solid rgba(245,235,208,.55);box-shadow:none}
-.link{background:none;border:none;color:var(--muted);cursor:pointer;text-decoration:underline;padding:8px 0;font-weight:500}
-
-/* ===== START ===== */
-.start{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;min-height:calc(100svh - 150px)}
-.start h1{font-size:clamp(2.7rem,8.4vw,6.4rem);line-height:.86;margin:22px 0 22px}
-.start h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink);display:block}
-.start h1 .s{display:inline-block;background:var(--wine);color:var(--sand);padding:.05em .16em 0;border-radius:.1em;transform:rotate(-2deg);margin-top:.06em;box-shadow:0 20px 50px -22px var(--wine)}
-.start .lead{color:var(--muted);font-size:1.15rem;max-width:46ch;margin:0 0 28px}
-.areas{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
-.areas li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:99px;padding:7px 14px 7px 8px;font-weight:600;font-size:.92rem;background:var(--card)}
-.areas li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--wine);color:var(--sand);font-family:var(--display);font-size:.7rem}
-.note{color:var(--muted);font-size:.9rem;margin-top:14px}
-.seal{position:relative;width:min(100%,420px);aspect-ratio:1;margin-left:auto}
-.seal svg.spin{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.seal .core{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(70% 70% at 30% 25%,var(--wine2),var(--wine) 60%,var(--deep));display:grid;place-items:center;text-align:center;color:var(--sand);box-shadow:0 30px 80px -30px var(--wine);overflow:hidden}
-.seal .core::after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(245,235,208,.22),transparent);animation:scan 2.8s var(--ease) infinite}
-@keyframes scan{from{top:-30%}to{top:100%}}
-.seal .core b{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.9}
-.seal .core small{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:.16em;font-size:.72rem;margin-top:8px;opacity:.85}
-
-/* ===== QUIZ ===== */
-.quiz{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;align-items:start}
-.panel{position:sticky;top:20px;border-radius:32px;background:radial-gradient(120% 80% at 100% 0%,var(--wine2),transparent 60%),var(--wine);color:var(--sand);padding:30px;min-height:min(640px,calc(100svh - 120px));display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-.panel>.pill{align-self:flex-start}
-.panel .big{position:absolute;right:-18px;bottom:-60px;z-index:-1;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(245,235,208,.22)}
-.panel .ar{margin-top:auto}
-.panel .ar h2{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:.9;margin:14px 0 12px;word-break:break-word;hyphens:auto}
-.panel .ar p{margin:0;max-width:30ch;color:rgba(245,235,208,.85);font-size:1.05rem}
-.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:28px}
-.seg{display:grid;gap:7px}
-.seg i{display:block;height:6px;border-radius:99px;background:rgba(245,235,208,.22);overflow:hidden;position:relative}
-.seg i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--sand);border-radius:99px;transition:width .5s var(--ease)}
-.seg span{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg.cur span{opacity:1}
-.qcard{padding:8px 0 0}
-.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.qnum{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:.82rem;letter-spacing:.14em;color:var(--wine);text-transform:uppercase}
-.qbar{flex:1;max-width:220px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
-.qbar i{display:block;height:100%;width:0;background:var(--wine);border-radius:99px;transition:width .5s var(--ease)}
-.qcard h3{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px}
-.qcard .hint{color:var(--muted);margin:0 0 24px;max-width:52ch}
-.opts{display:grid;gap:10px}
-.opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);padding:18px 18px;border-radius:20px;cursor:pointer;font-weight:600;font-size:1.04rem;line-height:1.35;transition:border-color .2s,transform .15s,background .2s,color .2s;opacity:0;animation:optin .45s var(--ease) forwards}
-@keyframes optin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.opt:hover{border-color:var(--wine);transform:translateX(5px)}
-.opt .k{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--bg2);font-family:var(--display);font-weight:800;font-size:.9rem;transition:background .2s}
-.opt.sel{background:var(--wine);border-color:var(--wine);color:var(--sand)}
-.opt.sel .k{background:rgba(245,235,208,.2)}
-.opt.sel::after{content:"✓";position:absolute;right:18px;font-family:var(--display);font-weight:900;font-size:1.2rem;animation:pop .35s var(--ease)}
-@keyframes pop{from{transform:scale(2.2);opacity:0}to{transform:none;opacity:1}}
-.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.kbd{font-size:.82rem;color:var(--muted)}
-
-/* wipe */
-#wipe{visibility:hidden;position:fixed;inset:0;z-index:80;background:radial-gradient(90% 90% at 80% 10%,var(--wine2),transparent 60%),var(--wine);color:var(--sand);display:grid;place-items:center;text-align:center;transform:translateY(105%);pointer-events:none;padding:24px}
-#wipe.go{visibility:visible;animation:wipe 1.15s var(--ease) forwards}
-@keyframes wipe{0%{transform:translateY(105%)}36%{transform:translateY(0)}64%{transform:translateY(0)}100%{transform:translateY(-105%)}}
-#wipe h2{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,13vw,10rem);line-height:.86;margin:18px 0 0;letter-spacing:-.02em}
-#wipe .n{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(5rem,20vw,14rem);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(245,235,208,.35);position:absolute;left:4vw;bottom:4vh}
-
-/* ===== RESULT ===== */
-.rtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:stretch}
-.scorecard{border-radius:32px;background:radial-gradient(120% 90% at 100% 0%,var(--wine2),transparent 60%),var(--wine);color:var(--sand);padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;isolation:isolate}
-.scorecard .bg{position:absolute;right:-20px;top:-40px;z-index:-1;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:260px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(245,235,208,.16)}
-.snum{display:flex;align-items:flex-end;gap:10px;margin:18px 0 8px}
-.snum b{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(5rem,13vw,8.5rem);line-height:.8}
-.snum small{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1rem;opacity:.75;padding-bottom:10px}
-.type{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:.95;letter-spacing:-.02em;margin:14px 0 10px}
-.scorecard p{margin:0;color:rgba(245,235,208,.88);max-width:44ch}
-.verdict{display:inline-block;margin-top:18px}
-.radarbox{border:2px solid var(--line);border-radius:32px;background:var(--card);padding:20px;display:flex;flex-direction:column}
-.radarbox h4{margin:4px 6px 0;font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:.95rem;letter-spacing:.06em;color:var(--wine)}
-.radar{width:100%;height:auto;display:block;margin:auto}
-.radar .shape{transform-origin:260px 186px;transform:scale(0);transition:transform 1.2s var(--ease) .2s}
-.radar.on .shape{transform:scale(1)}
-.radar text{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:15px;fill:var(--ink);text-transform:uppercase}
-.radar text.pct{font-family:var(--body);font-weight:600;font-size:14px;fill:var(--muted);text-transform:none}
-
-.ticket{position:relative;margin-top:28px;background:var(--card);border-radius:28px;padding:clamp(24px,4vw,40px);border:2px solid var(--line)}
-.ticket::before{content:"";position:absolute;left:28px;right:28px;top:-2px;height:2px;background:repeating-linear-gradient(90deg,var(--bg) 0 10px,transparent 10px 20px)}
-.stamp{position:absolute;right:clamp(16px,4vw,40px);top:clamp(18px,3vw,30px);border:3px solid var(--wine);color:var(--wine);border-radius:12px;padding:6px 12px;font-family:var(--display);font-stretch:118%;font-weight:900;letter-spacing:.12em;font-size:.9rem;transform:rotate(8deg);opacity:0}
-.stamp.on{animation:stamp .5s var(--ease) .9s forwards}
-@keyframes stamp{from{opacity:0;transform:rotate(8deg) scale(2.4)}to{opacity:.9;transform:rotate(8deg) scale(1)}}
-.ticket h3{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1;margin:0 0 6px;max-width:16ch}
-.ticket .sub{color:var(--muted);margin:0 0 22px}
-.fix{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px 0;border-top:2px dashed var(--line)}
-.fix .no{width:46px;height:46px;border-radius:14px;background:var(--wine);color:var(--sand);display:grid;place-items:center;font-family:var(--display);font-stretch:118%;font-weight:900;font-size:1.1rem}
-.fix .area{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
-.fix h5{margin:4px 0 6px;font-size:1.15rem;line-height:1.25}
-.fix p{margin:0 0 6px;color:var(--muted)}
-.fix p b{color:var(--ink)}
-.symp{border-left:5px solid var(--wine);padding:6px 0 6px 18px;margin:0 0 22px;max-width:62ch}
-.symp q{display:block;font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(1.2rem,2.8vw,1.6rem);line-height:1.1;quotes:"“" "”";margin:6px 0 8px}
-.symp small{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
-.symp p{margin:0;color:var(--muted)}
-.symp p b{color:var(--ink)}
-.loss{display:none;border-radius:22px;background:var(--ink);color:var(--sand);padding:22px 24px;margin:0 0 30px}
-.loss.on{display:block}
-.loss small{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.loss b{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2rem,6vw,3.4rem);line-height:.95;margin:8px 0 8px}
-.loss p{margin:0;color:rgba(245,235,208,.82);font-size:.95rem;max-width:58ch}
-.fix .lbl{font-weight:700;color:var(--ink)}
-.strong{display:flex;gap:14px;align-items:center;margin-top:8px;padding:16px 18px;border-radius:18px;background:var(--bg2);font-weight:600}
-.strong i{font-style:normal;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--sand)}
-
-.cta{margin-top:28px;border-radius:32px;padding:clamp(24px,5vw,44px);background:radial-gradient(90% 120% at 0% 100%,#381932 0%,transparent 60%),radial-gradient(90% 120% at 100% 0%,var(--wine2),transparent 55%),var(--wine);color:var(--sand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
-.cta h2{font-family:var(--display);font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,4.6vw,3.2rem);line-height:.92;letter-spacing:-.02em;margin:14px 0 14px}
-.cta p{color:rgba(245,235,208,.88);margin:0;max-width:44ch}
-.cta label{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px}
-.cta input{width:100%;padding:17px 18px;border-radius:16px;border:2px solid rgba(245,235,208,.35);background:rgba(245,235,208,.08);color:var(--sand);font-size:1rem;margin-bottom:14px}
-.cta input::placeholder{color:rgba(245,235,208,.55)}
-.cta .row{display:flex;flex-wrap:wrap;gap:10px}
-.cta .row .btn{flex:1 1 auto}
-.done{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:rgba(245,235,208,.12);font-weight:600}
-.done.on{display:block;animation:rise .4s var(--ease)}
-.who{margin-top:16px;font-size:.9rem;color:rgba(245,235,208,.78)}
-.who b{color:var(--sand)}
-.again{text-align:center;margin-top:22px}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 40px}
-footer a{color:inherit}
-#burst{position:fixed;inset:0;pointer-events:none;z-index:70}
-
-/* responsive */
-@media (max-width:900px){
-  .start{grid-template-columns:1fr;gap:10px;min-height:0}
-  .seal{width:min(72vw,300px);margin:26px auto 0}
-  .quiz{grid-template-columns:1fr;gap:18px}
-  .panel{position:relative;top:0;min-height:0;padding:20px 22px;border-radius:24px}
-  .panel>.pill{align-self:flex-start}
-.panel .big{font-size:150px;bottom:-34px;right:-8px}
-  .panel .ar h2{font-size:clamp(1.8rem,8vw,2.6rem);margin:10px 0 6px}
-  .panel .ar p{font-size:.95rem}
-  .segs{margin-top:16px}
-  .rtop{grid-template-columns:1fr}
-  .cta{grid-template-columns:1fr}
-}
-@media (max-width:520px){
-  .opt{padding:16px 14px;font-size:1rem}
-  .seg span{font-size:.55rem}
-  .kbd{display:none}
-  .seg:not(.cur) span{visibility:hidden}
-  .panel .big{-webkit-text-stroke-color:rgba(245,235,208,.12)}
-  .symp{padding-right:84px}
-  .stamp{font-size:.75rem;padding:5px 9px}
-}
-@media (prefers-reduced-motion:reduce){
-  .screen.on,.opt,.done.on{animation:none;opacity:1}
-  .seal svg.spin,.seal .core::after{animation:none}
-  #wipe.go{animation:none}
-  .radar .shape{transition:none}
-  .stamp.on{animation:none;opacity:.9}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="burst" aria-hidden="true"></canvas>
-<div id="wipe" aria-hidden="true"><div><span class="pill sand" id="wipeTag">Area 01 / 05</span><h2 id="wipeName">Offer</h2></div><span class="n" id="wipeNum">01</span></div>
-
-<header>
-  <a class="logo" href="/">KUNO<span></span></a>
-  <span class="hstat" id="hstat" aria-live="polite">Ad Check</span>
+<header class="nav">
+  <a class="chip" href="/" aria-label="Kuno Growth"><svg viewBox="545 497 853 883" aria-hidden="true"><g fill="#c22b4e"><path d="M592 497H987V520H873V940H696V520H592Z"/><path d="M1119 497H1393V520H1272L1030 803L1110 940H880L1240 520H1119Z"/></g><g fill="#f7eed8"><path d="M649 966H865L827 1010V1358H930V1380H545V1358H649Z"/><path d="M868 966H1063L1296 1358H1398V1380H987V1358H1090Z"/></g></svg></a>
+  <div class="end">
+    <button id="ton" type="button" aria-pressed="true" aria-label="Ton / Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="lang" type="button" aria-label="Sprache wechseln / Switch language"><span class="de">EN</span><span class="en">DE</span></button>
+  </div>
 </header>
 
 <main>
-  <!-- START -->
-  <section class="screen on" id="s-start">
-    <div class="start">
-      <div>
-        <span class="pill">Ad check · 3 minutes</span>
-        <h1 class="disp">Why aren't <span class="o">your ads</span><span class="s">selling?</span></h1>
-        <p class="lead">14 questions, 3 minutes. Find out where your ads leak money, how to spot it and what it's costing you right now.</p>
-        <button class="btn" id="startBtn">Start the check <span class="arr">→</span></button>
-        <p class="note">The more honest you are, the sharper your result. Free, no sign-up, nothing gets stored.</p>
-        <ul class="areas" aria-label="The 5 areas">
-          <li><b>1</b>Offer</li><li><b>2</b>Creatives</li><li><b>3</b>Ad account</li><li><b>4</b>Funnel</li><li><b>5</b>Organic</li>
-        </ul>
-      </div>
-      <div class="seal" aria-hidden="true">
-        <svg class="spin" viewBox="0 0 400 400"><defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
-          <circle cx="200" cy="200" r="194" fill="none" stroke="#7F011F" stroke-width="2"/>
-          <circle cx="200" cy="200" r="146" fill="none" stroke="#7F011F" stroke-width="2" stroke-dasharray="3 9"/>
-          <text font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="24" textLength="1060" lengthAdjust="spacing" fill="#7F011F" style="font-stretch:125%"><textPath href="#circ">OFFER ✦ CREATIVES ✦ AD ACCOUNT ✦ FUNNEL ✦ ORGANIC ✦ </textPath></text>
-        </svg>
-        <div class="core"><div><b>14</b><small>QUESTIONS · 5 AREAS</small></div></div>
-      </div>
-    </div>
-  </section>
+<section id="play">
+  <div class="txt start" id="s-start">
+    <h1><span class="de">Warum verkaufen deine Ads nicht?</span><span class="en">Why aren't your ads selling?</span></h1>
+    <p class="lead"><span class="de">14 Fragen, 3 Minuten. Danach weißt du, wo deine Ads Geld verlieren, woran du es merkst und was du zuerst ändern solltest.</span><span class="en">14 questions, 3 minutes. Then you know where your ads leak money, how to spot it and what to change first.</span></p>
+    <button class="btn" id="startBtn" type="button"><span class="de">Check starten</span><span class="en">Start the check</span></button>
+    <p class="klein"><span class="de">Kostenlos, ohne Anmeldung, nichts wird gespeichert. Je ehrlicher du bist, desto genauer wird's.</span><span class="en">Free, no sign-up, nothing gets stored. The more honest you are, the sharper your result.</span></p>
+  </div>
 
-  <!-- QUIZ -->
-  <section class="screen" id="s-q">
-    <div class="quiz">
-      <aside class="panel" aria-hidden="true">
-        <span class="big" id="pBig">01</span>
-        <span class="pill sand" id="pTag">Area 01 / 05</span>
-        <div class="ar"><h2 class="disp" id="pName">Offer</h2><p id="pDesc"></p></div>
-        <div class="segs" id="segs"></div>
-      </aside>
-      <div class="qcard">
-        <div class="qmeta"><span class="qnum" id="qNum">Question 01 / 14</span><span class="qbar"><i id="qBar"></i></span></div>
-        <div id="qBox"></div>
-        <div class="qnav"><button class="link" id="backBtn">← Back</button><span class="kbd">Tip: keys A to E</span></div>
-      </div>
-    </div>
-  </section>
+  <div class="txt frage" id="s-q" hidden>
+    <div class="stand" id="stand" aria-hidden="true"></div>
+    <div class="qtext"><p class="wo" id="wo" aria-live="polite"></p><h2 id="qH" tabindex="-1" style="outline:0;margin-top:.5rem"></h2><p class="hint" id="qHint"></p></div>
+    <div class="opts" id="opts"></div>
+    <div class="unten"><button class="lnk" id="backBtn" type="button"><span class="de">Zurück</span><span class="en">Back</span></button><span class="tast"><span class="de">Geht auch mit den Tasten A bis E</span><span class="en">Keys A to E work too</span></span></div>
+  </div>
 
-  <!-- RESULT -->
-  <section class="screen" id="s-result">
-    <div class="rtop">
-      <div class="scorecard">
-        <span class="bg" id="rBg">0</span>
-        <span class="pill sand">Your result</span>
-        <div class="snum"><b id="scoreNum">0</b><small>/ 100</small></div>
-        <p class="type" id="type"></p>
-        <p id="typeText"></p>
-        <span class="pill sand verdict" id="verdict"></span>
-      </div>
-      <div class="radarbox">
-        <h4>Your 5 areas</h4>
-        <svg class="radar" id="radar" viewBox="0 0 520 390" role="img" aria-label="Result per area"></svg>
-      </div>
-    </div>
+  <div class="txt erg" id="s-erg" hidden>
+    <p class="von"><span class="de">Deine Punkte von 100</span><span class="en">Your score out of 100</span></p>
+    <p class="punkte" id="num">0</p>
+    <h2 id="typ" tabindex="-1" style="outline:0"></h2>
+    <p class="tt" id="typText"></p>
+  </div>
 
-    <div class="ticket">
-      <span class="stamp" id="stamp">DIAGNOSIS</span>
-      <div class="symp" id="symp"></div>
-      <div class="loss" id="loss"></div>
-      <h3 id="fixHead">The 3 things I'd change first</h3>
-      <p class="sub">Sorted by leverage. The first one gets you the most.</p>
-      <div id="fixes"></div>
-      <div class="strong" id="strong"></div>
-    </div>
+  <div class="bild" id="bild">
+    <div class="in"><img class="k" id="kuno" src="img/q/start.webp" width="1000" height="1250" alt=""></div>
+    <p class="spruch big" id="spruch"></p>
+    <img class="klatsch" src="img/hand.webp" width="649" height="1182" alt="">
+  </div>
+</section>
 
-    <div class="cta">
-      <div>
-        <span class="pill sand">Next step</span>
-        <h2 id="ctaHead">Want me to look at your ads myself?</h2>
-        <p id="ctaText">Free: I look at your live ads and send you a short video with what I notice. No sales call.</p>
+<div id="s-result" hidden>
+<section id="mehr"><div class="w">
+  <div class="zwei">
+    <div class="symp" id="symp"></div>
+    <ul class="balk" id="balk"></ul>
+  </div>
+  <div class="loss" id="loss"></div>
+  <div class="fixh"><h2 id="fixHead"></h2><p id="fixSub"><span class="de">Sortiert nach Hebel. Das Erste bringt dir am meisten.</span><span class="en">Sorted by leverage. The first one gets you the most.</span></p></div>
+  <div id="fixes"></div>
+  <p class="strong" id="strong"></p>
+</div></section>
+
+<section id="hol"><div class="w">
+  <div class="zwei">
+    <div><h2 id="ctaHead"></h2><p id="ctaText"></p></div>
+    <div class="form">
+      <label for="site"><span class="de">Dein Shop, deine Website oder dein Instagram</span><span class="en">Your store, your website or your Instagram</span></label>
+      <input id="site" type="text" inputmode="url" autocomplete="url">
+      <div class="row">
+        <a class="btn" id="mailBtn" href="#"><span class="de">Per Mail an Kuno schicken</span><span class="en">Email it to Kuno</span></a>
+        <button class="btn zu" id="copyBtn" type="button"><span class="de">Ergebnis kopieren</span><span class="en">Copy result</span></button>
       </div>
-      <div>
-        <label for="site">Your store, your website or your Instagram</label>
-        <input id="site" type="text" inputmode="url" autocomplete="url" placeholder="e.g. yourstore.com">
-        <div class="row">
-          <button class="btn sand" id="copyBtn">Copy result</button>
-          <a class="btn line" id="mailBtn" href="#">Send by email</a>
-        </div>
-        <div class="done" id="done"><span id="doneText"></span><span id="igWrap"></span></div>
-        <div class="who">You're talking directly to <b>Kuno Hildebrandt</b>. Ads &amp; copywriting, from e-com to high-ticket.</div>
-      </div>
+      <div class="done" id="done" role="status" hidden><p id="doneText"></p><a class="btn" href="https://ig.me/m/kuno.growth" target="_blank" rel="noopener"><span class="de">Instagram-Chat öffnen</span><span class="en">Open Instagram chat</span></a></div>
     </div>
-    <p class="again"><button class="link" id="againBtn">Take the check again</button></p>
-  </section>
+  </div>
+  <div class="fuss"><button class="lnk" id="againBtn" type="button"><span class="de">Check nochmal machen</span><span class="en">Take the check again</span></button><span>&copy; 2026 Kuno, <a href="/">kunogrowth.de</a></span><span><span class="de">Bilder sind mit KI gemacht. Kuno ist echt.</span><span class="en">Images are made with AI. Kuno is real.</span></span></div>
+</div></section>
+</div>
 </main>
 
-<footer>© 2026 Kuno Hildebrandt · <a href="/">kunogrowth.de</a></footer>
-
 <script>
-(() => {
-  /* ===== EINSTELLUNGEN: hier kannst du anpassen ===== */
-  const CONFIG = {
-    instagram: 'kuno.growth',               // Instagram handle without @ -> shows a chat button after copying
-    email: 'kunoh029@gmail.com'    // target of "Send by email"
-  };
-  /* ================================================== */
+(function(){
+'use strict';
+var MAIL='kuno@kunogrowth.de';
+var $=function(id){return document.getElementById(id)},root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Texte immer [Deutsch, Englisch] */
+var lang=/^de/i.test(navigator.language||'de')?'de':'en';try{lang=localStorage.getItem('kuno-lang')||lang}catch(e){}
+function T(p){return p[lang==='de'?0:1]}
 
-  const $ = id => document.getElementById(id);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pad = n => String(n).padStart(2, '0');
+var AREAS=[
+ {name:['Angebot','Offer'],w:.30,type:['Dein Angebot bremst','Your offer is the brake'],text:['Solange dein Angebot nicht richtig zieht, zahlst du bei jedem Verkauf drauf. Hier liegt dein größter Hebel.','As long as your offer doesn\'t really pull, you overpay for every sale. This is your biggest lever.']},
+ {name:['Creatives','Creatives'],w:.25,type:['Zu wenig Munition','Not enough ammo'],text:['Deine Ads zeigen dein Angebot zu wenigen Leuten auf zu wenige Arten. Hier liegt dein größter Hebel.','Your ads show your offer to too few people in too few ways. This is your biggest lever.']},
+ {name:['Werbekonto','Ad account'],w:.15,type:['Dein Werbekonto bremst','Your ad account is the brake'],text:['Dein Konto ist so aufgebaut, dass Meta schwer lernt, wer bei dir kauft. Das kostet dich bei jedem Euro Budget.','Your account is set up so Meta struggles to learn who buys from you. That costs you on every dollar of budget.']},
+ {name:['Funnel','Funnel'],w:.15,type:['Nach dem Klick geht\'s verloren','It gets lost after the click'],text:['Wer klickt, findet nicht schnell genug einen Grund zu kaufen. Und wer zögert, wird nie wieder abgeholt.','People who click don\'t find a reason to buy fast enough. And whoever hesitates never gets picked up again.']},
+ {name:['Organisch','Organic'],w:.15,type:['Ohne Budget unsichtbar','Invisible without budget'],text:['Sobald die Ads aus sind, passiert nichts mehr. Guter organischer Content macht deine Ads günstiger.','The moment the ads are off, nothing happens. Good organic content makes your ads cheaper.']}
+];
 
-  const AREAS = [
-    {id:'offer',   name:'Offer',      short:'Offer',    w:.30, desc:'The offer decides more than any ad.',
-     type:'Your offer is the brake', typeText:'As long as your offer doesn\'t really pull, you overpay for every sale. This is your biggest lever.'},
-    {id:'creative',name:'Creatives',  short:'Creatives',w:.25, desc:'Today, the creative is your targeting.',
-     type:'Not enough ammo', typeText:'Your ads show your offer to too few people in too few ways. This is your biggest lever.'},
-    {id:'account', name:'Ad account', short:'Account',  w:.15, desc:'Keep it simple and let Meta do the work.',
-     type:'Your ad account is the brake', typeText:'Your account is set up so Meta struggles to learn who buys from you. That costs you on every dollar of budget.'},
-    {id:'funnel',  name:'Funnel',     short:'Funnel',   w:.15, desc:'The click is only half the job.',
-     type:'It gets lost after the click', typeText:'People who click don\'t find a reason to buy fast enough. And whoever hesitates never gets picked up again.'},
-    {id:'organic', name:'Organic',    short:'Organic',  w:.15, desc:'Trust your ads harvest later.',
-     type:'Invisible without budget', typeText:'The moment the ads are off, nothing happens. Good organic content makes your ads cheaper.'}
-  ];
+/* a = Bereich (-1: Einstieg, zählt nicht), o = Antworten [Text, Punkte], img = Bild, s = Spruch im Bild */
+var QS=[
+ {id:'pain',a:-1,img:'pain',s:['Ich, wenn ich deinen CPA sehe.','Me, looking at your CPA.'],
+  q:['Was nervt dich gerade am meisten an deinen Ads?','What annoys you most about your ads right now?'],h:['Nimm das, was am meisten wehtut.','Pick the one that hurts most.'],
+  o:[[['Jeder Sale oder Lead kostet zu viel','Every sale or lead costs too much']],[['Erst lief\'s, jetzt bricht alles ein','It worked at first, now it\'s all collapsing']],[['Viele Klicks, kaum Verkäufe','Lots of clicks, barely any sales']],[['Ich weiß nicht, was ich als Nächstes testen soll','I don\'t know what to test next']],[['Noch keine Ads, oder ich trau mich nicht','No ads yet, or I\'m scared to start']]]},
+ {id:'type',a:-1,img:'type',s:['Schmeckt nach Marge.','Tastes like margin.'],
+  q:['Was verkaufst du?','What do you sell?'],h:['Damit ich dein Ergebnis richtig einordne.','So I can read your result right.'],
+  o:[[['E-Com oder Dropshipping','E-com or dropshipping']],[['Coaching, Kurs oder Infoprodukt','Coaching, course or info product']],[['Dienstleistung oder B2B','Service or B2B']],[['Was anderes','Something else']]]},
+ {id:'budget',a:-1,img:'budget',s:['Dein Budget. Alles unter Kontrolle.','Your budget. All under control.'],
+  q:['Wie viel gibst du im Monat für Ads aus?','How much do you spend on ads per month?'],h:['Ungefähr reicht.','Roughly is fine.'],
+  o:[[['Noch nichts','Nothing yet']],[['Unter 1.000 €','Under $1,000']],[['1.000 bis 5.000 €','$1,000 to $5,000']],[['5.000 bis 20.000 €','$5,000 to $20,000']],[['Über 20.000 €','Over $20,000']]]},
 
-  const QS = [
-    {id:'pain', a:-1, q:'What annoys you most about your ads right now?', hint:'Pick the one that hurts most.',
-     o:[['Every sale or lead costs too much'],['It worked at first, now it\'s all collapsing'],['Lots of clicks, barely any sales'],['I don\'t know what to test next'],['No ads yet, or I\'m scared to start']]},
-    {id:'type', a:-1, q:'What do you sell?', hint:'So I can read your result right.',
-     o:[['E-com or dropshipping'],['Coaching, course or info product'],['Service or B2B'],['Something else']]},
-    {id:'budget', a:-1, q:'How much do you spend on ads per month?', hint:'Roughly is fine.',
-     o:[['Nothing yet'],['Under $1,000'],['$1,000 to $5,000'],['$5,000 to $20,000'],['Over $20,000']]},
+ {id:'o1',a:0,img:'o1',s:['JETZT! Nein, JETZT!','NOW! No, NOW!'],title:['Dein Angebot ist ein Nice-to-have','Your offer is a nice-to-have'],
+  q:['Wie dringend brauchen deine Kunden, was du verkaufst?','How urgently do your customers need what you sell?'],h:['Denk an deinen typischen Kunden, nicht an deinen besten.','Think of your typical customer, not your best one.'],
+  o:[[['Eher ein Impulskauf, ein nettes Extra','More of an impulse buy, a nice extra'],0],[['Sie spüren das Problem jeden Tag oder wollen das Ergebnis unbedingt','They feel the problem every day or badly want the result'],3],[['Sie mögen es, aber es eilt nicht','They like it, but there\'s no rush'],1]],
+  sym:['Die Leute finden dein Angebot gut, kaufen aber nicht. Oder nur mit Rabatt.','People like your offer but don\'t buy. Or only with a discount.'],
+  cost:['Ohne Grund, jetzt zu handeln, bezahlst du jeden Verkauf teuer.','Without a reason to act now, you have to pay dearly for every sale.'],
+  fix:['Verkauf das Ergebnis, nicht das Produkt. Zeig in deinen Ads, welches Problem du löst und was Nichtstun kostet.','Sell the result, not the product. Show in your ads which problem you solve and what doing nothing costs.']},
+ {id:'o2',a:0,img:'o2',s:['Sicher ist sicher.','Better safe than sorry.'],title:['Der Kunde trägt das ganze Risiko','The customer carries all the risk'],
+  q:['Jemand sieht deine Ad zum ersten Mal. Woher weiß er, dass es bei ihm klappt?','Someone sees your ad for the first time. How do they know it will work for them?'],h:['Stell dir jemanden vor, der dich noch nie gesehen hat.','Picture someone who has never seen you before.'],
+  o:[[['Ein paar Bewertungen auf der Seite','A few reviews on the page'],1],[['Ehrlich? Er muss uns einfach vertrauen','Honestly, they just have to trust us'],0],[['Viele Bewertungen und Vorher-Nachher-Beispiele','Lots of reviews and before-and-after examples'],2],[['Ergebnisse von anderen Kunden und eine Garantie, die schon in der Ad steht','Results from other customers and a guarantee that\'s already in the ad'],3]],
+  sym:['Viele legen was in den Warenkorb oder fragen an und springen kurz vor dem Kauf ab.','Lots of people add to cart or ask questions, then drop off right before buying.'],
+  cost:['Jeder Zweifel kostet dich Verkäufe, für deren Klick du schon bezahlt hast.','Every doubt costs you sales you already paid the click for.'],
+  fix:['Sammle systematisch Beweise und nimm dem Kunden das Risiko: mit einer Garantie, die du in der Ad zeigst und nicht im Kleingedruckten versteckst.','Collect proof systematically and remove the risk: a guarantee you show in your ads, not one you hide in the small print.']},
+ {id:'o3',a:0,img:'o3',s:['Ergebnis ist unterwegs.','Your result is on its way.'],title:['Der Weg zum Ergebnis ist zu lang','The road to the result is too long'],
+  q:['Wie lange dauert es nach dem Kauf, bis dein Kunde denkt: Hat sich gelohnt?','After buying, how long until your customer feels: that was worth it?'],h:['Aus seiner Sicht, nicht aus deiner.','From their point of view, not yours.'],
+  o:[[['Ein paar Tage, und er muss kaum was tun','A few days, and they barely have to do anything'],3],[['Ein paar Wochen, er muss dranbleiben','A few weeks, they have to stick with it'],1],[['Monate, und er muss viel selbst machen','Months, and they have to do a lot themselves'],0]],
+  sym:['Kunden kaufen einmal und kommen nie wieder. Oder es gibt Retouren und Beschwerden.','Customers buy once and never come back. Or there are returns and complaints.'],
+  cost:['Je länger der Kunde warten und selbst arbeiten muss, desto weniger ist ihm dein Angebot wert. Das macht jeden Verkauf teurer.','The longer the customer has to wait and do the work, the less your offer is worth to them. That makes every sale more expensive.'],
+  fix:['Bau einen schnellen ersten Erfolg ein und nimm dem Kunden Arbeit ab: Vorlagen, fertige Bausteine, ein leichter Start.','Build in a fast first win and take work off their plate: templates, ready-made pieces, an easy start.']},
+ {id:'o4',a:0,img:'o4',s:['Gibt\'s nur einmal.','One of a kind.'],title:['Dich unterscheidet nichts','Nothing sets you apart'],
+  q:['Ein Kunde vergleicht dich mit der Konkurrenz. Was gibt am Ende den Ausschlag?','A customer compares you with the competition. What tips the scale in the end?'],h:['Sei ehrlich, nur dann hilft dir das Ergebnis.','Be honest, only then does the result help you.'],
+  o:[[['Meistens der Preis','Usually the price'],0],[['Unsere Qualität, wir sind einfach besser','Our quality, we\'re just better'],1],[['Wir haben was, das es sonst nirgends gibt','We offer something you can\'t get anywhere else'],3],[['Ehrlich? Keine Ahnung','Honestly, I don\'t know'],0]],
+  sym:['Du hörst oft: „Woanders ist es billiger.“','You often hear: "It\'s cheaper elsewhere."'],
+  cost:['Wenn dich nichts unterscheidet, kämpfst du über den Preis. Und da verliert immer der mit der kleineren Marge.','If nothing sets you apart, you fight on price. And the one with the smaller margin always loses.'],
+  fix:['Gib deinem Angebot etwas Eigenes: eine Methode mit Namen, ein Paket oder einen Bonus, den nur du hast.','Give your offer something of its own: a named method, a bundle or a bonus that only you have.']},
 
-    {id:'o1', a:0, title:'Your offer is a nice-to-have', q:'How urgently do your customers need what you sell?', hint:'Think of your typical customer, not your best one.',
-     o:[['More of an impulse buy, a nice extra',0],['They feel the problem every day or badly want the result',3],['They like it, but there\'s no rush',1]],
-     sym:'People like your offer but don\'t buy. Or only with a discount.',
-     cost:'Without a reason to act now, you have to pay dearly for every sale.',
-     fix:'Sell the result, not the product. Show in your ads which problem you solve and what doing nothing costs.'},
-    {id:'o2', a:0, title:'The customer carries all the risk', q:'Someone sees your ad for the first time. How do they know it will work for them?', hint:'Picture someone who has never seen you before.',
-     o:[['A few reviews on the page',1],['Honestly, they just have to trust us',0],['Lots of reviews and before-and-after examples',2],['Results from other customers and a guarantee that\'s already in the ad',3]],
-     sym:'Lots of people add to cart or ask questions, then drop off right before buying.',
-     cost:'Every doubt costs you sales you already paid the click for.',
-     fix:'Collect proof systematically and remove the risk: a guarantee you show in your ads, not one you hide in the small print.'},
-    {id:'o3', a:0, title:'The road to the result is too long', q:'After buying, how long until your customer feels: that was worth it?', hint:'From their point of view, not yours.',
-     o:[['A few days, and they barely have to do anything',3],['A few weeks, they have to stick with it',1],['Months, and they have to do a lot themselves',0]],
-     sym:'Customers buy once and never come back. Or there are returns and complaints.',
-     cost:'The longer the customer has to wait and do the work, the less your offer is worth to them. That makes every sale more expensive.',
-     fix:'Build in a fast first win and take work off their plate: templates, ready-made pieces, an easy start.'},
-    {id:'o4', a:0, title:'Nothing sets you apart', q:'A customer compares you with the competition. What tips the scale in the end?', hint:'Be honest, only then does the result help you.',
-     o:[['Usually the price',0],['Our quality, we\'re just better',1],['We offer something you can\'t get anywhere else',3],['Honestly, I don\'t know',0]],
-     sym:'You often hear: "It\'s cheaper elsewhere."',
-     cost:'If nothing sets you apart, you fight on price. And the one with the smaller margin always loses.',
-     fix:'Give your offer something of its own: a named method, a bundle or a bonus that only you have.'},
+ {id:'c1',a:1,img:'c1',s:['Drei komplett neue Ads.','Three completely new ads.'],title:['Deine Ads sind sich zu ähnlich','Your ads are too similar'],
+  q:['Leg deine letzten 5 Ads nebeneinander. Wie sehen die aus?','Put your last 5 ads side by side. What do they look like?'],h:['Neue Ads, nicht neue Kampagnen.','New ads, not new campaigns.'],
+  o:[[['Ziemlich ähnlich, nur Text oder Bild ist anders','Pretty similar, only the text or image changes'],1],[['Komplett verschieden: andere Person, anderes Format, andere Botschaft','Completely different: other person, other format, other message'],3],[['5 neue Ads gab\'s in letzter Zeit gar nicht','There haven\'t been 5 new ads lately'],0]],
+  sym:['Neue Ads laufen kurz gut und stürzen dann ab. Die Kosten pro Verkauf steigen Woche für Woche.','New ads run well for a bit and then crash. Cost per sale goes up week after week.'],
+  cost:['Meta zeigt fast gleiche Ads immer denselben Leuten. Du bezahlst für Reichweite, die du schon hattest.','Meta keeps showing near-identical ads to the same people. You pay for reach you already had.'],
+  fix:['Teste Konzepte statt Varianten: Gründervideo, Kundenstimme, Demo, ein Bild mit einer starken Zahl. Jedes Konzept erreicht andere Käufer.','Test concepts, not variations: founder video, customer testimonial, demo, a static with one strong number. Each concept reaches different buyers.']},
+ {id:'c2',a:1,img:'c2',s:['Bleibst du jetzt hängen?','Hooked yet?'],title:['Du verschenkst die ersten 3 Sekunden','You waste the first 3 seconds'],
+  q:['Was sieht man in den ersten 3 Sekunden deiner Ads?','What do people see in the first 3 seconds of your ads?'],h:['Schau dir deine wichtigste Ad an.','Look at your most important ad.'],
+  o:[[['Unser Logo oder das Produkt','Our logo or the product'],0],[['Einen Satz, der das Problem des Kunden anspricht','A line that calls out the customer\'s problem'],2],[['Mehrere Einstiege pro Version, der beste bleibt','Different openings per version, we keep the best one'],3],[['Keine Ahnung, das Video geht einfach los','No idea, the video just starts'],0]],
+  sym:['Viele Impressionen, aber kaum jemand schaut länger als ein paar Sekunden.','Lots of impressions, but hardly anyone watches longer than a few seconds.'],
+  cost:['Wer im ersten Moment nicht hängen bleibt, sieht dein Angebot nie. Bezahlt hast du ihn trotzdem.','Whoever doesn\'t stick in the first moment never sees your offer. You paid for them anyway.'],
+  fix:['Schreib 5 bis 10 neue Hooks für dein bestes Video und teste sie gegeneinander. Einen günstigeren Hebel gibt es nicht.','Write 5 to 10 new hooks for your best video and test them against each other. It\'s the cheapest lever there is.']},
 
-    {id:'c1', a:1, title:'Your ads are too similar', q:'Put your last 5 ads side by side. What do they look like?', hint:'New ads, not new campaigns.',
-     o:[['Pretty similar, only the text or image changes',1],['Completely different: other person, other format, other message',3],['There haven\'t been 5 new ads lately',0]],
-     sym:'New ads run well for a bit and then crash. Cost per sale goes up week after week.',
-     cost:'Meta keeps showing near-identical ads to the same people. You pay for reach you already had.',
-     fix:'Test concepts, not variations: founder video, customer testimonial, demo, a static with one strong number. Each concept reaches different buyers.'},
-    {id:'c2', a:1, title:'You waste the first 3 seconds', q:'What do people see in the first 3 seconds of your ads?', hint:'Look at your most important ad.',
-     o:[['Our logo or the product',0],['A line that calls out the customer\'s problem',2],['Different openings per version, we keep the best one',3],['No idea, the video just starts',0]],
-     sym:'Lots of impressions, but hardly anyone watches longer than a few seconds.',
-     cost:'Whoever doesn\'t stick in the first moment never sees your offer. You paid for them anyway.',
-     fix:'Write 5 to 10 new hooks for your best video and test them against each other. It\'s the cheapest lever there is.'},
+ {id:'a1',a:2,img:'a1',s:['Neue Ad. Festhalten.','New ad. Hold on tight.'],title:['Neue Ads kriegen nie eine Chance','New ads never get a chance'],
+  q:['Was passiert meistens, wenn du eine neue Ad startest?','What usually happens when you launch a new ad?'],h:['Ungefähr reicht. Nicht wissen ist auch eine Antwort.','Roughly is fine. Not knowing is an answer too.'],
+  o:[[['Sie läuft in einer eigenen Testkampagne, Gewinner kommen in die Hauptkampagne','It runs in its own test campaign, winners move to the main campaign'],3],[['Sie läuft neben den alten und kriegt kaum Budget','It runs next to the old ones and barely gets budget'],1],[['Ich starte dafür eine neue Kampagne mit eigener Zielgruppe','I start a new campaign with its own audience for it'],0],[['Weiß ich nicht genau','Not sure'],0]],
+  sym:['Neue Ads kriegen kaum Budget, oder jede neue Kampagne fängt wieder bei null an.','New ads barely get budget, or every new campaign starts from zero again.'],
+  cost:['Dein Budget verteilt sich zu dünn, Meta lernt langsamer und gute Ideen sterben, bevor sie zeigen können, was sie draufhaben.','Your budget spreads too thin, Meta learns slower, and good ideas die before they can show what they\'ve got.'],
+  fix:['Mach es einfach: breite Zielgruppe, neue Creatives in eine eigene Testkampagne, Gewinner in eine Kampagne zum Skalieren.','Simplify: go broad, new creatives in their own test campaign, winners into one campaign to scale.']},
+ {id:'a2',a:2,img:'a2',s:['Tracking läuft super.','Tracking works great.'],title:['Du fliegst blind','You\'re flying blind'],
+  q:['Stimmen die Verkäufe im Werbekonto mit deinem Shop oder CRM überein?','Do the sales in your ad account match your store or CRM?'],h:['Leads zählen genauso.','Leads count the same.'],
+  o:[[['Noch nie verglichen','Never compared them'],0],[['Ja, fast genau, Pixel und Conversions API sind eingerichtet','Yes, almost exactly, pixel and Conversions API are set up'],3],[['Ungefähr, aber ein paar fehlen','Roughly, but some are missing'],1]],
+  sym:['Shop und Werbekonto zeigen verschiedene Zahlen, und du weißt nicht, welcher du glauben sollst.','Your store and ad account show different numbers, and you don\'t know which to believe.'],
+  cost:['Meta optimiert auf unvollständige Daten. Im schlimmsten Fall schaltest du deine besten Ads ab.','Meta optimises on incomplete data. Worst case, you switch off your best ads.'],
+  fix:['Prüf, ob Pixel und Conversions API jeden Verkauf oder Lead melden. Entscheide dann nach Kosten pro Ergebnis, nicht nach Likes.','Check that the pixel and Conversions API report every sale or lead. Then decide on cost per result, not likes.']},
 
-    {id:'a1', a:2, title:'New ads never get a chance', q:'What usually happens when you launch a new ad?', hint:'Roughly is fine. Not knowing is an answer too.',
-     o:[['It runs in its own test campaign, winners move to the main campaign',3],['It runs next to the old ones and barely gets budget',1],['I start a new campaign with its own audience for it',0],['Not sure',0]],
-     sym:'New ads barely get budget, or every new campaign starts from zero again.',
-     cost:'Your budget spreads too thin, Meta learns slower, and good ideas die before they can show what they\'ve got.',
-     fix:'Simplify: go broad, new creatives in their own test campaign, winners into one campaign to scale.'},
-    {id:'a2', a:2, title:'You\'re flying blind', q:'Do the sales in your ad account match your store or CRM?', hint:'Leads count the same.',
-     o:[['Never compared them',0],['Yes, almost exactly, pixel and Conversions API are set up',3],['Roughly, but some are missing',1]],
-     sym:'Your store and ad account show different numbers, and you don\'t know which to believe.',
-     cost:'Meta optimises on incomplete data. Worst case, you switch off your best ads.',
-     fix:'Check that the pixel and Conversions API report every sale or lead. Then decide on cost per result, not likes.'},
+ {id:'f1',a:3,img:'f1',s:['Moment, falsch verbunden.','Hold on, wrong number.'],title:['Ad und Seite passen nicht zusammen','Your ad and page don\'t match'],
+  q:['Jemand klickt auf deine Ad. Wo landet er?','Someone clicks your ad. Where do they land?'],h:['Die Seite direkt hinter der Ad.','The page right behind the ad.'],
+  o:[[['Auf einer Seite, die genau da weitermacht, wo die Ad aufhört','On a page that continues exactly what the ad promised'],3],[['Auf der Startseite','On the homepage'],0],[['Auf der Produkt- oder Angebotsseite','On the product or offer page'],2]],
+  sym:['Gute Klickrate, aber kaum Verkäufe oder Anfragen.','Good click-through rate, but barely any sales or inquiries.'],
+  cost:['Jeder Klick auf die falsche Seite ist bezahltes Geld, das direkt wieder rausläuft.','Every click that lands on the wrong page is paid money walking straight back out.'],
+  fix:['Schick jede Ad auf eine Seite, die genau ihr Versprechen weiterführt: gleiche Worte, gleiches Bild, ein klarer nächster Schritt.','Send every ad to a page that continues its exact promise: same words, same image, one clear next step.']},
+ {id:'f2',a:3,img:'f2',s:['Bleib stehen, Lead!','Come back, lead!'],title:['Du lässt Fast-Käufer laufen','You let almost-buyers walk'],
+  q:['Jemand war auf deiner Seite und hat nicht gekauft. Was passiert dann?','Someone visited your page and didn\'t buy. What happens next?'],h:['Die wenigsten kaufen beim ersten Mal.','Very few buy on first contact.'],
+  o:[[['Er sieht nochmal dieselben Ads','They see the same ads again'],1],[['Er kriegt eigene Ads mit Beweisen und Antworten auf Einwände, dazu Mails oder Nachrichten','They get their own ads with proof and answers to objections, plus emails or messages'],3],[['Nichts, der ist weg','Nothing, they\'re gone'],0]],
+  sym:['Viele Besucher, aber nur wenige kaufen beim ersten Mal.','Lots of visitors, but only a few buy the first time.'],
+  cost:['Die meisten kaufen nicht beim ersten Kontakt. Ohne Nachfassen schenkst du sie der Konkurrenz.','Most people don\'t buy on first contact. Without follow-up you hand them to the competition.'],
+  fix:['Fass nach: mit Retargeting-Ads, die Einwände beantworten und Beweise zeigen, plus einer kurzen Mail- oder WhatsApp-Strecke.','Follow up: retargeting ads that answer objections and show proof, plus a short email or WhatsApp sequence.']},
 
-    {id:'f1', a:3, title:'Your ad and page don\'t match', q:'Someone clicks your ad. Where do they land?', hint:'The page right behind the ad.',
-     o:[['On a page that continues exactly what the ad promised',3],['On the homepage',0],['On the product or offer page',2]],
-     sym:'Good click-through rate, but barely any sales or inquiries.',
-     cost:'Every click that lands on the wrong page is paid money walking straight back out.',
-     fix:'Send every ad to a page that continues its exact promise: same words, same image, one clear next step.'},
-    {id:'f2', a:3, title:'You let almost-buyers walk', q:'Someone visited your page and didn\'t buy. What happens next?', hint:'Very few buy on first contact.',
-     o:[['They see the same ads again',1],['They get their own ads with proof and answers to objections, plus emails or messages',3],['Nothing, they\'re gone',0]],
-     sym:'Lots of visitors, but only a few buy the first time.',
-     cost:'Most people don\'t buy on first contact. Without follow-up you hand them to the competition.',
-     fix:'Follow up: retargeting ads that answer objections and show proof, plus a short email or WhatsApp sequence.'},
+ {id:'g1',a:4,img:'g1',s:['Mich sieht hier keiner.','Nobody can see me.'],title:['Ohne Budget bist du unsichtbar','Without budget you\'re invisible'],
+  q:['Wie läuft dein organischer Content gerade?','How is your organic content doing right now?'],h:['Instagram, TikTok, YouTube oder LinkedIn.','Instagram, TikTok, YouTube or LinkedIn.'],
+  o:[[['Wir posten kaum oder nicht regelmäßig','We barely post, or not regularly'],0],[['Regelmäßig, aber fast nur Werbung fürs Produkt','Regularly, but almost only promos for our product'],1],[['Regelmäßig Mehrwert und Beweise, die besten Posts testen wir auch als Ads','Regular value and proof, we also test our best posts as ads'],3],[['Unterhaltsam, aber ohne Bezug zum Verkauf','Entertaining, but no link to sales'],1]],
+  sym:['Sobald du die Ads pausierst, kommt fast nichts mehr rein.','The moment you pause the ads, almost nothing comes in.'],
+  cost:['Wer nach einer Ad dein Profil anschaut und nichts Überzeugendes findet, kauft seltener. Das macht jede Ad teurer.','Whoever checks your profile after an ad and finds nothing convincing buys less often. That makes every ad more expensive.'],
+  fix:['Poste regelmäßig Mehrwert und Beweise rund um dein Angebot und teste deine besten Posts auch als Ads.','Post value and proof around your offer regularly, and test your best posts as ads too.']}
+];
+var START={img:'start',s:['Zeig mal her.','Let me take a look.']};
+var ENDE=[{ab:80,img:'top',s:['High five!','High five!']},{ab:60,img:'mitte',s:['Tätäää!','Ta-daaa!']},{ab:0,img:'tief',s:['Autsch.','Ouch.']}];
 
-    {id:'g1', a:4, title:'Without budget you\'re invisible', q:'How is your organic content doing right now?', hint:'Instagram, TikTok, YouTube or LinkedIn.',
-     o:[['We barely post, or not regularly',0],['Regularly, but almost only promos for our product',1],['Regular value and proof, we also test our best posts as ads',3],['Entertaining, but no link to sales',1]],
-     sym:'The moment you pause the ads, almost nothing comes in.',
-     cost:'Whoever checks your profile after an ad and finds nothing convincing buys less often. That makes every ad more expensive.',
-     fix:'Post value and proof around your offer regularly, and test your best posts as ads too.'}
-  ];
-  const N = QS.length;
-  const ans = {};
-  let i = 0, lock = false, lastArea = null;
+var N=QS.length,ans={},i=-1,lock=false,fertig=null,jetzt=START;
 
-  /* segments */
-  $('segs').innerHTML = AREAS.map((a, k) => `<div class="seg" data-k="${k}"><i></i><span>${a.short}</span></div>`).join('');
-  function updatePanel(q){
-    const k = q.a < 0 ? 0 : q.a, A = AREAS[k];
-    const label = q.a < 0 ? 'Quick intro' : `Area ${pad(k+1)} / 05`;
-    $('pTag').textContent = label;
-    $('pName').textContent = q.a < 0 ? 'About you' : A.name;
-    $('pDesc').textContent = q.a < 0 ? 'Three quick questions so I can read your result right.' : A.desc;
-    $('pBig').textContent = q.a < 0 ? '00' : pad(k+1);
-    document.querySelectorAll('.seg').forEach(s => {
-      const sk = +s.dataset.k, inArea = QS.filter(x => x.a === sk), done = inArea.filter(x => QS.indexOf(x) < i).length;
-      s.querySelector('i').style.setProperty('--w', (done / inArea.length * 100) + '%');
-      s.classList.toggle('cur', sk === q.a);
-    });
-  }
+/* Bilder vorladen, damit jeder Klick sofort sitzt */
+var pre={};function lade(n){if(!pre[n]){pre[n]=new Image();pre[n].src='img/q/'+n+'.webp'}return pre[n]}
+function vorrat(){QS.forEach(function(q){lade(q.img)});ENDE.forEach(function(e){lade(e.img)})}
+if(document.readyState==='complete')vorrat();else addEventListener('load',vorrat);
 
-  function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); }
+/* Ton */
+var ac=null,ton=true;try{ton=localStorage.getItem('kuno-ton')!=='0'}catch(e){}
+$('ton').setAttribute('aria-pressed',ton);
+$('ton').addEventListener('click',function(){ton=!ton;this.setAttribute('aria-pressed',ton);try{localStorage.setItem('kuno-ton',ton?'1':'0')}catch(e){}if(ton){wach();clap()}});
+function wach(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function clap(){if(!ton||!ac)return;try{var n=ac.sampleRate*.16|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),k;for(k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.exp(-k/n*(k<n*.08?2:13));var s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1150+Math.random()*700;f.Q.value=.6;g.gain.value=.4;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
 
-  function wipe(k, then){
-    if (reduce){ then(); return; }
-    const w = $('wipe'); $('wipeTag').textContent = `Area ${pad(k+1)} / 05`; $('wipeName').textContent = AREAS[k].name; $('wipeNum').textContent = pad(k+1);
-    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); w.onanimationend = () => w.classList.remove('go');
-    setTimeout(then, 480);
-  }
+/* Szene wechseln: Hand haut durch, beim Treffer springt das Bild um */
+var bild=$('bild');
+function szene(z){jetzt=z;var k=$('kuno');k.src='img/q/'+z.img+'.webp';k.className='k'+(z.img==='c1'?' breit':/^(budget|o2|c2|o3)$/.test(z.img)?' ganz':'');$('spruch').textContent=T(z.s)}
+function neu(cl){bild.classList.remove(cl);void bild.offsetWidth;bild.classList.add(cl)}
+function klatsche(z,dann){
+  if(reduce){szene(z);dann();lock=false;return}
+  lock=true;neu('hau');
+  setTimeout(function(){szene(z);clap();neu('wackel');dann()},190);
+  setTimeout(function(){bild.classList.remove('hau');lock=false},560);
+}
 
-  function renderQ(){
-    const q = QS[i];
-    $('qNum').textContent = `Question ${pad(i+1)} / ${N}`;
-    $('qBar').style.width = (i / N * 100) + '%';
-    $('hstat').textContent = `${Math.round(i / N * 100)} % done`;
-    updatePanel(q);
-    const box = $('qBox');
-    box.innerHTML = `<h3>${q.q}</h3><p class="hint">${q.hint}</p><div class="opts" role="radiogroup" aria-label="${q.q.replace(/"/g,'')}"></div>`;
-    const opts = box.querySelector('.opts');
-    q.o.forEach((o, k) => {
-      const b = document.createElement('button');
-      b.className = 'opt' + (ans[q.id] === k ? ' sel' : '');
-      b.style.animationDelay = (reduce ? 0 : 60 * k) + 'ms';
-      b.setAttribute('role','radio'); b.setAttribute('aria-checked', ans[q.id] === k);
-      b.innerHTML = `<span class="k">${String.fromCharCode(65+k)}</span><span>${o[0]}</span>`;
-      b.addEventListener('click', () => pick(k, b));
-      opts.appendChild(b);
-    });
-    $('backBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
-  }
+function zeig(id){['s-start','s-q','s-erg'].forEach(function(x){$(x).hidden=x!==id});$('s-result').hidden=id!=='s-erg';$('play').classList.toggle('fertig',id==='s-erg')}
 
-  function go(to){
-    const prevA = QS[i] ? QS[i].a : null; i = to; const q = QS[i];
-    if (q.a >= 0 && q.a !== lastArea && (prevA === null || q.a > prevA)){ lastArea = q.a; wipe(q.a, renderQ); }
-    else { lastArea = q.a; renderQ(); }
-  }
-
-  function pick(k, b){
-    if (lock) return; lock = true;
-    ans[QS[i].id] = k;
-    b.parentElement.querySelectorAll('.opt').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-checked','false'); });
-    b.classList.add('sel'); b.setAttribute('aria-checked','true');
-    setTimeout(() => { lock = false; if (i < N - 1) go(i + 1); else result(); }, reduce ? 80 : 340);
-  }
-
-  $('startBtn').addEventListener('click', () => { lastArea = null; show('s-q'); i = 0; lastArea = -1; renderQ(); });
-  $('backBtn').addEventListener('click', () => { if (i > 0){ i--; lastArea = QS[i].a; renderQ(); } });
-  $('againBtn').addEventListener('click', () => { for (const k in ans) delete ans[k]; show('s-q'); i = 0; lastArea = -1; renderQ(); });
-  document.addEventListener('keydown', e => {
-    if (!$('s-q').classList.contains('on') || e.target.tagName === 'INPUT') return;
-    const k = e.key.toUpperCase().charCodeAt(0) - 65, opts = $('qBox').querySelectorAll('.opt');
-    if (e.key.length === 1 && k >= 0 && k < opts.length) opts[k].click();
+function frage(anim){
+  var q=QS[i];
+  $('stand').innerHTML=QS.map(function(_,k){return '<i class="'+(k<i?'da':k===i?'nu':'')+'"></i>'}).join('');
+  $('wo').textContent=(lang==='de'?'Frage '+(i+1)+' von '+N:'Question '+(i+1)+' of '+N)+': '+(q.a<0?T(['Über dich','About you']):T(AREAS[q.a].name));
+  $('qH').textContent=T(q.q);$('qHint').textContent=T(q.h);
+  var box=$('opts');box.innerHTML='';
+  q.o.forEach(function(o,k){
+    var b=document.createElement('button');b.type='button';b.className='opt'+(ans[q.id]===k?' sel':'');
+    b.style.animationDelay=(k*45)+'ms';b.innerHTML='<span class="k" aria-hidden="true">'+String.fromCharCode(65+k)+'</span><span></span>';
+    b.lastChild.textContent=T(o[0]);b.addEventListener('click',function(){wahl(k,b)});box.appendChild(b);
   });
+  var s=$('s-q');s.classList.remove('neu');if(anim){void s.offsetWidth;s.classList.add('neu')}
+}
+function hoch(){scrollTo(0,0)}
+function wahl(k,b){
+  if(lock)return;wach();ans[QS[i].id]=k;
+  [].forEach.call($('opts').children,function(x){x.classList.remove('sel')});b.classList.add('sel');
+  if(i<N-1){i++;klatsche(QS[i],function(){frage(true);hoch();$('qH').focus({preventScroll:true})})}
+  else{i=N;fertig=rechne();klatsche(fertig.ende,function(){zeig('s-erg');ergebnis(true);hoch();$('typ').focus({preventScroll:true})})}
+}
+function los(){if(lock)return;wach();ans={};i=0;fertig=null;klatsche(QS[0],function(){zeig('s-q');frage(true);hoch();$('qH').focus({preventScroll:true})})}
+$('startBtn').addEventListener('click',los);
+$('againBtn').addEventListener('click',function(){hoch();$('done').hidden=true;los()});
+$('backBtn').addEventListener('click',function(){if(lock)return;if(i>0){i--;szene(QS[i]);neu('wackel');frage(false)}else{i=-1;szene(START);neu('wackel');zeig('s-start')}hoch()});
+document.addEventListener('keydown',function(e){
+  if($('s-q').hidden||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1)return;
+  var k=e.key.toUpperCase().charCodeAt(0)-65,o=$('opts').children;if(k>=0&&k<o.length)o[k].click();
+});
 
-  /* radar */
-  function radar(vals){
-    const cx = 260, cy = 186, R = 136, ang = k => (-90 + k * 72) * Math.PI / 180;
-    const pt = (k, r) => [cx + Math.cos(ang(k)) * r, cy + Math.sin(ang(k)) * r];
-    const poly = r => AREAS.map((_, k) => pt(k, r).join(',')).join(' ');
-    let s = '';
-    [.25,.5,.75,1].forEach(f => s += `<polygon points="${poly(R*f)}" fill="${f===1?'rgba(127,1,31,.04)':'none'}" stroke="rgba(56,25,50,.16)" stroke-width="1.2"/>`);
-    AREAS.forEach((_, k) => { const [x, y] = pt(k, R); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(56,25,50,.16)" stroke-width="1.2"/>`; });
-    const dp = vals.map((v, k) => pt(k, R * Math.max(.04, v)).join(',')).join(' ');
-    s += `<g class="shape"><polygon points="${dp}" fill="rgba(127,1,31,.22)" stroke="#7F011F" stroke-width="3" stroke-linejoin="round"/>${vals.map((v, k) => { const [x, y] = pt(k, R * Math.max(.04, v)); return `<circle cx="${x}" cy="${y}" r="5.5" fill="#7F011F" stroke="#FBF5E4" stroke-width="2"/>`; }).join('')}</g>`;
-    AREAS.forEach((a, k) => { const [x, y] = pt(k, R + 22), anchor = Math.abs(x - cx) < 10 ? 'middle' : (x > cx ? 'start' : 'end'), dy = y < cy - 60 ? -8 : (y > cy + 40 ? 14 : 0);
-      s += `<text x="${x}" y="${y + dy}" text-anchor="${anchor}">${a.name}</text><text class="pct" x="${x}" y="${y + dy + 16}" text-anchor="${anchor}">${Math.round(vals[k]*100)} %</text>`; });
-    const el = $('radar'); el.innerHTML = s; el.classList.remove('on'); void el.getBoundingClientRect(); requestAnimationFrame(() => el.classList.add('on'));
-  }
+/* Auswertung: gleiche Punkte und Gewichte wie im alten Check */
+function rechne(){
+  var sc=QS.filter(function(q){return q.a>=0}).map(function(q,n){var p=q.o[ans[q.id]][1],m=Math.max.apply(null,q.o.map(function(o){return o[1]}));return{q:q,n:n,p:p,m:m,r:p/m}});
+  var v=AREAS.map(function(_,k){var x=sc.filter(function(s){return s.q.a===k}),a=0,b=0;x.forEach(function(s){a+=s.p;b+=s.m});return a/b});
+  var score=Math.round(AREAS.reduce(function(a,A,k){return a+A.w*v[k]},0)*100);
+  var ord=AREAS.map(function(A,k){return{k:k,v:v[k],w:A.w}});
+  var weak=ord.slice().sort(function(a,b){return a.v-b.v||b.w-a.w})[0],strong=ord.slice().sort(function(a,b){return b.v-a.v||b.w-a.w})[0];
+  var top=sc.filter(function(s){return s.r<1}).sort(function(a,b){return a.r-b.r||AREAS[b.q.a].w-AREAS[a.q.a].w||a.n-b.n}).slice(0,3);
+  return{sc:sc,v:v,score:score,weak:weak,strong:strong,top:top,ende:ENDE.filter(function(e){return score>=e.ab})[0]};
+}
+var LOSS=[null,[['bis 200 €','up to $200'],['bis 2.400 €','up to $2,400']],[['200 bis 1.000 €','$200 to $1,000'],['2.400 bis 12.000 €','$2,400 to $12,000']],[['1.000 bis 4.000 €','$1,000 to $4,000'],['12.000 bis 48.000 €','$12,000 to $48,000']],[['über 4.000 €','over $4,000'],['über 48.000 €','over $48,000']]];
+var tick=0;
+function ergebnis(zaehl){
+  var f=fertig,de=lang==='de',bereit=f.score>=80&&f.weak.v>=.66,W=AREAS[f.weak.k];
+  f.typ=bereit?['Bereit zum Skalieren','Ready to scale']:W.type;
+  $('typ').textContent=T(f.typ);
+  $('typText').textContent=T(bereit?['Dein Fundament ist stark. Jetzt geht es darum, sauber mehr Budget reinzugeben, ohne dass die Kosten weglaufen.','Your foundation is strong. Now it\'s about putting in more budget cleanly without costs running away.']:W.text);
+  cancelAnimationFrame(tick);
+  if(zaehl&&!reduce){var t0=performance.now();(function z(now){var p=Math.max(0,Math.min(1,(now-t0)/1300));$('num').textContent=Math.round(f.score*(1-Math.pow(1-p,3)));if(p<1)tick=requestAnimationFrame(z)})(t0)}else $('num').textContent=f.score;
 
-  let summary = () => '';
-  function result(){
-    $('qBar').style.width = '100%'; $('hstat').textContent = 'Done';
-    const scored = QS.filter(q => q.a >= 0).map((q, n) => { const pts = q.o[ans[q.id]][1], max = Math.max(...q.o.map(o => o[1])); return {q, n, pts, max, r: pts / max}; });
-    const areaVals = AREAS.map((_, k) => { const xs = scored.filter(s => s.q.a === k); return xs.reduce((a, s) => a + s.pts, 0) / xs.reduce((a, s) => a + s.max, 0); });
-    const score = Math.round(AREAS.reduce((a, A, k) => a + A.w * areaVals[k], 0) * 100);
-    // weakest area: lowest value, ties -> higher weight
-    const order = AREAS.map((A, k) => ({k, v: areaVals[k], w: A.w})).sort((a, b) => a.v - b.v || b.w - a.w);
-    const weakA = order[0], strongA = [...order].sort((a, b) => b.v - a.v || b.w - a.w)[0];
-    const top = scored.filter(s => s.r < 1).sort((a, b) => (a.r - b.r) || (AREAS[b.q.a].w - AREAS[a.q.a].w) || (a.n - b.n)).slice(0, 3);
+  var schlimm=f.sc.filter(function(x){return x.q.a===f.weak.k}).sort(function(a,b){return a.r-b.r})[0];
+  $('symp').innerHTML='<p>'+(de?'Das nervt dich:':'What annoys you:')+'</p><q>'+T(QS[0].o[ans.pain][0])+'</q><p>'+(f.top.length?(de?'Meistens ist das nur das Symptom. Die Ursache sitzt bei dir vor allem hier: <b>':'That\'s usually just the symptom. For you, the cause sits mainly here: <b>')+T(W.name)+'</b>. '+T(schlimm.q.title)+'.':(de?'Dein Fundament ist stark. Dein Problem liegt eher in der Feinarbeit als in der Basis.':'Your foundation is strong. Your problem is more in the fine-tuning than in the base.'))+'</p>';
+  $('balk').innerHTML=AREAS.map(function(A,k){var p=Math.round(f.v[k]*100);return '<li class="'+(k===f.weak.k&&f.v[k]<1?'lo':'')+'"><span>'+T(A.name)+'</span><span>'+p+' %</span><div class="b"><i style="--v:'+p+'%"></i></div></li>'}).join('');
 
-    let typeT, typeX;
-    if (score >= 80 && weakA.v >= .66){ typeT = 'Ready to scale'; typeX = 'Your foundation is strong. Now it\'s about putting in more budget cleanly without costs running away.'; }
-    else { typeT = AREAS[weakA.k].type; typeX = AREAS[weakA.k].typeText; }
-    let v;
-    if (score >= 80) v = 'Strong foundation'; else if (score >= 60) v = 'Money left on the table'; else if (score >= 35) v = 'Your ads hold themselves back'; else v = 'Your ads are burning budget';
-    $('type').textContent = typeT; $('typeText').textContent = typeX; $('verdict').textContent = v;
+  var L=LOSS[ans.budget],lo=$('loss');lo.hidden=false;
+  if(f.score<80&&L)lo.innerHTML='<b>'+T(L[0])+(de?' im Monat':' per month')+'</b><p>'+(de?'So viel geht bei deinem Budget verloren, wenn an diesen Stellen nur jeder fünfte Euro versickert. Im Jahr sind das '+T(L[1])+'. Das ist eine Beispielrechnung, keine Messung.':'That\'s what leaks away at your budget if just one in five dollars gets lost at these spots. Over a year that\'s '+T(L[1])+'. This is an example calculation, not a measurement.')+'</p>';
+  else if(ans.budget===0)lo.innerHTML='<b>'+(de?'Erst das Fundament, dann Budget':'Foundation first, then budget')+'</b><p>'+(de?'Jede Ad, die du ohne dieses Fundament startest, verbrennt Geld, bevor sie überhaupt lernen kann.':'Every ad you launch without this foundation burns money before it can even learn.')+'</p>';
+  else lo.hidden=true;
 
-    $('fixHead').textContent = top.length === 3 ? 'The 3 things I\'d change first' : (top.length ? `The ${top.length === 1 ? 'one thing' : '2 things'} I'd change first` : 'Barely any weak spots found');
-    $('fixes').innerHTML = top.map((s, k) => `<div class="fix"><span class="no">${k+1}</span><div><span class="area">${AREAS[s.q.a].name}</span><h5>${s.q.title}</h5><p><span class="lbl">How you notice it:</span> ${s.q.sym}</p><p><span class="lbl">What it costs you:</span> ${s.q.cost}</p><p><b>What I would do:</b> ${s.q.fix}</p></div></div>`).join('');
-    const painTxt = QS[0].o[ans.pain][0];
-    $('symp').innerHTML = top.length ? `<small>Your symptom</small><q>${painTxt}</q><p>That's usually just the symptom, not the cause. For you, the cause sits mainly in <b>${AREAS[weakA.k].name}</b>: <b>${(scored.filter(x => x.q.a === weakA.k).sort((p, q) => p.r - q.r)[0]).q.title}</b>.</p>` : `<small>Your symptom</small><q>${painTxt}</q><p>Your foundation is strong. Your problem is more in the fine-tuning than in the base.</p>`;
-    const LOSS = [null, ['up to $200','up to $2,400'], ['$200 to $1,000','$2,400 to $12,000'], ['$1,000 to $4,000','$12,000 to $48,000'], ['over $4,000','over $48,000']];
-    const lo = $('loss');
-    if (score < 80 && LOSS[ans.budget]){ lo.innerHTML = `<small>Example calculation</small><b>${LOSS[ans.budget][0]} per month</b><p>That's what leaks away at your budget if just one in five dollars gets lost at these spots. Over a year that's ${LOSS[ans.budget][1]}. This is an example calculation, not a measurement.</p>`; lo.classList.add('on'); }
-    else if (ans.budget === 0){ lo.innerHTML = `<small>Before you start</small><b>Foundation first, then budget</b><p>Every ad you launch without this foundation burns money before it can even learn.</p>`; lo.classList.add('on'); }
-    else lo.classList.remove('on');
-    $('strong').innerHTML = `<i>✓</i><span>Your strongest area: <b>${AREAS[strongA.k].name}</b> at ${Math.round(strongA.v*100)} %. You can build on that.</span>`;
-    $('strong').style.display = strongA.v >= .5 ? 'flex' : 'none';
+  var n=f.top.length;
+  $('fixHead').textContent=n===3?T(['Diese 3 Dinge würde ich zuerst ändern','The 3 things I\'d change first']):n===2?T(['Diese 2 Dinge würde ich zuerst ändern','The 2 things I\'d change first']):n===1?T(['Das würde ich zuerst ändern','The one thing I\'d change first']):T(['Kaum Schwachstellen gefunden','Barely any weak spots found']);
+  $('fixSub').hidden=n<2;
+  $('fixes').innerHTML=f.top.map(function(s){return '<article class="fix"><div><p class="ar">'+T(AREAS[s.q.a].name)+'</p><h3>'+T(s.q.title)+'</h3></div><dl><div><dt>'+(de?'Woran du es merkst':'How you notice it')+'</dt><dd>'+T(s.q.sym)+'</dd></div><div><dt>'+(de?'Was es dich kostet':'What it costs you')+'</dt><dd>'+T(s.q.cost)+'</dd></div><div class="tu"><dt>'+(de?'Was ich tun würde':'What I would do')+'</dt><dd>'+T(s.q.fix)+'</dd></div></dl></article>'}).join('');
+  var st=$('strong');st.hidden=f.strong.v<.5;
+  st.innerHTML=(de?'Dein stärkster Bereich: <b>':'Your strongest area: <b>')+T(AREAS[f.strong.k].name)+'</b>, '+Math.round(f.strong.v*100)+' %. '+(de?'Darauf kannst du aufbauen.':'You can build on that.');
 
-    const noAds = ans.budget === 0;
-    if (noAds){ $('ctaHead').textContent = 'Want help before your first ad?'; $('ctaText').textContent = 'Free: I look at your page and your offer and tell you in a short video what I\'d change before your first ad.'; }
-    else { $('ctaHead').textContent = 'Want me to look at your ads myself?'; $('ctaText').textContent = 'Free: I look at your live ads and send you a short video with what I notice. No sales call.'; }
+  var ohne=ans.budget===0;
+  $('ctaHead').textContent=ohne?T(['Hilfe vor deiner ersten Ad?','Want help before your first ad?']):T(['Soll ich mir deine Ads selbst anschauen?','Want me to look at your ads myself?']);
+  $('ctaText').textContent=ohne?T(['Kostenlos: Ich schau mir deine Seite und dein Angebot an und sag dir in einem kurzen Video, was ich vor der ersten Ad ändern würde.','Free: I look at your page and your offer and tell you in a short video what I\'d change before your first ad.']):T(['Kostenlos: Ich schau mir deine laufenden Ads an und schick dir ein kurzes Video mit dem, was mir auffällt. Kein Verkaufsgespräch.','Free: I look at your live ads and send you a short video with what I notice. No sales call.']);
+  $('site').placeholder=T(['z. B. deinshop.de','e.g. yourstore.com']);
+  mail();
+}
+function text(){
+  var f=fertig,de=lang==='de',site=$('site').value.trim();
+  return [de?'Hey Kuno, hier ist mein Ad-Check:':'Hey Kuno, here\'s my ad check:','',(de?'Punkte: ':'Score: ')+f.score+'/100',(de?'Ergebnis: ':'Type: ')+T(f.typ),''].concat(AREAS.map(function(A,k){return T(A.name)+': '+Math.round(f.v[k]*100)+' %'}),['',(de?'Schwachstellen: ':'Weak spots: ')+(f.top.map(function(s){return T(s.q.title)}).join('; ')||(de?'nichts Großes':'nothing major')),(de?'Was mich nervt: ':'What annoys me: ')+T(QS[0].o[ans.pain][0]),(de?'Ich verkaufe: ':'I sell: ')+T(QS[1].o[ans.type][0]),(de?'Budget im Monat: ':'Monthly ad budget: ')+T(QS[2].o[ans.budget][0]),(de?'Meine Seite: ':'My page: ')+(site||(de?'(schick ich gleich nach)':'(will add it in a sec)')),'',de?'Schau mal drüber, wäre stark!':'Would love you to take a look!']).join('\n');
+}
+function mail(){$('mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent(T(['Mein Ad-Check','My ad check']))+'&body='+encodeURIComponent(text())}
+$('site').addEventListener('input',mail);
+$('copyBtn').addEventListener('click',function(){
+  var s=text();
+  function sag(ok){$('doneText').textContent=ok?T(['Kopiert. Jetzt im Instagram-Chat einfügen und abschicken.','Copied. Now paste it into the Instagram chat and hit send.']):T(['Kopieren hat nicht geklappt. Schick mir dein Ergebnis per Mail oder schreib deine Punkte in den Chat.','Copying didn\'t work. Send me your result by email or drop your score in the chat.']);$('done').hidden=false}
+  function alt(){var t=document.createElement('textarea'),ok=false;t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();sag(ok)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){sag(true)},alt);else alt();
+});
 
-    const typeAns = QS[1].o[ans.type][0], budget = QS[2].o[ans.budget][0], painAns = QS[0].o[ans.pain][0];
-    summary = site => `Hey Kuno, here's my ad check:\n\nScore: ${score}/100\nType: ${typeT}\n\n${AREAS.map((A, k) => `${A.name}: ${Math.round(areaVals[k]*100)} %`).join('\n')}\n\nWeak spots: ${top.map(s => s.q.title).join('; ') || 'nothing major'}\nWhat annoys me: ${painAns}\nI sell: ${typeAns}\nMonthly ad budget: ${budget}\nMy page: ${site || '(will add it in a sec)'}\n\nWould love you to take a look!`;
-
-    show('s-result');
-    radar(areaVals);
-    const st = $('stamp'); st.classList.remove('on'); void st.offsetWidth; st.classList.add('on');
-    const num = $('scoreNum'), bgn = $('rBg');
-    if (reduce){ num.textContent = score; bgn.textContent = score; }
-    else { const t0 = performance.now(); const tick = now => { const p = Math.min(1, (now - t0) / 1300), val = Math.round(score * (1 - Math.pow(1 - p, 3))); num.textContent = val; bgn.textContent = val; if (p < 1) requestAnimationFrame(tick); else burst(); }; requestAnimationFrame(tick); }
-    $('done').classList.remove('on'); updateMail();
-  }
-
-  function updateMail(){ $('mailBtn').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('My ad check')}&body=${encodeURIComponent(summary($('site').value.trim()))}`; }
-  $('site').addEventListener('input', updateMail);
-  $('copyBtn').addEventListener('click', async () => {
-    const s = summary($('site').value.trim()); let ok = false;
-    try { await navigator.clipboard.writeText(s); ok = true; } catch(e) {
-      const ta = document.createElement('textarea'); ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-      try { ok = document.execCommand('copy'); } catch(e2) {} ta.remove(); }
-    $('doneText').textContent = ok ? 'Copied! Now head back to our Instagram chat and paste it there.' : 'Copying didn\'t work. Send me your result by email or drop your score in the chat.';
-    $('igWrap').innerHTML = CONFIG.instagram ? `<br><br><a class="btn sand" href="https://ig.me/m/${encodeURIComponent(CONFIG.instagram)}" target="_blank" rel="noopener">Open Instagram chat</a>` : '';
-    $('done').classList.add('on');
-  });
-
-  /* shard burst */
-  const cv = $('burst'), ctx = cv.getContext('2d');
-  function burst(){
-    if (reduce) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const r = $('scoreNum').getBoundingClientRect(), ox = r.left + r.width/2, oy = r.top + r.height/2;
-    const ps = Array.from({length:80}, () => { const a = Math.random()*Math.PI*2, v = 4 + Math.random()*10; return {x:ox, y:oy, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 3, s:4 + Math.random()*10, rot:Math.random()*6, vr:(Math.random()-.5)*.4, c: Math.random() < .55 ? '#7F011F' : (Math.random() < .5 ? '#E8143F' : '#381932')}; });
-    let f = 0;
-    (function loop(){ ctx.clearRect(0,0,W,H); f++;
-      ps.forEach(p => { p.vx *= .97; p.vy = p.vy * .97 + .35; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.max(0, 1 - f/85); ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.moveTo(0,-p.s); ctx.lineTo(p.s*.6,p.s*.7); ctx.lineTo(-p.s*.8,p.s*.4); ctx.fill(); ctx.restore(); });
-      if (f < 85) requestAnimationFrame(loop); else ctx.clearRect(0,0,W,H); })();
-  }
+function setLang(l){lang=l==='en'?'en':'de';root.setAttribute('data-lang',lang);root.lang=lang;document.title=T(['Ad-Check | Kuno Growth','Ad check | Kuno Growth']);$('spruch').textContent=T(jetzt.s);if(!$('s-q').hidden)frage(false);if(fertig&&i===N){ergebnis(false);$('done').hidden=true}}
+setLang(lang);$('lang').addEventListener('click',function(){setLang(lang==='de'?'en':'de');try{localStorage.setItem('kuno-lang',lang)}catch(e){}});
 })();
 </script>
 </body>
